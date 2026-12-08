@@ -1,1 +1,80 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnRoZW1lCgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLmlzU3lzdGVtSW5EYXJrVGhlbWUKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLk1hdGVyaWFsVGhlbWUKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLlR5cG9ncmFwaHkKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLmRhcmtDb2xvclNjaGVtZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbDMubGlnaHRDb2xvclNjaGVtZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5ydW50aW1lLkNvbXBvc2FibGUKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkuZ3JhcGhpY3MuQ29sb3IKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudGV4dC5UZXh0U3R5bGUKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudGV4dC5mb250LkZvbnRGYW1pbHkKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudGV4dC5mb250LkZvbnRXZWlnaHQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudW5pdC5zcAoKLyoqIEthaVJveCBpZGVudGl0eTogc2t5IGJsdWUgKyB3aGl0ZSBvbiBhIGNsZWFuIGRhcmstZmlyc3Qgc3VyZmFjZS4gTm8gcmVkLiAqLwp2YWwgU2t5Qmx1ZSA9IENvbG9yKDB4RkYzOEJERjgpCnZhbCBTa3lEZWVwID0gQ29sb3IoMHhGRjAyODRDNykKdmFsIElua0RhcmsgPSBDb2xvcigweEZGMEIxMTIwKQp2YWwgSW5rUGFuZWwgPSBDb2xvcigweEZGMTMxQzJFKQp2YWwgSW5rUGFuZWwyID0gQ29sb3IoMHhGRjFCMjc0MCkKdmFsIFBhcGVyTGlnaHQgPSBDb2xvcigweEZGRjZGOUZDKQp2YWwgUGFwZXJQYW5lbCA9IENvbG9yKDB4RkZGRkZGRkYpCgpkYXRhIGNsYXNzIEFjY2VudFByZXNldCh2YWwgbmFtZTogU3RyaW5nLCB2YWwgY29sb3I6IENvbG9yKQoKdmFsIEFjY2VudFByZXNldHMgPSBsaXN0T2YoCiAgICBBY2NlbnRQcmVzZXQoIlNreSBCbHVlIiwgU2t5Qmx1ZSksCiAgICBBY2NlbnRQcmVzZXQoIldoaXRlIEljZSIsIENvbG9yKDB4RkZFMEYyRkUpKSwKICAgIEFjY2VudFByZXNldCgiVmlvbGV0IiwgQ29sb3IoMHhGRjhCNUNGNikpLAogICAgQWNjZW50UHJlc2V0KCJFbWVyYWxkIiwgQ29sb3IoMHhGRjM0RDM5OSkpLAogICAgQWNjZW50UHJlc2V0KCJBbWJlciIsIENvbG9yKDB4RkZGQkJGMjQpKSwKICAgIEFjY2VudFByZXNldCgiUGluayIsIENvbG9yKDB4RkZGNDcyQjYpKSwKKQoKcHJpdmF0ZSB2YWwgQXBwVHlwb2dyYXBoeSA9IFR5cG9ncmFwaHkoCiAgICBoZWFkbGluZUxhcmdlID0gVGV4dFN0eWxlKGZvbnRGYW1pbHkgPSBGb250RmFtaWx5LlNhbnNTZXJpZiwgZm9udFdlaWdodCA9IEZvbnRXZWlnaHQuQm9sZCwgZm9udFNpemUgPSAzMC5zcCwgbGluZUhlaWdodCA9IDM2LnNwKSwKICAgIGhlYWRsaW5lTWVkaXVtID0gVGV4dFN0eWxlKGZvbnRGYW1pbHkgPSBGb250RmFtaWx5LlNhbnNTZXJpZiwgZm9udFdlaWdodCA9IEZvbnRXZWlnaHQuQm9sZCwgZm9udFNpemUgPSAyNC5zcCwgbGluZUhlaWdodCA9IDMwLnNwKSwKICAgIHRpdGxlTGFyZ2UgPSBUZXh0U3R5bGUoZm9udEZhbWlseSA9IEZvbnRGYW1pbHkuU2Fuc1NlcmlmLCBmb250V2VpZ2h0ID0gRm9udFdlaWdodC5TZW1pQm9sZCwgZm9udFNpemUgPSAyMC5zcCwgbGluZUhlaWdodCA9IDI2LnNwKSwKICAgIHRpdGxlTWVkaXVtID0gVGV4dFN0eWxlKGZvbnRGYW1pbHkgPSBGb250RmFtaWx5LlNhbnNTZXJpZiwgZm9udFdlaWdodCA9IEZvbnRXZWlnaHQuU2VtaUJvbGQsIGZvbnRTaXplID0gMTYuc3AsIGxpbmVIZWlnaHQgPSAyMi5zcCksCiAgICBib2R5TGFyZ2UgPSBUZXh0U3R5bGUoZm9udEZhbWlseSA9IEZvbnRGYW1pbHkuU2Fuc1NlcmlmLCBmb250V2VpZ2h0ID0gRm9udFdlaWdodC5Ob3JtYWwsIGZvbnRTaXplID0gMTUuc3AsIGxpbmVIZWlnaHQgPSAyMi5zcCksCiAgICBib2R5TWVkaXVtID0gVGV4dFN0eWxlKGZvbnRGYW1pbHkgPSBGb250RmFtaWx5LlNhbnNTZXJpZiwgZm9udFdlaWdodCA9IEZvbnRXZWlnaHQuTm9ybWFsLCBmb250U2l6ZSA9IDEzLjUuc3AsIGxpbmVIZWlnaHQgPSAxOS5zcCksCiAgICBsYWJlbExhcmdlID0gVGV4dFN0eWxlKGZvbnRGYW1pbHkgPSBGb250RmFtaWx5LlNhbnNTZXJpZiwgZm9udFdlaWdodCA9IEZvbnRXZWlnaHQuU2VtaUJvbGQsIGZvbnRTaXplID0gMTMuc3ApLAogICAgbGFiZWxTbWFsbCA9IFRleHRTdHlsZShmb250RmFtaWx5ID0gRm9udEZhbWlseS5TYW5zU2VyaWYsIGZvbnRXZWlnaHQgPSBGb250V2VpZ2h0Lk1lZGl1bSwgZm9udFNpemUgPSAxMS5zcCksCikKCkBDb21wb3NhYmxlCmZ1biBLYWlSb3hUaGVtZSgKICAgIGRhcmtUaGVtZTogQm9vbGVhbiA9IGlzU3lzdGVtSW5EYXJrVGhlbWUoKSwKICAgIGFjY2VudDogQ29sb3IgPSBTa3lCbHVlLAogICAgY29udGVudDogQENvbXBvc2FibGUgKCkgLT4gVW5pdCwKKSB7CiAgICB2YWwgc2NoZW1lID0gaWYgKGRhcmtUaGVtZSkgewogICAgICAgIGRhcmtDb2xvclNjaGVtZSgKICAgICAgICAgICAgcHJpbWFyeSA9IGFjY2VudCwKICAgICAgICAgICAgb25QcmltYXJ5ID0gQ29sb3IoMHhGRjA2MjgzRCksCiAgICAgICAgICAgIHNlY29uZGFyeSA9IGFjY2VudC5jb3B5KGFscGhhID0gMC44NWYpLAogICAgICAgICAgICBiYWNrZ3JvdW5kID0gSW5rRGFyaywKICAgICAgICAgICAgb25CYWNrZ3JvdW5kID0gQ29sb3IoMHhGRkYxRjVGOSksCiAgICAgICAgICAgIHN1cmZhY2UgPSBJbmtQYW5lbCwKICAgICAgICAgICAgb25TdXJmYWNlID0gQ29sb3IoMHhGRkYxRjVGOSksCiAgICAgICAgICAgIHN1cmZhY2VWYXJpYW50ID0gSW5rUGFuZWwyLAogICAgICAgICAgICBvblN1cmZhY2VWYXJpYW50ID0gQ29sb3IoMHhGRkI2QzJEMiksCiAgICAgICAgICAgIG91dGxpbmUgPSBDb2xvcigweEZGMkEzQTUyKQogICAgICAgICkKICAgIH0gZWxzZSB7CiAgICAgICAgbGlnaHRDb2xvclNjaGVtZSgKICAgICAgICAgICAgcHJpbWFyeSA9IGFjY2VudCwKICAgICAgICAgICAgb25QcmltYXJ5ID0gQ29sb3IuV2hpdGUsCiAgICAgICAgICAgIHNlY29uZGFyeSA9IFNreURlZXAsCiAgICAgICAgICAgIGJhY2tncm91bmQgPSBQYXBlckxpZ2h0LAogICAgICAgICAgICBvbkJhY2tncm91bmQgPSBDb2xvcigweEZGMEYxNzJBKSwKICAgICAgICAgICAgc3VyZmFjZSA9IFBhcGVyUGFuZWwsCiAgICAgICAgICAgIG9uU3VyZmFjZSA9IENvbG9yKDB4RkYwRjE3MkEpLAogICAgICAgICAgICBzdXJmYWNlVmFyaWFudCA9IENvbG9yKDB4RkZFOEVGRjYpLAogICAgICAgICAgICBvblN1cmZhY2VWYXJpYW50ID0gQ29sb3IoMHhGRjUxNjM3QSksCiAgICAgICAgICAgIG91dGxpbmUgPSBDb2xvcigweEZGQ0JEOEU0KQogICAgICAgICkKICAgIH0KICAgIE1hdGVyaWFsVGhlbWUoY29sb3JTY2hlbWUgPSBzY2hlbWUsIHR5cG9ncmFwaHkgPSBBcHBUeXBvZ3JhcGh5LCBjb250ZW50ID0gY29udGVudCkKfQo=
+package io.github.dipu69_star.kairox.ui.theme
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+/** KaiRox identity: sky blue + white on a clean dark-first surface. No red. */
+val SkyBlue = Color(0xFF38BDF8)
+val SkyDeep = Color(0xFF0284C7)
+val InkDark = Color(0xFF0B1120)
+val InkPanel = Color(0xFF131C2E)
+val InkPanel2 = Color(0xFF1B2740)
+val PaperLight = Color(0xFFF6F9FC)
+val PaperPanel = Color(0xFFFFFFFF)
+
+data class AccentPreset(val name: String, val color: Color)
+
+val AccentPresets = listOf(
+    AccentPreset("Sky Blue", SkyBlue),
+    AccentPreset("White Ice", Color(0xFFE0F2FE)),
+    AccentPreset("Violet", Color(0xFF8B5CF6)),
+    AccentPreset("Emerald", Color(0xFF34D399)),
+    AccentPreset("Amber", Color(0xFFFBBF24)),
+    AccentPreset("Pink", Color(0xFFF472B6)),
+)
+
+private val AppTypography = Typography(
+    headlineLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 36.sp),
+    headlineMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
+    titleLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 26.sp),
+    titleMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
+    bodyLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+    bodyMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Normal, fontSize = 13.5.sp, lineHeight = 19.sp),
+    labelLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold, fontSize = 13.sp),
+    labelSmall = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Medium, fontSize = 11.sp),
+)
+
+@Composable
+fun KaiRoxTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    accent: Color = SkyBlue,
+    content: @Composable () -> Unit,
+) {
+    val scheme = if (darkTheme) {
+        darkColorScheme(
+            primary = accent,
+            onPrimary = Color(0xFF06283D),
+            secondary = accent.copy(alpha = 0.85f),
+            background = InkDark,
+            onBackground = Color(0xFFF1F5F9),
+            surface = InkPanel,
+            onSurface = Color(0xFFF1F5F9),
+            surfaceVariant = InkPanel2,
+            onSurfaceVariant = Color(0xFFB6C2D2),
+            outline = Color(0xFF2A3A52)
+        )
+    } else {
+        lightColorScheme(
+            primary = accent,
+            onPrimary = Color.White,
+            secondary = SkyDeep,
+            background = PaperLight,
+            onBackground = Color(0xFF0F172A),
+            surface = PaperPanel,
+            onSurface = Color(0xFF0F172A),
+            surfaceVariant = Color(0xFFE8EFF6),
+            onSurfaceVariant = Color(0xFF51637A),
+            outline = Color(0xFFCBD8E4)
+        )
+    }
+    MaterialTheme(colorScheme = scheme, typography = AppTypography, content = content)
+}
