@@ -1,1 +1,47 @@
-ewogICJwcm9qZWN0X2luZm8iOiB7CiAgICAicHJvamVjdF9udW1iZXIiOiAiNjc1NTQwODI0NzE0IiwKICAgICJwcm9qZWN0X2lkIjogImthaXJveC03ODJiYiIsCiAgICAic3RvcmFnZV9idWNrZXQiOiAia2Fpcm94LTc4MmJiLmZpcmViYXNlc3RvcmFnZS5hcHAiCiAgfSwKICAiY2xpZW50IjogWwogICAgewogICAgICAiY2xpZW50X2luZm8iOiB7CiAgICAgICAgIm1vYmlsZXNka19hcHBfaWQiOiAiMTo2NzU1NDA4MjQ3MTQ6YW5kcm9pZDo4ODcwNTM5N2ZmNjQ3YjJmNzZmMzczIiwKICAgICAgICAiYW5kcm9pZF9jbGllbnRfaW5mbyI6IHsKICAgICAgICAgICJwYWNrYWdlX25hbWUiOiAiaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveCIKICAgICAgICB9CiAgICAgIH0sCiAgICAgICJvYXV0aF9jbGllbnQiOiBbCiAgICAgICAgewogICAgICAgICAgImNsaWVudF9pZCI6ICI2NzU1NDA4MjQ3MTQtYXJrMXZkcDlha3ZtY2kxcmZjMjVkM244N2lnaGdyaWwuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLAogICAgICAgICAgImNsaWVudF90eXBlIjogMSwKICAgICAgICAgICJhbmRyb2lkX2luZm8iOiB7CiAgICAgICAgICAgICJwYWNrYWdlX25hbWUiOiAiaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveCIsCiAgICAgICAgICAgICJjZXJ0aWZpY2F0ZV9oYXNoIjogIjVlNjNiZjRkMzUyYjRlNjViNmQ5Y2JkMjE1MDhjOTIwNTgxMWVlODgiCiAgICAgICAgICB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiY2xpZW50X2lkIjogIjY3NTU0MDgyNDcxNC1wOTYyOTc5anZydDByczhyZXR0NGJldGYyOTd1cTc2OC5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsCiAgICAgICAgICAiY2xpZW50X3R5cGUiOiAzCiAgICAgICAgfQogICAgICBdLAogICAgICAiYXBpX2tleSI6IFsKICAgICAgICB7CiAgICAgICAgICAiY3VycmVudF9rZXkiOiAiQUl6YVN5Q1FBd0pRc0VSc3BjaFBhdkV5QkU4Q0c5QVNIRi1jZGNzIgogICAgICAgIH0KICAgICAgXSwKICAgICAgInNlcnZpY2VzIjogewogICAgICAgICJhcHBpbnZpdGVfc2VydmljZSI6IHsKICAgICAgICAgICJvdGhlcl9wbGF0Zm9ybV9vYXV0aF9jbGllbnQiOiBbCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAiY2xpZW50X2lkIjogIjY3NTU0MDgyNDcxNC1wOTYyOTc5anZydDByczhyZXR0NGJldGYyOTd1cTc2OC5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsCiAgICAgICAgICAgICAgImNsaWVudF90eXBlIjogMwogICAgICAgICAgICB9CiAgICAgICAgICBdCiAgICAgICAgfQogICAgICB9CiAgICB9CiAgXSwKICAiY29uZmlndXJhdGlvbl92ZXJzaW9uIjogIjEiCn0=
+{
+  "project_info": {
+    "project_number": "675540824714",
+    "project_id": "kairox-782bb",
+    "storage_bucket": "kairox-782bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:675540824714:android:88705397ff647b2f76f373",
+        "android_client_info": {
+          "package_name": "io.github.dipu69_star.kairox"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "675540824714-ark1vdp9akvmci1rfc25d3n87ighgril.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.github.dipu69_star.kairox",
+            "certificate_hash": "5e63bf4d352b4e65b6d9cbd21508c9205811ee88"
+          }
+        },
+        {
+          "client_id": "675540824714-p962979jvrt0rs8rett4betf297uq768.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQAwJQsERspchPavEyBE8CG9ASHF-cdcs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "675540824714-p962979jvrt0rs8rett4betf297uq768.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
