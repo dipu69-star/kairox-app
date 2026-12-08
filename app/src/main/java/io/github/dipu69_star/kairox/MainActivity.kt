@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -25,7 +24,6 @@ import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -77,7 +75,6 @@ import io.github.dipu69_star.kairox.ui.screens.SearchScreen
 import io.github.dipu69_star.kairox.ui.screens.SettingsScreen
 import io.github.dipu69_star.kairox.ui.screens.ShopScreen
 import io.github.dipu69_star.kairox.ui.screens.SplashScreen
-import io.github.dipu69_star.kairox.ui.screens.SupportScreen
 import io.github.dipu69_star.kairox.ui.screens.WelcomeScreen
 import io.github.dipu69_star.kairox.ui.theme.AccentPresets
 import io.github.dipu69_star.kairox.ui.theme.KaiRoxTheme
@@ -160,7 +157,6 @@ private fun MainShell(state: AppState, nav: Navigator, onLogout: () -> Unit) {
             Route.Schedule -> ScheduleScreen(state, nav)
             Route.Settings -> SettingsScreen(state, nav, onLogout)
             Route.EditProfile -> EditProfileScreen(state, nav)
-            Route.Support -> SupportScreen(state, nav)
             Route.Downloads -> DownloadsScreen(state, nav)
             Route.Notifications -> NotificationsScreen(state, nav)
             Route.ChatList -> ChatListScreen(state, nav)
@@ -173,22 +169,6 @@ private fun MainShell(state: AppState, nav: Navigator, onLogout: () -> Unit) {
         }
         if (isTab) {
             PillNavBar(current, Modifier.align(Alignment.BottomCenter)) { nav.switchTab(it) }
-        }
-        // Need Help pill: floats above the pill nav on tab screens, hidden
-        // while watching or already in Support.
-        if (!isPlayer && current != Route.Support) {
-            Box(
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 16.dp, bottom = if (isTab) 88.dp else 20.dp)
-                    .size(52.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary)
-                    .clickable { nav.push(Route.Support) },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Filled.SupportAgent, "Need Help", tint = MaterialTheme.colorScheme.onPrimary)
-            }
         }
         UpdateGate(state)
     }
