@@ -1,1 +1,211 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEucmVtb3RlCgppbXBvcnQgYW5kcm9pZC5hcHAuQWN0aXZpdHkKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Db250ZXh0CmltcG9ydCBhbmRyb2lkLnV0aWwuTG9nCmltcG9ydCBhbmRyb2lkeC5jcmVkZW50aWFscy5DbGVhckNyZWRlbnRpYWxTdGF0ZVJlcXVlc3QKaW1wb3J0IGFuZHJvaWR4LmNyZWRlbnRpYWxzLkNyZWRlbnRpYWxNYW5hZ2VyCmltcG9ydCBhbmRyb2lkeC5jcmVkZW50aWFscy5DdXN0b21DcmVkZW50aWFsCmltcG9ydCBhbmRyb2lkeC5jcmVkZW50aWFscy5HZXRDcmVkZW50aWFsUmVxdWVzdAppbXBvcnQgYW5kcm9pZHguY3JlZGVudGlhbHMuZXhjZXB0aW9ucy5HZXRDcmVkZW50aWFsQ2FuY2VsbGF0aW9uRXhjZXB0aW9uCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LlIKaW1wb3J0IGNvbS5nb29nbGUuYW5kcm9pZC5saWJyYXJpZXMuaWRlbnRpdHkuZ29vZ2xlaWQuR2V0R29vZ2xlSWRPcHRpb24KaW1wb3J0IGNvbS5nb29nbGUuYW5kcm9pZC5saWJyYXJpZXMuaWRlbnRpdHkuZ29vZ2xlaWQuR2V0U2lnbkluV2l0aEdvb2dsZU9wdGlvbgppbXBvcnQgY29tLmdvb2dsZS5hbmRyb2lkLmxpYnJhcmllcy5pZGVudGl0eS5nb29nbGVpZC5Hb29nbGVJZFRva2VuQ3JlZGVudGlhbAppbXBvcnQgY29tLmdvb2dsZS5hbmRyb2lkLmxpYnJhcmllcy5pZGVudGl0eS5nb29nbGVpZC5Hb29nbGVJZFRva2VuQ3JlZGVudGlhbC5Db21wYW5pb24uVFlQRV9HT09HTEVfSURfVE9LRU5fQ1JFREVOVElBTAppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5GaXJlYmFzZQppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5hdXRoLkZpcmViYXNlQXV0aAppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5hdXRoLkZpcmViYXNlVXNlcgppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5hdXRoLkdvb2dsZUF1dGhQcm92aWRlcgppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5hdXRoLmF1dGgKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy5Db3JvdXRpbmVTY29wZQppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLk5vbkNhbmNlbGxhYmxlCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuY2hhbm5lbHMuYXdhaXRDbG9zZQppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLmZsb3cuRmxvdwppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLmZsb3cuY2FsbGJhY2tGbG93CmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMubGF1bmNoCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMudGFza3MuYXdhaXQKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy53aXRoQ29udGV4dAoKcHJpdmF0ZSBjb25zdCB2YWwgQVVUSF9UQUcgPSAiQXV0aCIKCmZ1biBGaXJlYmFzZUF1dGguYXV0aFN0YXRlRmxvdygpOiBGbG93PEZpcmViYXNlVXNlcj8+ID0gY2FsbGJhY2tGbG93IHsKICAgIHZhbCBsaXN0ZW5lciA9IEZpcmViYXNlQXV0aC5BdXRoU3RhdGVMaXN0ZW5lciB7IGZpcmViYXNlQXV0aCAtPgogICAgICAgIHRyeVNlbmQoZmlyZWJhc2VBdXRoLmN1cnJlbnRVc2VyKQogICAgfQogICAgYWRkQXV0aFN0YXRlTGlzdGVuZXIobGlzdGVuZXIpCiAgICBhd2FpdENsb3NlIHsgcmVtb3ZlQXV0aFN0YXRlTGlzdGVuZXIobGlzdGVuZXIpIH0KfQoKZnVuIGF0dGVtcHRBdXRvU2lnbkluKAogICAgY29udGV4dDogQ29udGV4dCwKICAgIGNyZWRlbnRpYWxNYW5hZ2VyOiBDcmVkZW50aWFsTWFuYWdlciwKICAgIG9uQXV0aFN1Y2Nlc3M6ICgpIC0+IFVuaXQsCiAgICBvblVuYXV0aGVudGljYXRlZDogKCkgLT4gVW5pdCwKICAgIHNjb3BlOiBDb3JvdXRpbmVTY29wZQopIHsKICAgIGlmIChGaXJlYmFzZS5hdXRoLmN1cnJlbnRVc2VyICE9IG51bGwpIHsKICAgICAgICBvbkF1dGhTdWNjZXNzKCkKICAgICAgICByZXR1cm4KICAgIH0KICAgIHZhbCBjbGllbnRJZCA9IHRyeSB7CiAgICAgICAgY29udGV4dC5nZXRTdHJpbmcoUi5zdHJpbmcuZGVmYXVsdF93ZWJfY2xpZW50X2lkKQogICAgfSBjYXRjaCAoXzogRXhjZXB0aW9uKSB7CiAgICAgICAgb25VbmF1dGhlbnRpY2F0ZWQoKQogICAgICAgIHJldHVybgogICAgfQogICAgdmFsIGdvb2dsZUlkT3B0aW9uID0gR2V0R29vZ2xlSWRPcHRpb24uQnVpbGRlcigpCiAgICAgICAgLnNldEZpbHRlckJ5QXV0aG9yaXplZEFjY291bnRzKHRydWUpCiAgICAgICAgLnNldFNlcnZlckNsaWVudElkKGNsaWVudElkKQogICAgICAgIC5zZXRBdXRvU2VsZWN0RW5hYmxlZCh0cnVlKQogICAgICAgIC5idWlsZCgpCiAgICB2YWwgcmVxdWVzdCA9IEdldENyZWRlbnRpYWxSZXF1ZXN0LkJ1aWxkZXIoKQogICAgICAgIC5hZGRDcmVkZW50aWFsT3B0aW9uKGdvb2dsZUlkT3B0aW9uKQogICAgICAgIC5idWlsZCgpCiAgICBzY29wZS5sYXVuY2ggewogICAgICAgIHRyeSB7CiAgICAgICAgICAgIHZhbCBjcmVkID0gY3JlZGVudGlhbE1hbmFnZXIuZ2V0Q3JlZGVudGlhbChjb250ZXh0LCByZXF1ZXN0KS5jcmVkZW50aWFsCiAgICAgICAgICAgIGlmIChjcmVkIGlzIEN1c3RvbUNyZWRlbnRpYWwgJiYgY3JlZC50eXBlID09IFRZUEVfR09PR0xFX0lEX1RPS0VOX0NSRURFTlRJQUwpIHsKICAgICAgICAgICAgICAgIHZhbCB0b2tlbiA9IEdvb2dsZUlkVG9rZW5DcmVkZW50aWFsLmNyZWF0ZUZyb20oY3JlZC5kYXRhKS5pZFRva2VuCiAgICAgICAgICAgICAgICBGaXJlYmFzZS5hdXRoLnNpZ25JbldpdGhDcmVkZW50aWFsKEdvb2dsZUF1dGhQcm92aWRlci5nZXRDcmVkZW50aWFsKHRva2VuLCBudWxsKSkuYXdhaXQoKQogICAgICAgICAgICAgICAgb25BdXRoU3VjY2VzcygpCiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICBvblVuYXV0aGVudGljYXRlZCgpCiAgICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIChfOiBFeGNlcHRpb24pIHsKICAgICAgICAgICAgb25VbmF1dGhlbnRpY2F0ZWQoKQogICAgICAgIH0KICAgIH0KfQoKZnVuIG9uR29vZ2xlU2lnbkluQ2xpY2tlZCgKICAgIGNvbnRleHQ6IENvbnRleHQsCiAgICBjcmVkZW50aWFsTWFuYWdlcjogQ3JlZGVudGlhbE1hbmFnZXIsCiAgICBvbkF1dGhTdWNjZXNzOiAoKSAtPiBVbml0LAogICAgb25BdXRoRXJyb3I6IChTdHJpbmcpIC0+IFVuaXQsCiAgICBzY29wZTogQ29yb3V0aW5lU2NvcGUsCiAgICBvbkF1dGhDYW5jZWxsZWQ6ICgpIC0+IFVuaXQgPSB7fQopIHsKICAgIHZhbCBjbGllbnRJZCA9IHRyeSB7CiAgICAgICAgY29udGV4dC5nZXRTdHJpbmcoUi5zdHJpbmcuZGVmYXVsdF93ZWJfY2xpZW50X2lkKQogICAgfSBjYXRjaCAoXzogRXhjZXB0aW9uKSB7CiAgICAgICAgb25BdXRoRXJyb3IoIkdvb2dsZSBTaWduLUluIGNvbmZpZ3VyYXRpb24gbWlzc2luZzogZGVmYXVsdF93ZWJfY2xpZW50X2lkIG5vdCBmb3VuZCIpCiAgICAgICAgcmV0dXJuCiAgICB9CiAgICB2YWwgYWN0aXZpdHkgPSBjb250ZXh0IGFzPyBBY3Rpdml0eQogICAgaWYgKGFjdGl2aXR5ID09IG51bGwpIHsKICAgICAgICBvbkF1dGhFcnJvcigiVW5hYmxlIHRvIGxhdW5jaCBHb29nbGUgU2lnbi1JbiB3aXRob3V0IGFuIEFjdGl2aXR5IGNvbnRleHQiKQogICAgICAgIHJldHVybgogICAgfQogICAgdmFsIHNpZ25Jbk9wdGlvbiA9IEdldFNpZ25JbldpdGhHb29nbGVPcHRpb24uQnVpbGRlcihzZXJ2ZXJDbGllbnRJZCA9IGNsaWVudElkKS5idWlsZCgpCiAgICB2YWwgcmVxdWVzdCA9IEdldENyZWRlbnRpYWxSZXF1ZXN0LkJ1aWxkZXIoKQogICAgICAgIC5hZGRDcmVkZW50aWFsT3B0aW9uKHNpZ25Jbk9wdGlvbikKICAgICAgICAuYnVpbGQoKQogICAgc2NvcGUubGF1bmNoIHsKICAgICAgICB0cnkgewogICAgICAgICAgICB2YWwgY3JlZCA9IGNyZWRlbnRpYWxNYW5hZ2VyLmdldENyZWRlbnRpYWwoYWN0aXZpdHksIHJlcXVlc3QpLmNyZWRlbnRpYWwKICAgICAgICAgICAgaWYgKGNyZWQgaXMgQ3VzdG9tQ3JlZGVudGlhbCAmJiBjcmVkLnR5cGUgPT0gVFlQRV9HT09HTEVfSURfVE9LRU5fQ1JFREVOVElBTCkgewogICAgICAgICAgICAgICAgdmFsIHRva2VuID0gR29vZ2xlSWRUb2tlbkNyZWRlbnRpYWwuY3JlYXRlRnJvbShjcmVkLmRhdGEpLmlkVG9rZW4KICAgICAgICAgICAgICAgIEZpcmViYXNlLmF1dGguc2lnbkluV2l0aENyZWRlbnRpYWwoR29vZ2xlQXV0aFByb3ZpZGVyLmdldENyZWRlbnRpYWwodG9rZW4sIG51bGwpKS5hd2FpdCgpCiAgICAgICAgICAgICAgICBvbkF1dGhTdWNjZXNzKCkKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIG9uQXV0aEVycm9yKCJVbmV4cGVjdGVkIGNyZWRlbnRpYWwgdHlwZSByZWNlaXZlZCIpCiAgICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIChlOiBHZXRDcmVkZW50aWFsQ2FuY2VsbGF0aW9uRXhjZXB0aW9uKSB7CiAgICAgICAgICAgIExvZy53KEFVVEhfVEFHLCAiR29vZ2xlIFNpZ24tSW4gZmxvdyBjYW5jZWxsZWQgb3IgZGlzbWlzc2VkOiAke2UubWVzc2FnZX0iLCBlKQogICAgICAgICAgICBvbkF1dGhDYW5jZWxsZWQoKQogICAgICAgIH0gY2F0Y2ggKGU6IEV4Y2VwdGlvbikgewogICAgICAgICAgICBMb2cuZShBVVRIX1RBRywgIkdvb2dsZSBTaWduLUluIGZhaWxlZCIsIGUpCiAgICAgICAgICAgIG9uQXV0aEVycm9yKGUubG9jYWxpemVkTWVzc2FnZSA/OiAiU2lnbiBpbiBmYWlsZWQiKQogICAgICAgIH0KICAgIH0KfQoKLyoqCiAqIEVtYWlsICsgcGFzc3dvcmQgYXV0aCAoMS45LjApOiB0aGUgQW5pbWVYIHRoZW1lJ3MgTG9naW4vUmVnaXN0ZXIKICogc2NyZWVucyBjYXJyeSByZWFsIGVtYWlsIGZvcm1zLCBhbmQgdGhlIEZpcmViYXNlIHByb2plY3QgaGFzCiAqIEVtYWlsL1Bhc3N3b3JkIHNpZ24taW4gZW5hYmxlZCwgc28gdGhlc2UgYXJlIHdpcmVkIHRvIHRoZSBzYW1lCiAqIEZpcmViYXNlIEF1dGggdGhlIEdvb2dsZSBmbG93IHVzZXMuIFByb2ZpbGUgcHJvdmlzaW9uaW5nIGhhcHBlbnMKICogY2VudHJhbGx5IGluIEFuaWZhbU5hdkhvc3QgdmlhIGVuc3VyZVVzZXJQcm9maWxlLCBleGFjdGx5IGFzIGZvcgogKiBHb29nbGUgYWNjb3VudHMuCiAqLwpmdW4gc2lnbkluV2l0aEVtYWlsKAogICAgZW1haWw6IFN0cmluZywKICAgIHBhc3N3b3JkOiBTdHJpbmcsCiAgICBzY29wZTogQ29yb3V0aW5lU2NvcGUsCiAgICBvbkF1dGhTdWNjZXNzOiAoKSAtPiBVbml0LAogICAgb25BdXRoRXJyb3I6IChTdHJpbmcpIC0+IFVuaXQKKSB7CiAgICBzY29wZS5sYXVuY2ggewogICAgICAgIHRyeSB7CiAgICAgICAgICAgIEZpcmViYXNlLmF1dGguc2lnbkluV2l0aEVtYWlsQW5kUGFzc3dvcmQoZW1haWwudHJpbSgpLCBwYXNzd29yZCkuYXdhaXQoKQogICAgICAgICAgICBvbkF1dGhTdWNjZXNzKCkKICAgICAgICB9IGNhdGNoIChlOiBFeGNlcHRpb24pIHsKICAgICAgICAgICAgTG9nLmUoQVVUSF9UQUcsICJFbWFpbCBzaWduLWluIGZhaWxlZCIsIGUpCiAgICAgICAgICAgIG9uQXV0aEVycm9yKGUubG9jYWxpemVkTWVzc2FnZSA/OiAiU2lnbiBpbiBmYWlsZWQiKQogICAgICAgIH0KICAgIH0KfQoKZnVuIHJlZ2lzdGVyV2l0aEVtYWlsKAogICAgZGlzcGxheU5hbWU6IFN0cmluZywKICAgIGVtYWlsOiBTdHJpbmcsCiAgICBwYXNzd29yZDogU3RyaW5nLAogICAgc2NvcGU6IENvcm91dGluZVNjb3BlLAogICAgb25BdXRoU3VjY2VzczogKCkgLT4gVW5pdCwKICAgIG9uQXV0aEVycm9yOiAoU3RyaW5nKSAtPiBVbml0CikgewogICAgc2NvcGUubGF1bmNoIHsKICAgICAgICB0cnkgewogICAgICAgICAgICB2YWwgcmVzdWx0ID0gRmlyZWJhc2UuYXV0aAogICAgICAgICAgICAgICAgLmNyZWF0ZVVzZXJXaXRoRW1haWxBbmRQYXNzd29yZChlbWFpbC50cmltKCksIHBhc3N3b3JkKQogICAgICAgICAgICAgICAgLmF3YWl0KCkKICAgICAgICAgICAgdmFsIG5hbWUgPSBkaXNwbGF5TmFtZS50cmltKCkKICAgICAgICAgICAgaWYgKG5hbWUuaXNOb3RCbGFuaygpKSB7CiAgICAgICAgICAgICAgICB2YWwgcmVxdWVzdCA9IGNvbS5nb29nbGUuZmlyZWJhc2UuYXV0aC5Vc2VyUHJvZmlsZUNoYW5nZVJlcXVlc3QuQnVpbGRlcigpCiAgICAgICAgICAgICAgICAgICAgLnNldERpc3BsYXlOYW1lKG5hbWUpCiAgICAgICAgICAgICAgICAgICAgLmJ1aWxkKCkKICAgICAgICAgICAgICAgIHJlc3VsdC51c2VyPy51cGRhdGVQcm9maWxlKHJlcXVlc3QpPy5hd2FpdCgpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgb25BdXRoU3VjY2VzcygpCiAgICAgICAgfSBjYXRjaCAoZTogRXhjZXB0aW9uKSB7CiAgICAgICAgICAgIExvZy5lKEFVVEhfVEFHLCAiRW1haWwgcmVnaXN0cmF0aW9uIGZhaWxlZCIsIGUpCiAgICAgICAgICAgIG9uQXV0aEVycm9yKGUubG9jYWxpemVkTWVzc2FnZSA/OiAiUmVnaXN0cmF0aW9uIGZhaWxlZCIpCiAgICAgICAgfQogICAgfQp9CgpmdW4gc2VuZFBhc3N3b3JkUmVzZXRFbWFpbCgKICAgIGVtYWlsOiBTdHJpbmcsCiAgICBzY29wZTogQ29yb3V0aW5lU2NvcGUsCiAgICBvblJlc3VsdDogKFN0cmluZykgLT4gVW5pdAopIHsKICAgIHNjb3BlLmxhdW5jaCB7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgRmlyZWJhc2UuYXV0aC5zZW5kUGFzc3dvcmRSZXNldEVtYWlsKGVtYWlsLnRyaW0oKSkuYXdhaXQoKQogICAgICAgICAgICBvblJlc3VsdCgiUGFzc3dvcmQgcmVzZXQgZW1haWwgc2VudCDigJQgY2hlY2sgeW91ciBpbmJveC4iKQogICAgICAgIH0gY2F0Y2ggKGU6IEV4Y2VwdGlvbikgewogICAgICAgICAgICBMb2cuZShBVVRIX1RBRywgIlBhc3N3b3JkIHJlc2V0IGZhaWxlZCIsIGUpCiAgICAgICAgICAgIG9uUmVzdWx0KGUubG9jYWxpemVkTWVzc2FnZSA/OiAiQ291bGQgbm90IHNlbmQgdGhlIHJlc2V0IGVtYWlsIikKICAgICAgICB9CiAgICB9Cn0KCmZ1biBzaWduT3V0KAogICAgY3JlZGVudGlhbE1hbmFnZXI6IENyZWRlbnRpYWxNYW5hZ2VyLAogICAgc2NvcGU6IENvcm91dGluZVNjb3BlLAogICAgb25TaWduT3V0Q29tcGxldGU6ICgpIC0+IFVuaXQgPSB7fQopIHsKICAgIHNjb3BlLmxhdW5jaCB7CiAgICAgICAgd2l0aENvbnRleHQoTm9uQ2FuY2VsbGFibGUpIHsKICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgIGNyZWRlbnRpYWxNYW5hZ2VyLmNsZWFyQ3JlZGVudGlhbFN0YXRlKENsZWFyQ3JlZGVudGlhbFN0YXRlUmVxdWVzdCgpKQogICAgICAgICAgICB9IGNhdGNoIChlOiBFeGNlcHRpb24pIHsKICAgICAgICAgICAgICAgIExvZy53KEFVVEhfVEFHLCAiRmFpbGVkIHRvIGNsZWFyIGNyZWRlbnRpYWwgc3RhdGU6ICR7ZS5tZXNzYWdlfSIpCiAgICAgICAgICAgIH0gZmluYWxseSB7CiAgICAgICAgICAgICAgICBGaXJlYmFzZS5hdXRoLnNpZ25PdXQoKQogICAgICAgICAgICAgICAgb25TaWduT3V0Q29tcGxldGUoKQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9Cg==
+package io.github.dipu69_star.kairox.data.remote
+
+import android.app.Activity
+import android.content.Context
+import android.util.Log
+import androidx.credentials.ClearCredentialStateRequest
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import io.github.dipu69_star.kairox.R
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.auth.auth
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+
+private const val AUTH_TAG = "Auth"
+
+fun FirebaseAuth.authStateFlow(): Flow<FirebaseUser?> = callbackFlow {
+    val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
+        trySend(firebaseAuth.currentUser)
+    }
+    addAuthStateListener(listener)
+    awaitClose { removeAuthStateListener(listener) }
+}
+
+fun attemptAutoSignIn(
+    context: Context,
+    credentialManager: CredentialManager,
+    onAuthSuccess: () -> Unit,
+    onUnauthenticated: () -> Unit,
+    scope: CoroutineScope
+) {
+    if (Firebase.auth.currentUser != null) {
+        onAuthSuccess()
+        return
+    }
+    val clientId = try {
+        context.getString(R.string.default_web_client_id)
+    } catch (_: Exception) {
+        onUnauthenticated()
+        return
+    }
+    val googleIdOption = GetGoogleIdOption.Builder()
+        .setFilterByAuthorizedAccounts(true)
+        .setServerClientId(clientId)
+        .setAutoSelectEnabled(true)
+        .build()
+    val request = GetCredentialRequest.Builder()
+        .addCredentialOption(googleIdOption)
+        .build()
+    scope.launch {
+        try {
+            val cred = credentialManager.getCredential(context, request).credential
+            if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
+                Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
+                onAuthSuccess()
+            } else {
+                onUnauthenticated()
+            }
+        } catch (_: Exception) {
+            onUnauthenticated()
+        }
+    }
+}
+
+fun onGoogleSignInClicked(
+    context: Context,
+    credentialManager: CredentialManager,
+    onAuthSuccess: () -> Unit,
+    onAuthError: (String) -> Unit,
+    scope: CoroutineScope,
+    onAuthCancelled: () -> Unit = {}
+) {
+    val clientId = try {
+        context.getString(R.string.default_web_client_id)
+    } catch (_: Exception) {
+        onAuthError("Google Sign-In configuration missing: default_web_client_id not found")
+        return
+    }
+    val activity = context as? Activity
+    if (activity == null) {
+        onAuthError("Unable to launch Google Sign-In without an Activity context")
+        return
+    }
+    val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
+    val request = GetCredentialRequest.Builder()
+        .addCredentialOption(signInOption)
+        .build()
+    scope.launch {
+        try {
+            val cred = credentialManager.getCredential(activity, request).credential
+            if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
+                Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
+                onAuthSuccess()
+            } else {
+                onAuthError("Unexpected credential type received")
+            }
+        } catch (e: GetCredentialCancellationException) {
+            Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
+            onAuthCancelled()
+        } catch (e: Exception) {
+            Log.e(AUTH_TAG, "Google Sign-In failed", e)
+            onAuthError(e.localizedMessage ?: "Sign in failed")
+        }
+    }
+}
+
+/**
+ * Email + password auth (1.9.0): the AnimeX theme's Login/Register
+ * screens carry real email forms, and the Firebase project has
+ * Email/Password sign-in enabled, so these are wired to the same
+ * Firebase Auth the Google flow uses. Profile provisioning happens
+ * centrally in AnifamNavHost via ensureUserProfile, exactly as for
+ * Google accounts.
+ */
+fun signInWithEmail(
+    email: String,
+    password: String,
+    scope: CoroutineScope,
+    onAuthSuccess: () -> Unit,
+    onAuthError: (String) -> Unit
+) {
+    scope.launch {
+        try {
+            Firebase.auth.signInWithEmailAndPassword(email.trim(), password).await()
+            onAuthSuccess()
+        } catch (e: Exception) {
+            Log.e(AUTH_TAG, "Email sign-in failed", e)
+            onAuthError(e.localizedMessage ?: "Sign in failed")
+        }
+    }
+}
+
+fun registerWithEmail(
+    displayName: String,
+    email: String,
+    password: String,
+    scope: CoroutineScope,
+    onAuthSuccess: () -> Unit,
+    onAuthError: (String) -> Unit
+) {
+    scope.launch {
+        try {
+            val result = Firebase.auth
+                .createUserWithEmailAndPassword(email.trim(), password)
+                .await()
+            val name = displayName.trim()
+            if (name.isNotBlank()) {
+                val request = com.google.firebase.auth.UserProfileChangeRequest.Builder()
+                    .setDisplayName(name)
+                    .build()
+                result.user?.updateProfile(request)?.await()
+            }
+            onAuthSuccess()
+        } catch (e: Exception) {
+            Log.e(AUTH_TAG, "Email registration failed", e)
+            onAuthError(e.localizedMessage ?: "Registration failed")
+        }
+    }
+}
+
+fun sendPasswordResetEmail(
+    email: String,
+    scope: CoroutineScope,
+    onResult: (String) -> Unit
+) {
+    scope.launch {
+        try {
+            Firebase.auth.sendPasswordResetEmail(email.trim()).await()
+            onResult("Password reset email sent — check your inbox.")
+        } catch (e: Exception) {
+            Log.e(AUTH_TAG, "Password reset failed", e)
+            onResult(e.localizedMessage ?: "Could not send the reset email")
+        }
+    }
+}
+
+fun signOut(
+    credentialManager: CredentialManager,
+    scope: CoroutineScope,
+    onSignOutComplete: () -> Unit = {}
+) {
+    scope.launch {
+        withContext(NonCancellable) {
+            try {
+                credentialManager.clearCredentialState(ClearCredentialStateRequest())
+            } catch (e: Exception) {
+                Log.w(AUTH_TAG, "Failed to clear credential state: ${e.message}")
+            } finally {
+                Firebase.auth.signOut()
+                onSignOutComplete()
+            }
+        }
+    }
+}
