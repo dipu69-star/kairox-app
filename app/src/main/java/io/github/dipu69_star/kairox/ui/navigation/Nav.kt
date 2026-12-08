@@ -18,7 +18,6 @@ sealed class Route {
     data object Schedule : Route()
     data object Settings : Route()
     data object EditProfile : Route()
-    data object Support : Route()
     data object Downloads : Route()
     data object Notifications : Route()
     data object ChatList : Route()
