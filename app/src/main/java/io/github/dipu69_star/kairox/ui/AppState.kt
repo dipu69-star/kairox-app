@@ -45,6 +45,7 @@ import io.github.dipu69_star.kairox.data.remote.CatalogRepository
 import io.github.dipu69_star.kairox.data.remote.CommunityRepository
 import io.github.dipu69_star.kairox.data.remote.InstallHeartbeat
 import io.github.dipu69_star.kairox.data.remote.NotificationRepository
+import io.github.dipu69_star.kairox.data.remote.PostVoteChange
 import io.github.dipu69_star.kairox.data.remote.SocialRepository
 import io.github.dipu69_star.kairox.data.remote.UserDataRepository
 import io.github.dipu69_star.kairox.data.remote.authStateFlow
@@ -500,8 +501,12 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
         val current = userVotes[post.id] ?: 0L
         val dir = if (current == direction.toLong()) 0 else direction
         scope.launch {
-            communityRepo.castVote(post.id, userId, dir)
-            if (dir == 1) {
+            // The notification is driven by what the vote transaction
+            // ACTUALLY did, not by the locally cached vote map: a stale
+            // cache could otherwise send an "upvote" notification for a
+            // tap that really removed the vote (or for a failed write).
+            val change = communityRepo.castVote(post.id, userId, dir).getOrNull()
+            if (change == PostVoteChange.ADDED_UP || change == PostVoteChange.SWITCHED_TO_UP) {
                 notifRepo.createNotification(post.authorId, userId, userName, "post_upvote", post.id,
                     preview = post.title.ifBlank { post.text.take(80) })
             }
@@ -874,7 +879,7 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
             }
         }
         scope.launch {
-            catalogRepo.observePublishedAnime(150).catch { emit(emptyList()) }.collect { docs ->
+            catalogRepo.observePublishedAnime(600).catch { emit(emptyList()) }.collect { docs ->
                 catalogDocs = docs
                 catalog = docs.map { it.toUiAnime() }
                 catalogLoaded = true
