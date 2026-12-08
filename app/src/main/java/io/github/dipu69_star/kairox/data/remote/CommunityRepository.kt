@@ -83,17 +83,29 @@ class CommunityRepository(
             throw error
         }
 
-    /** Feed: pinned first, then newest — filtering by type happens client-side. */
+    /**
+     * Feed: pinned first, then newest — filtering by type happens
+     * client-side. The server query orders by createdAt ONLY: a
+     * two-field orderBy (pinned + createdAt) needs a composite index,
+     * and when that index is missing the whole query fails — the feed
+     * (and Profile's My Posts, which reads the same flow) then stays
+     * empty forever. The pinned-first part is applied client-side
+     * instead, which keeps the exact same order with only the
+     * automatic single-field index.
+     */
     fun observePosts(): Flow<List<CommunityPost>> = flow {
         emitAll(
             db.collection("posts")
-                .orderBy("pinned", Query.Direction.DESCENDING)
                 .orderBy("createdAt", Query.Direction.DESCENDING)
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
                         CommunityPost::class.java,
                         DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedWith(
+                        compareByDescending<CommunityPost> { it.pinned }
+                            .thenByDescending { it.createdAt?.seconds ?: 0L }
+                            .thenByDescending { it.createdAt?.nanoseconds ?: 0 }
                     )
                 }
                 .reportErrors("posts", OperationType.LIST)
