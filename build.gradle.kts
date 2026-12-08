@@ -1,1 +1,8 @@
-Ly8gVG9wLWxldmVsIGJ1aWxkIGZpbGUgd2hlcmUgeW91IGNhbiBhZGQgY29uZmlndXJhdGlvbiBvcHRpb25zIGNvbW1vbiB0byBhbGwgc3ViLXByb2plY3RzL21vZHVsZXMuCnBsdWdpbnMgewogIGFsaWFzKGxpYnMucGx1Z2lucy5hbmRyb2lkLmFwcGxpY2F0aW9uKSBhcHBseSBmYWxzZQogIGFsaWFzKGxpYnMucGx1Z2lucy5rb3RsaW4uY29tcG9zZSkgYXBwbHkgZmFsc2UKICBhbGlhcyhsaWJzLnBsdWdpbnMuZ29vZ2xlLmRldnRvb2xzLmtzcCkgYXBwbHkgZmFsc2UKICBhbGlhcyhsaWJzLnBsdWdpbnMuc2VjcmV0cykgYXBwbHkgZmFsc2UKICBhbGlhcyhsaWJzLnBsdWdpbnMuZ29vZ2xlLnNlcnZpY2VzKSBhcHBseSBmYWxzZQp9Cg==
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+plugins {
+  alias(libs.plugins.android.application) apply false
+  alias(libs.plugins.kotlin.compose) apply false
+  alias(libs.plugins.google.devtools.ksp) apply false
+  alias(libs.plugins.secrets) apply false
+  alias(libs.plugins.google.services) apply false
+}
