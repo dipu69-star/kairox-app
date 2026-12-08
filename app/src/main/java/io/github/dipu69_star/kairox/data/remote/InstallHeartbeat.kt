@@ -1,1 +1,67 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEucmVtb3RlCgppbXBvcnQgYW5kcm9pZC5jb250ZW50LkNvbnRleHQKaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3guUgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC5kYXRhLmxvY2FsLlVzZXJQcmVmZXJlbmNlc0RhdGFTdG9yZQppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5maXJlc3RvcmUuRmllbGRWYWx1ZQppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5maXJlc3RvcmUuRmlyZWJhc2VGaXJlc3RvcmUKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy5Db3JvdXRpbmVTY29wZQppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLkRpc3BhdGNoZXJzCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMubGF1bmNoCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMudGFza3MuYXdhaXQKaW1wb3J0IGphdmEudXRpbC5VVUlECgovKioKICogQW5vbnltb3VzIGF1ZGllbmNlIGhlYXJ0YmVhdCAoMS40LjIpLiBPbiBhcHAgc3RhcnQsIGF0IG1vc3Qgb25jZSBwZXIKICogNiBob3VycyAodHJhY2tlZCBpbiBEYXRhU3RvcmUpOgogKiAgLSBmaXJzdCBldmVyIHJ1bjogZ2VuZXJhdGUgYSBVVUlELCBwZXJzaXN0IGl0LCBhbmQgQ1JFQVRFCiAqICAgIGluc3RhbGxzL3tpZH0gd2l0aCBleGFjdGx5IHtmaXJzdFNlZW4sIGxhc3RTZWVufSAoc2VydmVyIHRpbWVzdGFtcHMpOwogKiAgLSBsYXRlciBydW5zOiB1cGRhdGUgT05MWSBsYXN0U2VlbiB2aWEgYSBmaWVsZCB1cGRhdGUg4oCUIGEgbWVyZ2Utc2V0CiAqICAgIGNvbnRhaW5pbmcgZmlyc3RTZWVuIGlzIGRlbmllZCBieSB0aGUgcnVsZXMsIGFuZCBmaXJzdFNlZW4gbXVzdAogKiAgICBuZXZlciBtb3ZlLgogKiBXb3JrcyBzaWduZWQtb3V0ICh0aGUgcnVsZXMgYWxsb3cgYW55b25lIHRvIGNyZWF0ZS91cGRhdGUgdGhlc2UgZG9jczsKICogb25seSBhZG1pbnMgY2FuIHJlYWQgdGhlbSkuIEZpcmUtYW5kLWZvcmdldCBvbiBJTywgc2lsZW50IG9uIGZhaWx1cmUsCiAqIG5vIFVJLiBUaGUgbG9jYWwgdGltZXN0YW1wIGlzIG9ubHkgc3RhbXBlZCBhZnRlciBhIHN1Y2Nlc3NmdWwgd3JpdGUsCiAqIHNvIGEgZmFpbGVkIHBpbmcgaXMgcmV0cmllZCBvbiB0aGUgbmV4dCBsYXVuY2guCiAqLwpvYmplY3QgSW5zdGFsbEhlYXJ0YmVhdCB7CgogICAgcHJpdmF0ZSBjb25zdCB2YWwgU0lYX0hPVVJTX01TID0gNkwgKiA2MEwgKiA2MEwgKiAxMDAwTAoKICAgIGZ1biByZWNvcmQoY29udGV4dDogQ29udGV4dCwgcHJlZmVyZW5jZXM6IFVzZXJQcmVmZXJlbmNlc0RhdGFTdG9yZSkgewogICAgICAgIHZhbCBhcHBDb250ZXh0ID0gY29udGV4dC5hcHBsaWNhdGlvbkNvbnRleHQKICAgICAgICBDb3JvdXRpbmVTY29wZShEaXNwYXRjaGVycy5JTykubGF1bmNoIHsKICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgIHZhbCBub3cgPSBTeXN0ZW0uY3VycmVudFRpbWVNaWxsaXMoKQogICAgICAgICAgICAgICAgaWYgKG5vdyAtIHByZWZlcmVuY2VzLmxhc3RIZWFydGJlYXRNcygpIDwgU0lYX0hPVVJTX01TKSB7CiAgICAgICAgICAgICAgICAgICAgcmV0dXJuQGxhdW5jaAogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgdmFsIGRiID0gRmlyZWJhc2VGaXJlc3RvcmUuZ2V0SW5zdGFuY2UoCiAgICAgICAgICAgICAgICAgICAgYXBwQ29udGV4dC5nZXRTdHJpbmcoUi5zdHJpbmcuZmlyZXN0b3JlX2RhdGFiYXNlX2lkKQogICAgICAgICAgICAgICAgKQogICAgICAgICAgICAgICAgdmFsIGV4aXN0aW5nSWQgPSBwcmVmZXJlbmNlcy5pbnN0YWxsSWQoKQogICAgICAgICAgICAgICAgaWYgKGV4aXN0aW5nSWQuaXNOdWxsT3JCbGFuaygpKSB7CiAgICAgICAgICAgICAgICAgICAgdmFsIGlkID0gVVVJRC5yYW5kb21VVUlEKCkudG9TdHJpbmcoKQogICAgICAgICAgICAgICAgICAgIGRiLmNvbGxlY3Rpb24oImluc3RhbGxzIikuZG9jdW1lbnQoaWQpCiAgICAgICAgICAgICAgICAgICAgICAgIC5zZXQoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBtYXBPZigKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiZmlyc3RTZWVuIiB0byBGaWVsZFZhbHVlLnNlcnZlclRpbWVzdGFtcCgpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJsYXN0U2VlbiIgdG8gRmllbGRWYWx1ZS5zZXJ2ZXJUaW1lc3RhbXAoKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgKQogICAgICAgICAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICAgICAgICAgIC5hd2FpdCgpCiAgICAgICAgICAgICAgICAgICAgcHJlZmVyZW5jZXMuc2V0SW5zdGFsbElkKGlkKQogICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICBkYi5jb2xsZWN0aW9uKCJpbnN0YWxscyIpLmRvY3VtZW50KGV4aXN0aW5nSWQpCiAgICAgICAgICAgICAgICAgICAgICAgIC51cGRhdGUoImxhc3RTZWVuIiwgRmllbGRWYWx1ZS5zZXJ2ZXJUaW1lc3RhbXAoKSkKICAgICAgICAgICAgICAgICAgICAgICAgLmF3YWl0KCkKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIHByZWZlcmVuY2VzLnNldExhc3RIZWFydGJlYXRNcyhub3cpCiAgICAgICAgICAgIH0gY2F0Y2ggKGU6IEV4Y2VwdGlvbikgewogICAgICAgICAgICAgICAgLy8gU2lsZW50IGJ5IGRlc2lnbjogYXVkaWVuY2UgY291bnRpbmcgbXVzdCBuZXZlciBkaXN0dXJiCiAgICAgICAgICAgICAgICAvLyB0aGUgdXNlci4gVGhlIHRpbWVzdGFtcCBzdGF5cyB1bnN0YW1wZWQsIHNvIHRoZSBuZXh0CiAgICAgICAgICAgICAgICAvLyBsYXVuY2ggcmV0cmllcy4KICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQo=
+package io.github.dipu69_star.kairox.data.remote
+
+import android.content.Context
+import io.github.dipu69_star.kairox.R
+import io.github.dipu69_star.kairox.data.local.UserPreferencesDataStore
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import java.util.UUID
+
+/**
+ * Anonymous audience heartbeat (1.4.2). On app start, at most once per
+ * 6 hours (tracked in DataStore):
+ *  - first ever run: generate a UUID, persist it, and CREATE
+ *    installs/{id} with exactly {firstSeen, lastSeen} (server timestamps);
+ *  - later runs: update ONLY lastSeen via a field update — a merge-set
+ *    containing firstSeen is denied by the rules, and firstSeen must
+ *    never move.
+ * Works signed-out (the rules allow anyone to create/update these docs;
+ * only admins can read them). Fire-and-forget on IO, silent on failure,
+ * no UI. The local timestamp is only stamped after a successful write,
+ * so a failed ping is retried on the next launch.
+ */
+object InstallHeartbeat {
+
+    private const val SIX_HOURS_MS = 6L * 60L * 60L * 1000L
+
+    fun record(context: Context, preferences: UserPreferencesDataStore) {
+        val appContext = context.applicationContext
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val now = System.currentTimeMillis()
+                if (now - preferences.lastHeartbeatMs() < SIX_HOURS_MS) {
+                    return@launch
+                }
+                val db = FirebaseFirestore.getInstance(
+                    appContext.getString(R.string.firestore_database_id)
+                )
+                val existingId = preferences.installId()
+                if (existingId.isNullOrBlank()) {
+                    val id = UUID.randomUUID().toString()
+                    db.collection("installs").document(id)
+                        .set(
+                            mapOf(
+                                "firstSeen" to FieldValue.serverTimestamp(),
+                                "lastSeen" to FieldValue.serverTimestamp()
+                            )
+                        )
+                        .await()
+                    preferences.setInstallId(id)
+                } else {
+                    db.collection("installs").document(existingId)
+                        .update("lastSeen", FieldValue.serverTimestamp())
+                        .await()
+                }
+                preferences.setLastHeartbeatMs(now)
+            } catch (e: Exception) {
+                // Silent by design: audience counting must never disturb
+                // the user. The timestamp stays unstamped, so the next
+                // launch retries.
+            }
+        }
+    }
+}
