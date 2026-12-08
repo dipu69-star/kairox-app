@@ -2,7 +2,6 @@ package io.github.dipu69_star.kairox.ui
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -33,9 +32,6 @@ import io.github.dipu69_star.kairox.data.model.PostComment
 import io.github.dipu69_star.kairox.data.model.SHOP_ITEMS
 import io.github.dipu69_star.kairox.data.model.ShopItemDef
 import io.github.dipu69_star.kairox.data.model.SubtitleTrack
-import io.github.dipu69_star.kairox.data.model.SupportMessage
-import io.github.dipu69_star.kairox.data.model.SupportSenders
-import io.github.dipu69_star.kairox.data.model.SupportTicket
 import io.github.dipu69_star.kairox.data.model.TierRow
 import io.github.dipu69_star.kairox.data.model.UserProfile
 import io.github.dipu69_star.kairox.data.model.VideoAsset
@@ -47,12 +43,9 @@ import io.github.dipu69_star.kairox.data.offline.DownloadUtil
 import io.github.dipu69_star.kairox.data.remote.BlockCheck
 import io.github.dipu69_star.kairox.data.remote.CatalogRepository
 import io.github.dipu69_star.kairox.data.remote.CommunityRepository
-import io.github.dipu69_star.kairox.data.remote.GeminiSupportBrain
 import io.github.dipu69_star.kairox.data.remote.InstallHeartbeat
 import io.github.dipu69_star.kairox.data.remote.NotificationRepository
 import io.github.dipu69_star.kairox.data.remote.SocialRepository
-import io.github.dipu69_star.kairox.data.remote.SupportRepository
-import io.github.dipu69_star.kairox.data.remote.SupportTranscriptLine
 import io.github.dipu69_star.kairox.data.remote.UserDataRepository
 import io.github.dipu69_star.kairox.data.remote.authStateFlow
 import io.github.dipu69_star.kairox.data.remote.onGoogleSignInClicked
@@ -60,12 +53,6 @@ import io.github.dipu69_star.kairox.data.remote.registerWithEmail
 import io.github.dipu69_star.kairox.data.remote.sendPasswordResetEmail
 import io.github.dipu69_star.kairox.data.remote.signInWithEmail
 import io.github.dipu69_star.kairox.data.remote.signOut
-import io.github.dipu69_star.kairox.ui.support.KaiSupportBot
-import io.github.dipu69_star.kairox.ui.support.SupportAction
-import io.github.dipu69_star.kairox.ui.support.SupportChatTurn
-import io.github.dipu69_star.kairox.ui.support.SupportLang
-import io.github.dipu69_star.kairox.ui.support.SupportStrings
-import io.github.dipu69_star.kairox.ui.support.detectSupportLang
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -77,8 +64,6 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -108,18 +93,9 @@ data class PlaybackData(
     val autoPlayNext: Boolean,
 )
 
-data class SupportMsg(
-    val id: Long,
-    val fromUser: Boolean,
-    val text: String,
-    val actions: List<SupportAction> = emptyList(),
-    val askFeedback: Boolean = false,
-    val feedback: Int = 0, // 0 none, 1 solved, 2 not solved
-)
-
 /**
  * The app-state holder (theme pattern): ONE object owns auth state, the
- * catalog, the user library, community/social data, wallet, support and the
+ * catalog, the user library, community/social data, wallet and the
  * update check, and exposes them as Compose snapshot state. The navigation
  * shell is never recreated when auth changes — sign-in/out only mutates the
  * fields here, and the Profile tab simply reflects them.
@@ -137,7 +113,6 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
     val communityRepo = CommunityRepository(db)
     val socialRepo = SocialRepository(db)
     val notifRepo = NotificationRepository(db)
-    val supportRepo = SupportRepository(db)
     val prefsStore = UserPreferencesDataStore(appContext)
 
     // ---- settings (theme pattern: SharedPreferences-backed) ----
@@ -201,7 +176,11 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
     fun register(name: String, email: String, password: String, onSuccess: () -> Unit) {
         authBusy = true; authError = null
         registerWithEmail(name, email, password, scope,
-            onAuthSuccess = { authBusy = false; onSuccess() },
+            onAuthSuccess = {
+                authBusy = false
+                authNotice = "Account created. A verification email was sent — please verify your inbox, then log in."
+                onSuccess()
+            },
             onAuthError = { authBusy = false; authError = it })
     }
 
@@ -253,14 +232,11 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
                 notifications.clear(); notifications.addAll(list.map { it.toUiNotification() })
             }
         }
-        userJobs += scope.launch {
-            supportRepo.observeUserTickets(userId).catch { emit(emptyList()) }.collect { tickets = it }
-        }
     }
 
     private fun stopUserCollectors() {
         userJobs.forEach { it.cancel() }; userJobs.clear()
-        profile = null; wallet = PointsWallet(); notifications.clear(); tickets = emptyList()
+        profile = null; wallet = PointsWallet(); notifications.clear()
         // Guests keep their on-device library (DataStore shelves + local favourites).
         scope.launch { loadGuestLibrary() }
     }
@@ -850,187 +826,6 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
     fun clearSearchHistory() {
         searchHistory.clear()
         scope.launch { prefsStore.clearRecentSearches() }
-    }
-
-    // ---- support (Need Help: Kai bot + tickets) ----
-    val supportChat = mutableStateListOf<SupportMsg>()
-    var supportLang by mutableStateOf(SupportLang.EN)
-        private set
-    var supportShowTicket by mutableStateOf(false)
-    var supportBusy by mutableStateOf(false)
-        private set
-    var tickets by mutableStateOf<List<SupportTicket>>(emptyList())
-        private set
-    var openTicketId by mutableStateOf<String?>(null)
-        private set
-    var ticketMessages by mutableStateOf<List<SupportMessage>>(emptyList())
-        private set
-    private var ticketJob: Job? = null
-    private var guestTicketsJob: Job? = null
-    private var nextSupportId = 1L
-
-    private fun addSupportMsg(fromUser: Boolean, text: String, actions: List<SupportAction> = emptyList(), askFeedback: Boolean = false) {
-        supportChat.add(SupportMsg(nextSupportId++, fromUser, text, actions, askFeedback))
-    }
-
-    fun startSupportIfNeeded() {
-        if (supportChat.isNotEmpty()) return
-        addSupportMsg(false, KaiSupportBot.greeting(if (isSignedIn) userName else null, supportLang))
-        if (uid.isBlank()) loadGuestTickets()
-    }
-
-    fun onSupportTopic(topicId: String) {
-        val topic = KaiSupportBot.topicById(topicId) ?: return
-        addSupportMsg(true, topic.chipLabel)
-        addSupportMsg(false, topic.answer(supportLang), topic.actions, askFeedback = true)
-    }
-
-    fun sendSupportText(raw: String) {
-        val text = raw.trim(); if (text.isBlank() || supportBusy) return
-        if (detectSupportLang(text) == SupportLang.BN) supportLang = SupportLang.BN
-        addSupportMsg(true, text)
-        val topic = KaiSupportBot.route(text)
-        if (topic != null) {
-            addSupportMsg(false, topic.answer(supportLang), topic.actions, askFeedback = true)
-            return
-        }
-        supportBusy = true
-        scope.launch {
-            var answered: String? = null
-            runCatching {
-                val config = supportRepo.getSupportAiConfig()
-                if (config?.isUsable == true) {
-                    val history = supportChat.takeLast(10).map {
-                        SupportChatTurn(if (it.fromUser) SupportSenders.USER else SupportSenders.BOT, it.text)
-                    }
-                    answered = GeminiSupportBrain(config.apiKey, config.model).answer(text, history, supportLang)
-                }
-            }
-            supportBusy = false
-            if (!answered.isNullOrBlank()) {
-                addSupportMsg(false, answered!!, askFeedback = true)
-            } else {
-                addSupportMsg(false, KaiSupportBot.fallbackAnswer(supportLang),
-                    actions = listOf(SupportAction.CONTACT_SUPPORT))
-            }
-        }
-    }
-
-    fun onSupportFeedback(msgId: Long, solved: Boolean) {
-        val idx = supportChat.indexOfFirst { it.id == msgId }
-        if (idx >= 0) supportChat[idx] = supportChat[idx].copy(feedback = if (solved) 1 else 2, askFeedback = false)
-        if (solved) {
-            addSupportMsg(false, SupportStrings.solvedThanks(supportLang))
-        } else {
-            addSupportMsg(false, SupportStrings.notSolvedIntro(supportLang))
-            supportShowTicket = true
-        }
-    }
-
-    fun runSupportAction(action: SupportAction, openSettings: () -> Unit) {
-        when (action) {
-            SupportAction.OPEN_SETTINGS -> openSettings()
-            SupportAction.CONTACT_SUPPORT, SupportAction.REPORT_BROKEN_EPISODE -> supportShowTicket = true
-            SupportAction.CLEAR_CACHE -> scope.launch {
-                val result = withContext(Dispatchers.IO) {
-                    val dir = appContext.cacheDir
-                    val size = dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
-                    dir.listFiles()?.forEach { it.deleteRecursively() }
-                    size
-                }
-                addSupportMsg(false, if (result > 0) {
-                    SupportStrings.cacheCleared("%.1f MB".format(result / 1_000_000.0), supportLang)
-                } else SupportStrings.cacheAlreadyClean(supportLang))
-            }
-            SupportAction.CHECK_UPDATE -> {
-                checkUpdate { available ->
-                    addSupportMsg(false, when {
-                        available -> SupportStrings.updateAvailable(updateInfo?.latestVersionName ?: "", supportLang)
-                        updateInfo == null && lastUpdateCheckFailed -> SupportStrings.updateCheckFailed(supportLang)
-                        else -> SupportStrings.upToDate(BuildConfig.VERSION_NAME, supportLang)
-                    })
-                }
-            }
-            SupportAction.TEST_CONNECTION -> scope.launch {
-                val result = supportRepo.testConnection()
-                addSupportMsg(false, result.fold(
-                    onSuccess = { SupportStrings.connectionPassed(it, supportLang) },
-                    onFailure = { SupportStrings.connectionFailed(supportLang) }
-                ))
-            }
-        }
-    }
-
-    fun submitTicket(summary: String, details: String, onDone: (Boolean) -> Unit) {
-        scope.launch {
-            val diagnostics = mapOf(
-                "appVersion" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                "androidVersion" to Build.VERSION.RELEASE,
-                "device" to "${Build.MANUFACTURER} ${Build.MODEL}",
-                "account" to (firebaseUser?.email ?: "guest"),
-            )
-            val transcript = supportChat.map {
-                SupportTranscriptLine(
-                    if (it.fromUser) SupportSenders.USER else SupportSenders.BOT,
-                    it.text,
-                    if (it.fromUser) userName else "Kai"
-                )
-            }
-            val guest = uid.isBlank()
-            var token = ""
-            if (guest) {
-                token = prefsStore.guestSupportToken() ?: java.util.UUID.randomUUID().toString()
-                    .also { prefsStore.setGuestSupportToken(it) }
-            }
-            val result = supportRepo.createTicket(
-                userId = if (guest) "guest" else uid,
-                userEmail = firebaseUser?.email ?: "",
-                displayName = if (guest) "" else userName,
-                guestName = if (guest) userName else "",
-                guestToken = token,
-                summary = summary,
-                details = details,
-                diagnostics = diagnostics,
-                transcript = transcript,
-            )
-            if (result.isSuccess) {
-                supportShowTicket = false
-                addSupportMsg(false, SupportStrings.ticketCreated(supportLang))
-                if (guest) {
-                    result.getOrNull()?.let { prefsStore.addGuestTicketId(it) }
-                    loadGuestTickets()
-                }
-            }
-            onDone(result.isSuccess)
-        }
-    }
-
-    private fun loadGuestTickets() {
-        guestTicketsJob?.cancel()
-        guestTicketsJob = scope.launch {
-            val ids = prefsStore.guestTicketIds()
-            if (ids.isEmpty()) { tickets = emptyList(); return@launch }
-            supportRepo.observeGuestTickets(ids).catch { emit(emptyList()) }.collect { tickets = it }
-        }
-    }
-
-    fun openTicket(ticketId: String) {
-        openTicketId = ticketId
-        ticketJob?.cancel()
-        ticketMessages = emptyList()
-        ticketJob = scope.launch {
-            supportRepo.observeMessages(ticketId).catch { emit(emptyList()) }.collect { ticketMessages = it }
-        }
-    }
-
-    fun closeTicket() {
-        openTicketId = null
-        ticketJob?.cancel()
-    }
-
-    fun postTicketMessage(text: String) {
-        val ticketId = openTicketId ?: return
-        scope.launch { supportRepo.postMessage(ticketId, SupportSenders.USER, text, userName) }
     }
 
     // ---- in-app update ----
