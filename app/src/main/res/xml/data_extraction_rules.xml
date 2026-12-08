@@ -1,1 +1,19 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tCiAgIFNhbXBsZSBkYXRhIGV4dHJhY3Rpb24gcnVsZXMgZmlsZTsgdW5jb21tZW50IGFuZCBjdXN0b21pemUgYXMgbmVjZXNzYXJ5LgogICBTZWUgaHR0cHM6Ly9kZXZlbG9wZXIuYW5kcm9pZC5jb20vYWJvdXQvdmVyc2lvbnMvMTIvYmFja3VwLXJlc3RvcmUjeG1sLWNoYW5nZXMKICAgZm9yIGRldGFpbHMuCi0tPgo8ZGF0YS1leHRyYWN0aW9uLXJ1bGVzPgogICAgPGNsb3VkLWJhY2t1cD4KICAgICAgICA8IS0tIFRPRE86IFVzZSA8aW5jbHVkZT4gYW5kIDxleGNsdWRlPiB0byBjb250cm9sIHdoYXQgaXMgYmFja2VkIHVwLgogICAgICAgIDxpbmNsdWRlIC4uLi8+CiAgICAgICAgPGV4Y2x1ZGUgLi4uLz4KICAgICAgICAtLT4KICAgIDwvY2xvdWQtYmFja3VwPgogICAgPCEtLQogICAgPGRldmljZS10cmFuc2Zlcj4KICAgICAgICA8aW5jbHVkZSAuLi4vPgogICAgICAgIDxleGNsdWRlIC4uLi8+CiAgICA8L2RldmljZS10cmFuc2Zlcj4KICAgIC0tPgo8L2RhdGEtZXh0cmFjdGlvbi1ydWxlcz4K
+<?xml version="1.0" encoding="utf-8"?><!--
+   Sample data extraction rules file; uncomment and customize as necessary.
+   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   for details.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- TODO: Use <include> and <exclude> to control what is backed up.
+        <include .../>
+        <exclude .../>
+        -->
+    </cloud-backup>
+    <!--
+    <device-transfer>
+        <include .../>
+        <exclude .../>
+    </device-transfer>
+    -->
+</data-extraction-rules>
