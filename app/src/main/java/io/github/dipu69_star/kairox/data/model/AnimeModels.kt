@@ -1,1 +1,283 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubW9kZWwKCmltcG9ydCBhbmRyb2lkeC5hbm5vdGF0aW9uLktlZXAKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuVGltZXN0YW1wCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5Eb2N1bWVudElkCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5JZ25vcmVFeHRyYVByb3BlcnRpZXMKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuZmlyZXN0b3JlLlNlcnZlclRpbWVzdGFtcAoKc2VhbGVkIGludGVyZmFjZSBVaVN0YXRlPG91dCBUPiB7CiAgICBkYXRhIG9iamVjdCBMb2FkaW5nIDogVWlTdGF0ZTxOb3RoaW5nPgogICAgZGF0YSBjbGFzcyBTdWNjZXNzPFQ+KHZhbCBkYXRhOiBUKSA6IFVpU3RhdGU8VD4KICAgIGRhdGEgY2xhc3MgRXJyb3IodmFsIG1lc3NhZ2U6IFN0cmluZykgOiBVaVN0YXRlPE5vdGhpbmc+Cn0KCmVudW0gY2xhc3MgVGhlbWVNb2RlKHZhbCBzZXJpYWxpemVkOiBTdHJpbmcsIHZhbCBsYWJlbDogU3RyaW5nKSB7CiAgICBEQVJLKCJkYXJrIiwgIkRhcmsgKEthaVJveCBPYnNpZGlhbikiKSwKICAgIExJR0hUKCJsaWdodCIsICJMaWdodCIpLAogICAgU1lTVEVNKCJzeXN0ZW0iLCAiU3lzdGVtIERlZmF1bHQiKTsKCiAgICBjb21wYW5pb24gb2JqZWN0IHsKICAgICAgICBmdW4gZnJvbVNlcmlhbGl6ZWQocmF3OiBTdHJpbmc/KTogVGhlbWVNb2RlID0KICAgICAgICAgICAgZW50cmllcy5maXJzdE9yTnVsbCB7IGl0LnNlcmlhbGl6ZWQuZXF1YWxzKHJhdywgaWdub3JlQ2FzZSA9IHRydWUpIH0gPzogREFSSwogICAgfQp9CgplbnVtIGNsYXNzIFdhdGNobGlzdFN0YXR1cyh2YWwgc2VyaWFsaXplZDogU3RyaW5nLCB2YWwgbGFiZWw6IFN0cmluZykgewogICAgV0FUQ0hJTkcoIndhdGNoaW5nIiwgIldhdGNoaW5nIiksCiAgICBQTEFOX1RPX1dBVENIKCJwbGFuX3RvX3dhdGNoIiwgIlBsYW4gdG8gV2F0Y2giKSwKICAgIENPTVBMRVRFRCgiY29tcGxldGVkIiwgIkNvbXBsZXRlZCIpOwoKICAgIGNvbXBhbmlvbiBvYmplY3QgewogICAgICAgIGZ1biBmcm9tU2VyaWFsaXplZChyYXc6IFN0cmluZz8pOiBXYXRjaGxpc3RTdGF0dXMgPQogICAgICAgICAgICBlbnRyaWVzLmZpcnN0T3JOdWxsIHsgaXQuc2VyaWFsaXplZC5lcXVhbHMocmF3LCBpZ25vcmVDYXNlID0gdHJ1ZSkgfSA/OiBQTEFOX1RPX1dBVENICiAgICB9Cn0KCkBLZWVwCkBJZ25vcmVFeHRyYVByb3BlcnRpZXMKZGF0YSBjbGFzcyBBbmltZSgKICAgIEBEb2N1bWVudElkIHZhbCBpZDogU3RyaW5nID0gIiIsCiAgICB2YWwgdGl0bGU6IFN0cmluZyA9ICIiLAogICAgdmFsIGFsdGVybmF0ZVRpdGxlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBzeW5vcHNpczogU3RyaW5nID0gIiIsCiAgICB2YWwgcG9zdGVyVXJsOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBiYW5uZXJVcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIHJlbGVhc2VZZWFyOiBMb25nID0gMEwsCiAgICB2YWwgc3RhdHVzOiBTdHJpbmcgPSAib25nb2luZyIsCiAgICAvLyBPcHRpb25hbCBjYXRhbG9nIG1ldGFkYXRhIHdyaXR0ZW4gYnkgdGhlIGFkbWluIHBhbmVsIChQaGFzZSAzKS4gQmxhbmsgPSBub3Qgc2V0OwogICAgLy8gYmFkZ2VzIHJlbmRlciBvbmx5IHdoZW4gdGhlc2UgYXJlIHBvcHVsYXRlZC4gTmV2ZXIgZGVyaXZlZCBmcm9tIG90aGVyIGZpZWxkcy4KICAgIHZhbCB0eXBlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhZ2VSYXRpbmc6IFN0cmluZyA9ICIiLAogICAgLy8gT3B0aW9uYWwgd2Vla2x5IHNpbXVsY2FzdCBzbG90IHdyaXR0ZW4gYnkgdGhlIGFkbWluIHBhbmVsIChTY2hlZHVsZQogICAgLy8gc2NyZWVuKS4gYWlyRGF5IGZvbGxvd3MgdGhlIHBhbmVsIGNvbnZlbnRpb24gMCA9IFN1bmRheSAuLiA2ID0gU2F0dXJkYXk7CiAgICAvLyBudWxsID0gbm90IHNldC4gYWlyVGltZSBpcyBhIGZyZWUtdGV4dCAiSEg6bW0iLXN0eWxlIGxhYmVsLCBibGFuayA9IG5vbmUuCiAgICB2YWwgYWlyRGF5OiBJbnQ/ID0gbnVsbCwKICAgIHZhbCBhaXJUaW1lOiBTdHJpbmcgPSAiIiwKICAgIHZhbCByYXRpbmc6IERvdWJsZSA9IDAuMCwKICAgIHZhbCBwb3B1bGFyaXR5U2NvcmU6IExvbmcgPSAwTCwKICAgIHZhbCBlcGlzb2RlQ291bnQ6IExvbmcgPSAwTCwKICAgIHZhbCBmZWF0dXJlZDogQm9vbGVhbiA9IGZhbHNlLAogICAgdmFsIHRyZW5kaW5nOiBCb29sZWFuID0gZmFsc2UsCiAgICB2YWwgcG9wdWxhcjogQm9vbGVhbiA9IGZhbHNlLAogICAgdmFsIHB1Ymxpc2hlZDogQm9vbGVhbiA9IHRydWUsCiAgICB2YWwgZ2VucmVJZHM6IExpc3Q8U3RyaW5nPiA9IGVtcHR5TGlzdCgpLAogICAgdmFsIGdlbnJlTmFtZXM6IExpc3Q8U3RyaW5nPiA9IGVtcHR5TGlzdCgpLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIEdlbnJlKAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBuYW1lOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBzbHVnOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBkZXNjcmlwdGlvbjogU3RyaW5nID0gIiIsCiAgICB2YWwgaW1hZ2VVcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIGFjY2VudENvbG9yOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBzb3J0T3JkZXI6IExvbmcgPSAwTCwKICAgIHZhbCBhY3RpdmU6IEJvb2xlYW4gPSB0cnVlLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbAopCgpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgU2Vhc29uKAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhbmltZUlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBzZWFzb25OdW1iZXI6IExvbmcgPSAxTCwKICAgIHZhbCB0aXRsZTogU3RyaW5nID0gIiIsCiAgICB2YWwgZXBpc29kZUNvdW50OiBMb25nID0gMEwsCiAgICB2YWwgcHVibGlzaGVkOiBCb29sZWFuID0gdHJ1ZSwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIEVwaXNvZGUoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGFuaW1lSWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHNlYXNvbklkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhbmltZVRpdGxlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBzZWFzb25OdW1iZXI6IExvbmcgPSAxTCwKICAgIHZhbCBlcGlzb2RlTnVtYmVyOiBMb25nID0gMUwsCiAgICB2YWwgdGl0bGU6IFN0cmluZyA9ICIiLAogICAgdmFsIHN5bm9wc2lzOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB0aHVtYm5haWxVcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIGhsc1VybDogU3RyaW5nID0gIiIsCiAgICB2YWwgdmlkZW9Vcmw6IFN0cmluZyA9ICIiLAogICAgLy8gQ2F0YWxvZyBwcm9ncmFtbWUgbWV0YWRhdGEgKHdyaXR0ZW4gcGVyIGVwaXNvZGUgc2luY2UgdGhlIGV4cGFuc2lvbgogICAgLy8gd2F2ZXMpOiAiZHViIi8ic3ViIiBhdWRpbyBjbGFzc2lmaWNhdGlvbiBhbmQgc3VidGl0bGUga2luZAogICAgLy8gKCJlbWJlZGRlZCIvImhhcmRzdWIiLyJub25lIikuIEJsYW5rID0gbm90IHJlY29yZGVkLiBVc2VkIGJ5IHRoZQogICAgLy8gZGV0YWlscyBzY3JlZW4ncyBsYW5ndWFnZS9zdWJ0aXRsZSBhdmFpbGFiaWxpdHkgcm93cyDigJQgbmV2ZXIgZGVyaXZlZC4KICAgIHZhbCBhdWRpb1R5cGU6IFN0cmluZyA9ICIiLAogICAgLy8gUmVhbCBhdWRpbyBsYW5ndWFnZSBjb2RlcyBwcm9iZWQgZnJvbSB0aGUgZmlsZSBpdHNlbGYgKGUuZy4KICAgIC8vIFsiaGluIiwiZW5nIiwianBuIl0pLCB3cml0dGVuIGJ5IHRoZSBjYXRhbG9nIHByb2dyYW1tZSBmb3IKICAgIC8vIG11bHRpLWF1ZGlvIGVwaXNvZGVzLiBFbXB0eSA9IG5vdCBwcm9iZWQuIFRoZSBkZXRhaWxzIHNjcmVlbiBsaXN0cwogICAgLy8gdGhlc2UgbGFuZ3VhZ2VzIGluIGl0cyBBdWRpbyBhdmFpbGFiaWxpdHkgcm93LgogICAgdmFsIGF1ZGlvTGFuZ3VhZ2VzOiBMaXN0PFN0cmluZz4gPSBlbXB0eUxpc3QoKSwKICAgIHZhbCBzdWJ0aXRsZVR5cGU6IFN0cmluZyA9ICIiLAogICAgdmFsIGR1cmF0aW9uU2Vjb25kczogTG9uZyA9IDBMLAogICAgdmFsIGludHJvU3RhcnRTZWM6IExvbmc/ID0gbnVsbCwKICAgIHZhbCBpbnRyb0VuZFNlYzogTG9uZz8gPSBudWxsLAogICAgdmFsIG91dHJvU3RhcnRTZWM6IExvbmc/ID0gbnVsbCwKICAgIHZhbCBwdWJsaXNoZWQ6IEJvb2xlYW4gPSB0cnVlLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKSB7CiAgICB2YWwgYmVzdFN0cmVhbVVybDogU3RyaW5nCiAgICAgICAgZ2V0KCkgPSBobHNVcmwuaWZCbGFuayB7IHZpZGVvVXJsIH0KfQoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIFZpZGVvQXNzZXQoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGVwaXNvZGVJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgcXVhbGl0eUxhYmVsOiBTdHJpbmcgPSAiIiwKICAgIHZhbCByZXNvbHV0aW9uSGVpZ2h0OiBMb25nID0gMEwsCiAgICB2YWwgaGxzVXJsOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBzdHJlYW1Vcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIG1pbWVUeXBlOiBTdHJpbmcgPSAiYXBwbGljYXRpb24veC1tcGVnVVJMIiwKICAgIHZhbCBzdGF0dXM6IFN0cmluZyA9ICJyZWFkeSIsCiAgICB2YWwgYml0cmF0ZUticHM6IExvbmcgPSAwTCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKSB7CiAgICB2YWwgYmVzdFVybDogU3RyaW5nCiAgICAgICAgZ2V0KCkgPSBobHNVcmwuaWZCbGFuayB7IHN0cmVhbVVybCB9Cn0KCkBLZWVwCkBJZ25vcmVFeHRyYVByb3BlcnRpZXMKZGF0YSBjbGFzcyBTdWJ0aXRsZVRyYWNrKAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBlcGlzb2RlSWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGxhbmd1YWdlQ29kZTogU3RyaW5nID0gIiIsCiAgICB2YWwgbGFiZWw6IFN0cmluZyA9ICIiLAogICAgdmFsIHVybDogU3RyaW5nID0gIiIsCiAgICB2YWwgbWltZVR5cGU6IFN0cmluZyA9ICJ0ZXh0L3Z0dCIsCiAgICB2YWwgZGVmYXVsdFRyYWNrOiBCb29sZWFuID0gZmFsc2UsCiAgICB2YWwgYWN0aXZlOiBCb29sZWFuID0gdHJ1ZSwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIFVzZXJQcm9maWxlKAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB1c2VySWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGRpc3BsYXlOYW1lOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBlbWFpbDogU3RyaW5nID0gIiIsCiAgICB2YWwgcGhvdG9Vcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIHJvbGU6IFN0cmluZyA9ICJ1c2VyIiwKICAgIHZhbCBwcmVmZXJyZWRRdWFsaXR5OiBTdHJpbmcgPSAiQXV0byIsCiAgICB2YWwgcHJlZmVycmVkU3VidGl0bGVMYW5nOiBTdHJpbmcgPSAib2ZmIiwKICAgIHZhbCBhdXRvUGxheU5leHQ6IEJvb2xlYW4gPSB0cnVlLAogICAgdmFsIHRoZW1lTW9kZTogU3RyaW5nID0gImRhcmsiLAogICAgLy8gUHJvZmlsZSBjdXN0b21pemF0aW9uIChydWxlcyB2NSspOiBhbGwgb3B0aW9uYWwsIGJsYW5rID0gbm90IHNldC4KICAgIC8vIGFjY2VudEtleSBwaWNrcyBvbmUgb2YgdGhlIHByZXNldCBncmFkaWVudHMgaW4gUHJvZmlsZUFjY2VudHMuCiAgICB2YWwgYmlvOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBiYW5uZXJVcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIGFjY2VudEtleTogU3RyaW5nID0gIiIsCiAgICAvLyBHYWxsZXJ5LXBpY2tlZCBwcm9maWxlIGltYWdlcyAoMS40LjQsIHJ1bGVzIHY4KTogQmFzZTY0IEpQRUcgc3RvcmVkCiAgICAvLyBvbiB0aGUgcHJvZmlsZSBkb2MgaXRzZWxmIChubyBGaXJlYmFzZSBTdG9yYWdlIGluIHRoaXMgcHJvamVjdCkuCiAgICAvLyBwaG90b0RhdGEgaXMgY2FwcGVkIGF0IDE2MDAwMCBjaGFycyBhbmQgYmFubmVyRGF0YSBhdCA0MDAwMDAgY2hhcnMKICAgIC8vIGJ5IHRoZSBydWxlczsgdGhlIHBpY2tlciBlbmNvZGVzIHdlbGwgdW5kZXIgdGhvc2UgY2Fwcy4gRGlzcGxheQogICAgLy8gcHJpb3JpdHkgaXMgZGF0YSA+IFVSTCA+IGluaXRpYWwvYWNjZW50IGZhbGxiYWNrLiBUaGVzZSBtdXN0IE5FVkVSCiAgICAvLyBiZSBjb3BpZWQgaW50byBDb21tdW5pdHkgYXV0aG9yUGhvdG9VcmwgKGNhcHBlZCBhdCAxMDAwIGNoYXJzKS4KICAgIHZhbCBwaG90b0RhdGE6IFN0cmluZyA9ICIiLAogICAgdmFsIGJhbm5lckRhdGE6IFN0cmluZyA9ICIiLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIFdhdGNoSGlzdG9yeUVudHJ5KAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB1c2VySWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGFuaW1lSWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGVwaXNvZGVJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVUaXRsZTogU3RyaW5nID0gIiIsCiAgICB2YWwgZXBpc29kZVRpdGxlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBlcGlzb2RlTnVtYmVyOiBMb25nID0gMUwsCiAgICB2YWwgc2Vhc29uTnVtYmVyOiBMb25nID0gMUwsCiAgICB2YWwgcG9zdGVyVXJsOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB0aHVtYm5haWxVcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIHBvc2l0aW9uTXM6IExvbmcgPSAwTCwKICAgIHZhbCBkdXJhdGlvbk1zOiBMb25nID0gMEwsCiAgICB2YWwgcHJvZ3Jlc3NQZXJjZW50OiBMb25nID0gMEwsCiAgICB2YWwgY29tcGxldGVkOiBCb29sZWFuID0gZmFsc2UsCiAgICBAU2VydmVyVGltZXN0YW1wIHZhbCBsYXN0V2F0Y2hlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwsCiAgICBAU2VydmVyVGltZXN0YW1wIHZhbCB1cGRhdGVkQXQ6IFRpbWVzdGFtcD8gPSBudWxsCikKCkBLZWVwCkBJZ25vcmVFeHRyYVByb3BlcnRpZXMKZGF0YSBjbGFzcyBXYXRjaGxpc3RFbnRyeSgKICAgIEBEb2N1bWVudElkIHZhbCBpZDogU3RyaW5nID0gIiIsCiAgICB2YWwgdXNlcklkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhbmltZUlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhbmltZVRpdGxlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBwb3N0ZXJVcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIHN0YXR1czogU3RyaW5nID0gInBsYW5fdG9fd2F0Y2giLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIEZhdm9yaXRlRW50cnkoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHVzZXJJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVUaXRsZTogU3RyaW5nID0gIiIsCiAgICB2YWwgcG9zdGVyVXJsOiBTdHJpbmcgPSAiIiwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwsCiAgICBAU2VydmVyVGltZXN0YW1wIHZhbCB1cGRhdGVkQXQ6IFRpbWVzdGFtcD8gPSBudWxsCikKCi8qKgogKiBJbi1hcHAgdXBkYXRlIGluZm8sIHJlYWQgbWFudWFsbHkgZnJvbSB0aGUgRmlyZXN0b3JlIGRvYwogKiBhcHBTZXR0aW5ncy9tb2JpbGUuIEFsbCBmaXZlIGZpZWxkcyBtdXN0IGJlIHByZXNlbnQgaW4gdGhlIGRvYzsgaWYgYW55IGlzCiAqIG1pc3NpbmcgdGhlIGFwcCB0cmVhdHMgaXQgYXMgIm5vIHVwZGF0ZSBpbmZvIiBhbmQgc2hvd3Mgbm90aGluZy4KICovCkBLZWVwCmRhdGEgY2xhc3MgQXBwVXBkYXRlSW5mbygKICAgIHZhbCBsYXRlc3RWZXJzaW9uQ29kZTogTG9uZywKICAgIHZhbCBsYXRlc3RWZXJzaW9uTmFtZTogU3RyaW5nLAogICAgdmFsIHVwZGF0ZUFwa1VybDogU3RyaW5nLAogICAgdmFsIHVwZGF0ZU5vdGVzOiBTdHJpbmcsCiAgICB2YWwgZm9yY2VVcGRhdGU6IEJvb2xlYW4sCiAgICAvLyBPcHRpb25hbCBpbnRlZ3JpdHkgZmllbGRzICgxLjQuOCspOiB3aGVuIHRoZSBkb2MgY2FycmllcyB0aGVtLCB0aGUKICAgIC8vIGluLWFwcCBkb3dubG9hZGVyIHZlcmlmaWVzIHRoZSBmaW5pc2hlZCBmaWxlIGFnYWluc3QgdGhlbSBiZWZvcmUKICAgIC8vIG9mZmVyaW5nIHRoZSBpbnN0YWxsOyB3aGVuIGFic2VudCwgdGhlIHByb2JlZCBjb250ZW50IGxlbmd0aCBpcwogICAgLy8gdGhlIHZlcmlmaWNhdGlvbiBnYXRlLgogICAgdmFsIGV4cGVjdGVkU2l6ZUJ5dGVzOiBMb25nPyA9IG51bGwsCiAgICB2YWwgZXhwZWN0ZWRTaGEyNTY6IFN0cmluZz8gPSBudWxsCikKCkBLZWVwCkBJZ25vcmVFeHRyYVByb3BlcnRpZXMKZGF0YSBjbGFzcyBBcHBTZXR0aW5ncygKICAgIEBEb2N1bWVudElkIHZhbCBpZDogU3RyaW5nID0gIiIsCiAgICB2YWwgbWFpbnRlbmFuY2VNb2RlOiBCb29sZWFuID0gZmFsc2UsCiAgICB2YWwgbWFpbnRlbmFuY2VNZXNzYWdlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBmZWF0dXJlZEJhbm5lclRpdGxlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBtaW5BbmRyb2lkVmVyc2lvbjogTG9uZyA9IDFMLAogICAgdmFsIHN1cHBvcnRFbWFpbDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5ub3VuY2VtZW50OiBTdHJpbmcgPSAiIiwKICAgIC8vIEhvbWUgYW5ub3VuY2VtZW50IGJhbm5lciAoMS40LjUrLCB3cml0dGVuIGZyb20gdGhlIGFkbWluIHBhbmVsJ3MKICAgIC8vIOCmmOCni+Cmt+Cmo+CmviAvIEJhbm5lciBzZWN0aW9uIGludG8gYXBwU2V0dGluZ3MvbW9iaWxlKS4gVGhlIGJhbm5lciBzaG93cwogICAgLy8gb25seSB3aGVuIGJhbm5lckFjdGl2ZSBpcyB0cnVlIGFuZCBhbm5vdW5jZW1lbnQgaXMgbm9uLWJsYW5rLgogICAgdmFsIGJhbm5lckFjdGl2ZTogQm9vbGVhbiA9IGZhbHNlLAogICAgLy8gImluZm8iIChjeWFuKSBvciAid2FybmluZyIgKGFtYmVyKTsgYW55dGhpbmcgZWxzZSByZW5kZXJzIGFzIGluZm8uCiAgICB2YWwgYmFubmVyVHlwZTogU3RyaW5nID0gImluZm8iLAogICAgLy8gT3B0aW9uYWwgdGFwIHRhcmdldCBmb3IgdGhlIGJhbm5lcjsgYmxhbmsgPSBiYW5uZXIgaXMgbm90IHRhcHBhYmxlLgogICAgdmFsIGJhbm5lckxpbms6IFN0cmluZyA9ICIiLAogICAgdmFsIGJhbm5lckxpbmtUZXh0OiBTdHJpbmcgPSAiIiwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQo=
+package io.github.dipu69_star.kairox.data.model
+
+import androidx.annotation.Keep
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.ServerTimestamp
+
+sealed interface UiState<out T> {
+    data object Loading : UiState<Nothing>
+    data class Success<T>(val data: T) : UiState<T>
+    data class Error(val message: String) : UiState<Nothing>
+}
+
+enum class ThemeMode(val serialized: String, val label: String) {
+    DARK("dark", "Dark (KaiRox Obsidian)"),
+    LIGHT("light", "Light"),
+    SYSTEM("system", "System Default");
+
+    companion object {
+        fun fromSerialized(raw: String?): ThemeMode =
+            entries.firstOrNull { it.serialized.equals(raw, ignoreCase = true) } ?: DARK
+    }
+}
+
+enum class WatchlistStatus(val serialized: String, val label: String) {
+    WATCHING("watching", "Watching"),
+    PLAN_TO_WATCH("plan_to_watch", "Plan to Watch"),
+    COMPLETED("completed", "Completed");
+
+    companion object {
+        fun fromSerialized(raw: String?): WatchlistStatus =
+            entries.firstOrNull { it.serialized.equals(raw, ignoreCase = true) } ?: PLAN_TO_WATCH
+    }
+}
+
+@Keep
+@IgnoreExtraProperties
+data class Anime(
+    @DocumentId val id: String = "",
+    val title: String = "",
+    val alternateTitle: String = "",
+    val synopsis: String = "",
+    val posterUrl: String = "",
+    val bannerUrl: String = "",
+    val releaseYear: Long = 0L,
+    val status: String = "ongoing",
+    // Optional catalog metadata written by the admin panel (Phase 3). Blank = not set;
+    // badges render only when these are populated. Never derived from other fields.
+    val type: String = "",
+    val ageRating: String = "",
+    // Optional weekly simulcast slot written by the admin panel (Schedule
+    // screen). airDay follows the panel convention 0 = Sunday .. 6 = Saturday;
+    // null = not set. airTime is a free-text "HH:mm"-style label, blank = none.
+    val airDay: Int? = null,
+    val airTime: String = "",
+    val rating: Double = 0.0,
+    val popularityScore: Long = 0L,
+    val episodeCount: Long = 0L,
+    val featured: Boolean = false,
+    val trending: Boolean = false,
+    val popular: Boolean = false,
+    val published: Boolean = true,
+    val genreIds: List<String> = emptyList(),
+    val genreNames: List<String> = emptyList(),
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class Genre(
+    @DocumentId val id: String = "",
+    val name: String = "",
+    val slug: String = "",
+    val description: String = "",
+    val imageUrl: String = "",
+    val accentColor: String = "",
+    val sortOrder: Long = 0L,
+    val active: Boolean = true,
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class Season(
+    @DocumentId val id: String = "",
+    val animeId: String = "",
+    val seasonNumber: Long = 1L,
+    val title: String = "",
+    val episodeCount: Long = 0L,
+    val published: Boolean = true,
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class Episode(
+    @DocumentId val id: String = "",
+    val animeId: String = "",
+    val seasonId: String = "",
+    val animeTitle: String = "",
+    val seasonNumber: Long = 1L,
+    val episodeNumber: Long = 1L,
+    val title: String = "",
+    val synopsis: String = "",
+    val thumbnailUrl: String = "",
+    val hlsUrl: String = "",
+    val videoUrl: String = "",
+    // Catalog programme metadata (written per episode since the expansion
+    // waves): "dub"/"sub" audio classification and subtitle kind
+    // ("embedded"/"hardsub"/"none"). Blank = not recorded. Used by the
+    // details screen's language/subtitle availability rows — never derived.
+    val audioType: String = "",
+    // Real audio language codes probed from the file itself (e.g.
+    // ["hin","eng","jpn"]), written by the catalog programme for
+    // multi-audio episodes. Empty = not probed. The details screen lists
+    // these languages in its Audio availability row.
+    val audioLanguages: List<String> = emptyList(),
+    val subtitleType: String = "",
+    val durationSeconds: Long = 0L,
+    val introStartSec: Long? = null,
+    val introEndSec: Long? = null,
+    val outroStartSec: Long? = null,
+    val published: Boolean = true,
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+) {
+    val bestStreamUrl: String
+        get() = hlsUrl.ifBlank { videoUrl }
+}
+
+@Keep
+@IgnoreExtraProperties
+data class VideoAsset(
+    @DocumentId val id: String = "",
+    val episodeId: String = "",
+    val animeId: String = "",
+    val qualityLabel: String = "",
+    val resolutionHeight: Long = 0L,
+    val hlsUrl: String = "",
+    val streamUrl: String = "",
+    val mimeType: String = "application/x-mpegURL",
+    val status: String = "ready",
+    val bitrateKbps: Long = 0L,
+    @ServerTimestamp val createdAt: Timestamp? = null
+) {
+    val bestUrl: String
+        get() = hlsUrl.ifBlank { streamUrl }
+}
+
+@Keep
+@IgnoreExtraProperties
+data class SubtitleTrack(
+    @DocumentId val id: String = "",
+    val episodeId: String = "",
+    val languageCode: String = "",
+    val label: String = "",
+    val url: String = "",
+    val mimeType: String = "text/vtt",
+    val defaultTrack: Boolean = false,
+    val active: Boolean = true,
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class UserProfile(
+    @DocumentId val id: String = "",
+    val userId: String = "",
+    val displayName: String = "",
+    val email: String = "",
+    val photoUrl: String = "",
+    val role: String = "user",
+    val preferredQuality: String = "Auto",
+    val preferredSubtitleLang: String = "off",
+    val autoPlayNext: Boolean = true,
+    val themeMode: String = "dark",
+    // Profile customization (rules v5+): all optional, blank = not set.
+    // accentKey picks one of the preset gradients in ProfileAccents.
+    val bio: String = "",
+    val bannerUrl: String = "",
+    val accentKey: String = "",
+    // Gallery-picked profile images (1.4.4, rules v8): Base64 JPEG stored
+    // on the profile doc itself (no Firebase Storage in this project).
+    // photoData is capped at 160000 chars and bannerData at 400000 chars
+    // by the rules; the picker encodes well under those caps. Display
+    // priority is data > URL > initial/accent fallback. These must NEVER
+    // be copied into Community authorPhotoUrl (capped at 1000 chars).
+    val photoData: String = "",
+    val bannerData: String = "",
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class WatchHistoryEntry(
+    @DocumentId val id: String = "",
+    val userId: String = "",
+    val animeId: String = "",
+    val episodeId: String = "",
+    val animeTitle: String = "",
+    val episodeTitle: String = "",
+    val episodeNumber: Long = 1L,
+    val seasonNumber: Long = 1L,
+    val posterUrl: String = "",
+    val thumbnailUrl: String = "",
+    val positionMs: Long = 0L,
+    val durationMs: Long = 0L,
+    val progressPercent: Long = 0L,
+    val completed: Boolean = false,
+    @ServerTimestamp val lastWatchedAt: Timestamp? = null,
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class WatchlistEntry(
+    @DocumentId val id: String = "",
+    val userId: String = "",
+    val animeId: String = "",
+    val animeTitle: String = "",
+    val posterUrl: String = "",
+    val status: String = "plan_to_watch",
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class FavoriteEntry(
+    @DocumentId val id: String = "",
+    val userId: String = "",
+    val animeId: String = "",
+    val animeTitle: String = "",
+    val posterUrl: String = "",
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+/**
+ * In-app update info, read manually from the Firestore doc
+ * appSettings/mobile. All five fields must be present in the doc; if any is
+ * missing the app treats it as "no update info" and shows nothing.
+ */
+@Keep
+data class AppUpdateInfo(
+    val latestVersionCode: Long,
+    val latestVersionName: String,
+    val updateApkUrl: String,
+    val updateNotes: String,
+    val forceUpdate: Boolean,
+    // Optional integrity fields (1.4.8+): when the doc carries them, the
+    // in-app downloader verifies the finished file against them before
+    // offering the install; when absent, the probed content length is
+    // the verification gate.
+    val expectedSizeBytes: Long? = null,
+    val expectedSha256: String? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class AppSettings(
+    @DocumentId val id: String = "",
+    val maintenanceMode: Boolean = false,
+    val maintenanceMessage: String = "",
+    val featuredBannerTitle: String = "",
+    val minAndroidVersion: Long = 1L,
+    val supportEmail: String = "",
+    val announcement: String = "",
+    // Home announcement banner (1.4.5+, written from the admin panel's
+    // ঘোষণা / Banner section into appSettings/mobile). The banner shows
+    // only when bannerActive is true and announcement is non-blank.
+    val bannerActive: Boolean = false,
+    // "info" (cyan) or "warning" (amber); anything else renders as info.
+    val bannerType: String = "info",
+    // Optional tap target for the banner; blank = banner is not tappable.
+    val bannerLink: String = "",
+    val bannerLinkText: String = "",
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
