@@ -1,1 +1,157 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEucmVtb3RlCgppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLkRpc3BhdGNoZXJzCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMud2l0aENvbnRleHQKaW1wb3J0IGtvdGxpbnguc2VyaWFsaXphdGlvbi5qc29uLkpzb24KaW1wb3J0IGtvdGxpbnguc2VyaWFsaXphdGlvbi5qc29uLkpzb25PYmplY3QKaW1wb3J0IGtvdGxpbnguc2VyaWFsaXphdGlvbi5qc29uLmJ1aWxkSnNvbk9iamVjdAppbXBvcnQga290bGlueC5zZXJpYWxpemF0aW9uLmpzb24uY29udGVudE9yTnVsbAppbXBvcnQga290bGlueC5zZXJpYWxpemF0aW9uLmpzb24uaW50T3JOdWxsCmltcG9ydCBrb3RsaW54LnNlcmlhbGl6YXRpb24uanNvbi5qc29uQXJyYXkKaW1wb3J0IGtvdGxpbnguc2VyaWFsaXphdGlvbi5qc29uLmpzb25PYmplY3QKaW1wb3J0IGtvdGxpbnguc2VyaWFsaXphdGlvbi5qc29uLmpzb25QcmltaXRpdmUKaW1wb3J0IGtvdGxpbnguc2VyaWFsaXphdGlvbi5qc29uLmxvbmdPck51bGwKaW1wb3J0IGtvdGxpbnguc2VyaWFsaXphdGlvbi5qc29uLnB1dAppbXBvcnQga290bGlueC5zZXJpYWxpemF0aW9uLmpzb24ucHV0SnNvbk9iamVjdAppbXBvcnQgamF2YS5pby5JT0V4Y2VwdGlvbgppbXBvcnQgamF2YS5uZXQuSHR0cFVSTENvbm5lY3Rpb24KaW1wb3J0IGphdmEubmV0LlVSTAppbXBvcnQgamF2YS51dGlsLkNhbGVuZGFyCgovKiogT25lIHNjaGVkdWxlZCBlcGlzb2RlIGFpcmluZywgYXMgcmVwb3J0ZWQgYnkgQW5pTGlzdC4gKi8KZGF0YSBjbGFzcyBBaXJpbmdFbnRyeSgKICAgIHZhbCBtZWRpYUlkOiBJbnQsCiAgICAvKiogRXBvY2ggc2Vjb25kcyBhdCB3aGljaCB0aGlzIGVwaXNvZGUgYWlycy4gKi8KICAgIHZhbCBhaXJpbmdBdDogTG9uZywKICAgIHZhbCBlcGlzb2RlOiBJbnQsCiAgICB2YWwgdGl0bGU6IFN0cmluZywKICAgIHZhbCBjb3ZlclVybDogU3RyaW5nPywKICAgIHZhbCBmb3JtYXQ6IFN0cmluZz8sCiAgICB2YWwgZHVyYXRpb25NaW51dGVzOiBJbnQ/LAogICAgdmFsIGF2ZXJhZ2VTY29yZTogSW50PwopCgovKioKICogTGl2ZSBhaXJpbmcgc2NoZWR1bGUgZnJvbSB0aGUgQW5pTGlzdCBHcmFwaFFMIEFQSSwgZmV0Y2hlZCBhdCBydW50aW1lIG9uCiAqIHRoZSBkZXZpY2UuIE5vIEFQSSBrZXkgaXMgcmVxdWlyZWQuIFVzZXMgSHR0cFVSTENvbm5lY3Rpb24gc28gdGhlIGFwcAogKiBnYWlucyBubyBuZXcgZGVwZW5kZW5jaWVzLgogKi8Kb2JqZWN0IEFuaUxpc3RTY2hlZHVsZVJlcG9zaXRvcnkgewoKICAgIHByaXZhdGUgY29uc3QgdmFsIEVORFBPSU5UID0gImh0dHBzOi8vZ3JhcGhxbC5hbmlsaXN0LmNvIgogICAgcHJpdmF0ZSBjb25zdCB2YWwgTUFYX1BBR0VTID0gNgoKICAgIHByaXZhdGUgdmFsIGpzb24gPSBKc29uIHsgaWdub3JlVW5rbm93bktleXMgPSB0cnVlIH0KCiAgICBwcml2YXRlIGNvbnN0IHZhbCBRVUVSWSA9CiAgICAgICAgInF1ZXJ5IChcJHdlZWtTdGFydDogSW50LCBcJHdlZWtFbmQ6IEludCwgXCRwYWdlOiBJbnQpIHsgIiArCiAgICAgICAgICAgICJQYWdlKHBhZ2U6IFwkcGFnZSwgcGVyUGFnZTogNTApIHsgIiArCiAgICAgICAgICAgICJwYWdlSW5mbyB7IGhhc05leHRQYWdlIH0gIiArCiAgICAgICAgICAgICJhaXJpbmdTY2hlZHVsZXMoYWlyaW5nQXRfZ3JlYXRlcjogXCR3ZWVrU3RhcnQsIGFpcmluZ0F0X2xlc3NlcjogXCR3ZWVrRW5kLCBzb3J0OiBUSU1FKSB7ICIgKwogICAgICAgICAgICAiYWlyaW5nQXQgZXBpc29kZSBtZWRpYSB7IGlkIHRpdGxlIHsgcm9tYWppIGVuZ2xpc2ggbmF0aXZlIH0gIiArCiAgICAgICAgICAgICJjb3ZlckltYWdlIHsgbGFyZ2UgfSBhdmVyYWdlU2NvcmUgZm9ybWF0IGR1cmF0aW9uIH0gfSB9IH0iCgogICAgLyoqCiAgICAgKiBFcG9jaC1zZWNvbmQgW3N0YXJ0LCBlbmQpIHJhbmdlIGNvdmVyaW5nIHRoZSBkZXZpY2UncyBsb2NhbCBjYWxlbmRhcgogICAgICogZGF5IHRoYXQgaXMgW2RheU9mZnNldF0gZGF5cyBmcm9tIHRvZGF5ICgwID0gdG9kYXkpLgogICAgICovCiAgICBmdW4gbG9jYWxEYXlSYW5nZUVwb2NoU2Vjb25kcyhkYXlPZmZzZXQ6IEludCk6IFBhaXI8TG9uZywgTG9uZz4gewogICAgICAgIHZhbCBjYWwgPSBDYWxlbmRhci5nZXRJbnN0YW5jZSgpCiAgICAgICAgY2FsLmFkZChDYWxlbmRhci5EQVlfT0ZfWUVBUiwgZGF5T2Zmc2V0KQogICAgICAgIGNhbC5zZXQoQ2FsZW5kYXIuSE9VUl9PRl9EQVksIDApCiAgICAgICAgY2FsLnNldChDYWxlbmRhci5NSU5VVEUsIDApCiAgICAgICAgY2FsLnNldChDYWxlbmRhci5TRUNPTkQsIDApCiAgICAgICAgY2FsLnNldChDYWxlbmRhci5NSUxMSVNFQ09ORCwgMCkKICAgICAgICB2YWwgc3RhcnQgPSBjYWwudGltZUluTWlsbGlzIC8gMTAwMEwKICAgICAgICBjYWwuYWRkKENhbGVuZGFyLkRBWV9PRl9ZRUFSLCAxKQogICAgICAgIHZhbCBlbmQgPSBjYWwudGltZUluTWlsbGlzIC8gMTAwMEwKICAgICAgICByZXR1cm4gc3RhcnQgdG8gZW5kCiAgICB9CgogICAgLyoqCiAgICAgKiBGZXRjaGVzIGV2ZXJ5IGFpcmluZyBpbiBbcmFuZ2VTdGFydFNlYywgcmFuZ2VFbmRTZWMpLCBzb3J0ZWQgYnkgYWlyaW5nCiAgICAgKiB0aW1lLCBmb2xsb3dpbmcgcGFnaW5hdGlvbiB1cCB0byBbTUFYX1BBR0VTXSBwYWdlcy4KICAgICAqLwogICAgc3VzcGVuZCBmdW4gZmV0Y2hBaXJpbmdGb3JSYW5nZSgKICAgICAgICByYW5nZVN0YXJ0U2VjOiBMb25nLAogICAgICAgIHJhbmdlRW5kU2VjOiBMb25nCiAgICApOiBSZXN1bHQ8TGlzdDxBaXJpbmdFbnRyeT4+ID0gd2l0aENvbnRleHQoRGlzcGF0Y2hlcnMuSU8pIHsKICAgICAgICB0cnkgewogICAgICAgICAgICB2YWwgYWxsID0gbXV0YWJsZUxpc3RPZjxBaXJpbmdFbnRyeT4oKQogICAgICAgICAgICB2YXIgcGFnZSA9IDEKICAgICAgICAgICAgdmFyIGhhc05leHQgPSB0cnVlCiAgICAgICAgICAgIHdoaWxlIChoYXNOZXh0ICYmIHBhZ2UgPD0gTUFYX1BBR0VTKSB7CiAgICAgICAgICAgICAgICB2YWwgcmVzcG9uc2UgPSBwb3N0R3JhcGhRbChyYW5nZVN0YXJ0U2VjLCByYW5nZUVuZFNlYywgcGFnZSkKICAgICAgICAgICAgICAgIHZhbCBwYWdlT2JqID0gcmVzcG9uc2VbImRhdGEiXT8uanNvbk9iamVjdD8uZ2V0KCJQYWdlIik/Lmpzb25PYmplY3QKICAgICAgICAgICAgICAgICAgICA/OiB0aHJvdyBJT0V4Y2VwdGlvbigiVW5leHBlY3RlZCByZXNwb25zZSBmcm9tIEFuaUxpc3QiKQogICAgICAgICAgICAgICAgdmFsIHNjaGVkdWxlcyA9IHBhZ2VPYmpbImFpcmluZ1NjaGVkdWxlcyJdPy5qc29uQXJyYXkub3JFbXB0eSgpCiAgICAgICAgICAgICAgICBmb3IgKGl0ZW0gaW4gc2NoZWR1bGVzKSB7CiAgICAgICAgICAgICAgICAgICAgcGFyc2VFbnRyeShpdGVtLmpzb25PYmplY3QpPy5sZXQgeyBhbGwuYWRkKGl0KSB9CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBoYXNOZXh0ID0gcGFnZU9ialsicGFnZUluZm8iXT8uanNvbk9iamVjdAogICAgICAgICAgICAgICAgICAgID8uZ2V0KCJoYXNOZXh0UGFnZSIpPy5qc29uUHJpbWl0aXZlPy5jb250ZW50T3JOdWxsID09ICJ0cnVlIgogICAgICAgICAgICAgICAgcGFnZSsrCiAgICAgICAgICAgIH0KICAgICAgICAgICAgUmVzdWx0LnN1Y2Nlc3MoYWxsLnNvcnRlZEJ5IHsgaXQuYWlyaW5nQXQgfSkKICAgICAgICB9IGNhdGNoIChlOiBFeGNlcHRpb24pIHsKICAgICAgICAgICAgUmVzdWx0LmZhaWx1cmUoZSkKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBmdW4gcG9zdEdyYXBoUWwocmFuZ2VTdGFydFNlYzogTG9uZywgcmFuZ2VFbmRTZWM6IExvbmcsIHBhZ2U6IEludCk6IEpzb25PYmplY3QgewogICAgICAgIHZhbCBib2R5ID0gYnVpbGRKc29uT2JqZWN0IHsKICAgICAgICAgICAgcHV0KCJxdWVyeSIsIFFVRVJZKQogICAgICAgICAgICBwdXRKc29uT2JqZWN0KCJ2YXJpYWJsZXMiKSB7CiAgICAgICAgICAgICAgICBwdXQoIndlZWtTdGFydCIsIHJhbmdlU3RhcnRTZWMpCiAgICAgICAgICAgICAgICBwdXQoIndlZWtFbmQiLCByYW5nZUVuZFNlYykKICAgICAgICAgICAgICAgIHB1dCgicGFnZSIsIHBhZ2UpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgdmFsIGNvbm5lY3Rpb24gPSAoVVJMKEVORFBPSU5UKS5vcGVuQ29ubmVjdGlvbigpIGFzIEh0dHBVUkxDb25uZWN0aW9uKS5hcHBseSB7CiAgICAgICAgICAgIHJlcXVlc3RNZXRob2QgPSAiUE9TVCIKICAgICAgICAgICAgZG9PdXRwdXQgPSB0cnVlCiAgICAgICAgICAgIGNvbm5lY3RUaW1lb3V0ID0gMTVfMDAwCiAgICAgICAgICAgIHJlYWRUaW1lb3V0ID0gMjBfMDAwCiAgICAgICAgICAgIHNldFJlcXVlc3RQcm9wZXJ0eSgiQ29udGVudC1UeXBlIiwgImFwcGxpY2F0aW9uL2pzb24iKQogICAgICAgICAgICBzZXRSZXF1ZXN0UHJvcGVydHkoIkFjY2VwdCIsICJhcHBsaWNhdGlvbi9qc29uIikKICAgICAgICAgICAgc2V0UmVxdWVzdFByb3BlcnR5KCJVc2VyLUFnZW50IiwgIkthaVJveCBBbmRyb2lkIGFwcCIpCiAgICAgICAgfQogICAgICAgIHRyeSB7CiAgICAgICAgICAgIGNvbm5lY3Rpb24ub3V0cHV0U3RyZWFtLnVzZSB7IG91dCAtPgogICAgICAgICAgICAgICAgb3V0LndyaXRlKGJvZHkudG9TdHJpbmcoKS50b0J5dGVBcnJheShDaGFyc2V0cy5VVEZfOCkpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgdmFsIGNvZGUgPSBjb25uZWN0aW9uLnJlc3BvbnNlQ29kZQogICAgICAgICAgICB2YWwgc3RyZWFtID0gaWYgKGNvZGUgaW4gMjAwLi4yOTkpIGNvbm5lY3Rpb24uaW5wdXRTdHJlYW0gZWxzZSBjb25uZWN0aW9uLmVycm9yU3RyZWFtCiAgICAgICAgICAgIHZhbCB0ZXh0ID0gc3RyZWFtPy5idWZmZXJlZFJlYWRlcihDaGFyc2V0cy5VVEZfOCk/LnVzZSB7IGl0LnJlYWRUZXh0KCkgfS5vckVtcHR5KCkKICAgICAgICAgICAgaWYgKGNvZGUgIWluIDIwMC4uMjk5KSB7CiAgICAgICAgICAgICAgICB0aHJvdyBJT0V4Y2VwdGlvbigiQW5pTGlzdCByZXR1cm5lZCBIVFRQICRjb2RlIikKICAgICAgICAgICAgfQogICAgICAgICAgICByZXR1cm4ganNvbi5wYXJzZVRvSnNvbkVsZW1lbnQodGV4dCkuanNvbk9iamVjdAogICAgICAgIH0gZmluYWxseSB7CiAgICAgICAgICAgIGNvbm5lY3Rpb24uZGlzY29ubmVjdCgpCiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgZnVuIHBhcnNlRW50cnkob2JqOiBKc29uT2JqZWN0KTogQWlyaW5nRW50cnk/IHsKICAgICAgICB2YWwgbWVkaWEgPSBvYmpbIm1lZGlhIl0/Lmpzb25PYmplY3QgPzogcmV0dXJuIG51bGwKICAgICAgICB2YWwgbWVkaWFJZCA9IG1lZGlhWyJpZCJdPy5qc29uUHJpbWl0aXZlPy5pbnRPck51bGwgPzogcmV0dXJuIG51bGwKICAgICAgICB2YWwgYWlyaW5nQXQgPSBvYmpbImFpcmluZ0F0Il0/Lmpzb25QcmltaXRpdmU/LmxvbmdPck51bGwgPzogcmV0dXJuIG51bGwKICAgICAgICB2YWwgZXBpc29kZSA9IG9ialsiZXBpc29kZSJdPy5qc29uUHJpbWl0aXZlPy5pbnRPck51bGwgPzogcmV0dXJuIG51bGwKICAgICAgICB2YWwgdGl0bGVzID0gbWVkaWFbInRpdGxlIl0/Lmpzb25PYmplY3QKICAgICAgICB2YWwgdGl0bGUgPSB0aXRsZXM/LmdldCgiZW5nbGlzaCIpPy5qc29uUHJpbWl0aXZlPy5jb250ZW50T3JOdWxsPy50YWtlSWYgeyBpdC5pc05vdEJsYW5rKCkgfQogICAgICAgICAgICA/OiB0aXRsZXM/LmdldCgicm9tYWppIik/Lmpzb25QcmltaXRpdmU/LmNvbnRlbnRPck51bGw/LnRha2VJZiB7IGl0LmlzTm90QmxhbmsoKSB9CiAgICAgICAgICAgID86IHRpdGxlcz8uZ2V0KCJuYXRpdmUiKT8uanNvblByaW1pdGl2ZT8uY29udGVudE9yTnVsbD8udGFrZUlmIHsgaXQuaXNOb3RCbGFuaygpIH0KICAgICAgICAgICAgPzogcmV0dXJuIG51bGwKICAgICAgICByZXR1cm4gQWlyaW5nRW50cnkoCiAgICAgICAgICAgIG1lZGlhSWQgPSBtZWRpYUlkLAogICAgICAgICAgICBhaXJpbmdBdCA9IGFpcmluZ0F0LAogICAgICAgICAgICBlcGlzb2RlID0gZXBpc29kZSwKICAgICAgICAgICAgdGl0bGUgPSB0aXRsZSwKICAgICAgICAgICAgY292ZXJVcmwgPSBtZWRpYVsiY292ZXJJbWFnZSJdPy5qc29uT2JqZWN0CiAgICAgICAgICAgICAgICA/LmdldCgibGFyZ2UiKT8uanNvblByaW1pdGl2ZT8uY29udGVudE9yTnVsbCwKICAgICAgICAgICAgZm9ybWF0ID0gbWVkaWFbImZvcm1hdCJdPy5qc29uUHJpbWl0aXZlPy5jb250ZW50T3JOdWxsLAogICAgICAgICAgICBkdXJhdGlvbk1pbnV0ZXMgPSBtZWRpYVsiZHVyYXRpb24iXT8uanNvblByaW1pdGl2ZT8uaW50T3JOdWxsLAogICAgICAgICAgICBhdmVyYWdlU2NvcmUgPSBtZWRpYVsiYXZlcmFnZVNjb3JlIl0/Lmpzb25QcmltaXRpdmU/LmludE9yTnVsbAogICAgICAgICkKICAgIH0KfQo=
+package io.github.dipu69_star.kairox.data.remote
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonObject
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.Calendar
+
+/** One scheduled episode airing, as reported by AniList. */
+data class AiringEntry(
+    val mediaId: Int,
+    /** Epoch seconds at which this episode airs. */
+    val airingAt: Long,
+    val episode: Int,
+    val title: String,
+    val coverUrl: String?,
+    val format: String?,
+    val durationMinutes: Int?,
+    val averageScore: Int?
+)
+
+/**
+ * Live airing schedule from the AniList GraphQL API, fetched at runtime on
+ * the device. No API key is required. Uses HttpURLConnection so the app
+ * gains no new dependencies.
+ */
+object AniListScheduleRepository {
+
+    private const val ENDPOINT = "https://graphql.anilist.co"
+    private const val MAX_PAGES = 6
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    private const val QUERY =
+        "query (\$weekStart: Int, \$weekEnd: Int, \$page: Int) { " +
+            "Page(page: \$page, perPage: 50) { " +
+            "pageInfo { hasNextPage } " +
+            "airingSchedules(airingAt_greater: \$weekStart, airingAt_lesser: \$weekEnd, sort: TIME) { " +
+            "airingAt episode media { id title { romaji english native } " +
+            "coverImage { large } averageScore format duration } } } }"
+
+    /**
+     * Epoch-second [start, end) range covering the device's local calendar
+     * day that is [dayOffset] days from today (0 = today).
+     */
+    fun localDayRangeEpochSeconds(dayOffset: Int): Pair<Long, Long> {
+        val cal = Calendar.getInstance()
+        cal.add(Calendar.DAY_OF_YEAR, dayOffset)
+        cal.set(Calendar.HOUR_OF_DAY, 0)
+        cal.set(Calendar.MINUTE, 0)
+        cal.set(Calendar.SECOND, 0)
+        cal.set(Calendar.MILLISECOND, 0)
+        val start = cal.timeInMillis / 1000L
+        cal.add(Calendar.DAY_OF_YEAR, 1)
+        val end = cal.timeInMillis / 1000L
+        return start to end
+    }
+
+    /**
+     * Fetches every airing in [rangeStartSec, rangeEndSec), sorted by airing
+     * time, following pagination up to [MAX_PAGES] pages.
+     */
+    suspend fun fetchAiringForRange(
+        rangeStartSec: Long,
+        rangeEndSec: Long
+    ): Result<List<AiringEntry>> = withContext(Dispatchers.IO) {
+        try {
+            val all = mutableListOf<AiringEntry>()
+            var page = 1
+            var hasNext = true
+            while (hasNext && page <= MAX_PAGES) {
+                val response = postGraphQl(rangeStartSec, rangeEndSec, page)
+                val pageObj = response["data"]?.jsonObject?.get("Page")?.jsonObject
+                    ?: throw IOException("Unexpected response from AniList")
+                val schedules = pageObj["airingSchedules"]?.jsonArray.orEmpty()
+                for (item in schedules) {
+                    parseEntry(item.jsonObject)?.let { all.add(it) }
+                }
+                hasNext = pageObj["pageInfo"]?.jsonObject
+                    ?.get("hasNextPage")?.jsonPrimitive?.contentOrNull == "true"
+                page++
+            }
+            Result.success(all.sortedBy { it.airingAt })
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    private fun postGraphQl(rangeStartSec: Long, rangeEndSec: Long, page: Int): JsonObject {
+        val body = buildJsonObject {
+            put("query", QUERY)
+            putJsonObject("variables") {
+                put("weekStart", rangeStartSec)
+                put("weekEnd", rangeEndSec)
+                put("page", page)
+            }
+        }
+        val connection = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            doOutput = true
+            connectTimeout = 15_000
+            readTimeout = 20_000
+            setRequestProperty("Content-Type", "application/json")
+            setRequestProperty("Accept", "application/json")
+            setRequestProperty("User-Agent", "KaiRox Android app")
+        }
+        try {
+            connection.outputStream.use { out ->
+                out.write(body.toString().toByteArray(Charsets.UTF_8))
+            }
+            val code = connection.responseCode
+            val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+            val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+            if (code !in 200..299) {
+                throw IOException("AniList returned HTTP $code")
+            }
+            return json.parseToJsonElement(text).jsonObject
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private fun parseEntry(obj: JsonObject): AiringEntry? {
+        val media = obj["media"]?.jsonObject ?: return null
+        val mediaId = media["id"]?.jsonPrimitive?.intOrNull ?: return null
+        val airingAt = obj["airingAt"]?.jsonPrimitive?.longOrNull ?: return null
+        val episode = obj["episode"]?.jsonPrimitive?.intOrNull ?: return null
+        val titles = media["title"]?.jsonObject
+        val title = titles?.get("english")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+            ?: titles?.get("romaji")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+            ?: titles?.get("native")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+            ?: return null
+        return AiringEntry(
+            mediaId = mediaId,
+            airingAt = airingAt,
+            episode = episode,
+            title = title,
+            coverUrl = media["coverImage"]?.jsonObject
+                ?.get("large")?.jsonPrimitive?.contentOrNull,
+            format = media["format"]?.jsonPrimitive?.contentOrNull,
+            durationMinutes = media["duration"]?.jsonPrimitive?.intOrNull,
+            averageScore = media["averageScore"]?.jsonPrimitive?.intOrNull
+        )
+    }
+}
