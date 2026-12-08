@@ -1,1 +1,110 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEub2ZmbGluZQoKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Db250ZXh0CmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuZmxvdy5NdXRhYmxlU3RhdGVGbG93CmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuZmxvdy5TdGF0ZUZsb3cKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy5mbG93LmFzU3RhdGVGbG93CmltcG9ydCBvcmcuanNvbi5KU09OQXJyYXkKaW1wb3J0IG9yZy5qc29uLkpTT05PYmplY3QKCi8qKgogKiBEaXNwbGF5IG1ldGFkYXRhIGZvciBvbmUgZXBpc29kZSBkb3dubG9hZC4gVGhlIGVwaXNvZGUgaWQgZG91YmxlcyBhcyB0aGUKICogTWVkaWEzIGRvd25sb2FkIHJlcXVlc3QgaWQuIHN0cmVhbVVybCBpcyBrZXB0IHNvIGEgZmFpbGVkIGRvd25sb2FkIGNhbiBiZQogKiByZXRyaWVkIHdpdGhvdXQgYW5vdGhlciBjYXRhbG9nIGZldGNoLgogKi8KZGF0YSBjbGFzcyBEb3dubG9hZE1ldGEoCiAgICB2YWwgZXBpc29kZUlkOiBTdHJpbmcsCiAgICB2YWwgYW5pbWVJZDogU3RyaW5nLAogICAgdmFsIGFuaW1lVGl0bGU6IFN0cmluZywKICAgIHZhbCBlcGlzb2RlTnVtYmVyOiBMb25nLAogICAgdmFsIGVwaXNvZGVUaXRsZTogU3RyaW5nLAogICAgdmFsIHBvc3RlclVybDogU3RyaW5nLAogICAgdmFsIHRodW1ibmFpbFVybDogU3RyaW5nLAogICAgdmFsIHN0cmVhbVVybDogU3RyaW5nCikKCi8qKgogKiBUaW55IFNoYXJlZFByZWZlcmVuY2VzLWJhY2tlZCBzdG9yZSBmb3IgW0Rvd25sb2FkTWV0YV0sIGtleWVkIGJ5IGVwaXNvZGUgaWQuCiAqIE1lZGlhMydzIG93biBkb3dubG9hZCBpbmRleCB0cmFja3Mgc3RhdGUgYW5kIGJ5dGVzOyB0aGlzIHJlZ2lzdHJ5IG9ubHkKICogcmVtZW1iZXJzIHRoZSBodW1hbi1yZWFkYWJsZSB0aXRsZXMgYW5kIGFydHdvcmsgc28gdGhlIERvd25sb2FkcyBzY3JlZW4gY2FuCiAqIHJlbmRlciByb3dzIGV2ZW4gYmVmb3JlIChvciB3aXRob3V0KSB0aGUgaW5kZXggYmVpbmcgcmVhZC4KICovCm9iamVjdCBEb3dubG9hZFJlZ2lzdHJ5IHsKCiAgICBwcml2YXRlIGNvbnN0IHZhbCBQUkVGU19OQU1FID0gImthaXJveF9kb3dubG9hZF9yZWdpc3RyeSIKICAgIHByaXZhdGUgY29uc3QgdmFsIEtFWV9FTlRSSUVTID0gImVudHJpZXMiCgogICAgcHJpdmF0ZSB2YXIgZW50cmllc0Zsb3c6IE11dGFibGVTdGF0ZUZsb3c8TGlzdDxEb3dubG9hZE1ldGE+Pj8gPSBudWxsCgogICAgcHJpdmF0ZSBmdW4gcHJlZnMoY29udGV4dDogQ29udGV4dCkgPQogICAgICAgIGNvbnRleHQuYXBwbGljYXRpb25Db250ZXh0LmdldFNoYXJlZFByZWZlcmVuY2VzKFBSRUZTX05BTUUsIENvbnRleHQuTU9ERV9QUklWQVRFKQoKICAgIEBTeW5jaHJvbml6ZWQKICAgIGZ1biBlbnRyaWVzKGNvbnRleHQ6IENvbnRleHQpOiBTdGF0ZUZsb3c8TGlzdDxEb3dubG9hZE1ldGE+PiB7CiAgICAgICAgcmV0dXJuIGVudHJpZXNGbG93ID86IE11dGFibGVTdGF0ZUZsb3cobG9hZChjb250ZXh0KSkuYWxzbyB7IGVudHJpZXNGbG93ID0gaXQgfQogICAgfQoKICAgIGZ1biBmaW5kKGNvbnRleHQ6IENvbnRleHQsIGVwaXNvZGVJZDogU3RyaW5nKTogRG93bmxvYWRNZXRhPyA9CiAgICAgICAgZW50cmllcyhjb250ZXh0KS52YWx1ZS5maXJzdE9yTnVsbCB7IGl0LmVwaXNvZGVJZCA9PSBlcGlzb2RlSWQgfQoKICAgIEBTeW5jaHJvbml6ZWQKICAgIGZ1biBwdXQoY29udGV4dDogQ29udGV4dCwgbWV0YTogRG93bmxvYWRNZXRhKSB7CiAgICAgICAgdmFsIGN1cnJlbnQgPSBlbnRyaWVzKGNvbnRleHQpLnZhbHVlCiAgICAgICAgdmFsIHVwZGF0ZWQgPSBjdXJyZW50LmZpbHRlck5vdCB7IGl0LmVwaXNvZGVJZCA9PSBtZXRhLmVwaXNvZGVJZCB9ICsgbWV0YQogICAgICAgIGVudHJpZXNGbG93Py52YWx1ZSA9IHVwZGF0ZWQKICAgICAgICBwZXJzaXN0KGNvbnRleHQsIHVwZGF0ZWQpCiAgICB9CgogICAgQFN5bmNocm9uaXplZAogICAgZnVuIHJlbW92ZShjb250ZXh0OiBDb250ZXh0LCBlcGlzb2RlSWQ6IFN0cmluZykgewogICAgICAgIHZhbCB1cGRhdGVkID0gZW50cmllcyhjb250ZXh0KS52YWx1ZS5maWx0ZXJOb3QgeyBpdC5lcGlzb2RlSWQgPT0gZXBpc29kZUlkIH0KICAgICAgICBlbnRyaWVzRmxvdz8udmFsdWUgPSB1cGRhdGVkCiAgICAgICAgcGVyc2lzdChjb250ZXh0LCB1cGRhdGVkKQogICAgfQoKICAgIHByaXZhdGUgZnVuIGxvYWQoY29udGV4dDogQ29udGV4dCk6IExpc3Q8RG93bmxvYWRNZXRhPiB7CiAgICAgICAgdmFsIHJhdyA9IHByZWZzKGNvbnRleHQpLmdldFN0cmluZyhLRVlfRU5UUklFUywgbnVsbCkgPzogcmV0dXJuIGVtcHR5TGlzdCgpCiAgICAgICAgcmV0dXJuIHRyeSB7CiAgICAgICAgICAgIHZhbCBhcnJheSA9IEpTT05BcnJheShyYXcpCiAgICAgICAgICAgIGJ1aWxkTGlzdCB7CiAgICAgICAgICAgICAgICBmb3IgKGkgaW4gMCB1bnRpbCBhcnJheS5sZW5ndGgoKSkgewogICAgICAgICAgICAgICAgICAgIHZhbCBvYmogPSBhcnJheS5vcHRKU09OT2JqZWN0KGkpID86IGNvbnRpbnVlCiAgICAgICAgICAgICAgICAgICAgdmFsIGVwaXNvZGVJZCA9IG9iai5vcHRTdHJpbmcoImVwaXNvZGVJZCIpCiAgICAgICAgICAgICAgICAgICAgaWYgKGVwaXNvZGVJZC5pc0JsYW5rKCkpIGNvbnRpbnVlCiAgICAgICAgICAgICAgICAgICAgYWRkKAogICAgICAgICAgICAgICAgICAgICAgICBEb3dubG9hZE1ldGEoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBlcGlzb2RlSWQgPSBlcGlzb2RlSWQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBhbmltZUlkID0gb2JqLm9wdFN0cmluZygiYW5pbWVJZCIpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgYW5pbWVUaXRsZSA9IG9iai5vcHRTdHJpbmcoImFuaW1lVGl0bGUiKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGVwaXNvZGVOdW1iZXIgPSBvYmoub3B0TG9uZygiZXBpc29kZU51bWJlciIsIDBMKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGVwaXNvZGVUaXRsZSA9IG9iai5vcHRTdHJpbmcoImVwaXNvZGVUaXRsZSIpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgcG9zdGVyVXJsID0gb2JqLm9wdFN0cmluZygicG9zdGVyVXJsIiksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICB0aHVtYm5haWxVcmwgPSBvYmoub3B0U3RyaW5nKCJ0aHVtYm5haWxVcmwiKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHN0cmVhbVVybCA9IG9iai5vcHRTdHJpbmcoInN0cmVhbVVybCIpCiAgICAgICAgICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIChfOiBFeGNlcHRpb24pIHsKICAgICAgICAgICAgZW1wdHlMaXN0KCkKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBmdW4gcGVyc2lzdChjb250ZXh0OiBDb250ZXh0LCBlbnRyaWVzOiBMaXN0PERvd25sb2FkTWV0YT4pIHsKICAgICAgICB2YWwgYXJyYXkgPSBKU09OQXJyYXkoKQogICAgICAgIGVudHJpZXMuZm9yRWFjaCB7IG1ldGEgLT4KICAgICAgICAgICAgYXJyYXkucHV0KAogICAgICAgICAgICAgICAgSlNPTk9iamVjdCgpCiAgICAgICAgICAgICAgICAgICAgLnB1dCgiZXBpc29kZUlkIiwgbWV0YS5lcGlzb2RlSWQpCiAgICAgICAgICAgICAgICAgICAgLnB1dCgiYW5pbWVJZCIsIG1ldGEuYW5pbWVJZCkKICAgICAgICAgICAgICAgICAgICAucHV0KCJhbmltZVRpdGxlIiwgbWV0YS5hbmltZVRpdGxlKQogICAgICAgICAgICAgICAgICAgIC5wdXQoImVwaXNvZGVOdW1iZXIiLCBtZXRhLmVwaXNvZGVOdW1iZXIpCiAgICAgICAgICAgICAgICAgICAgLnB1dCgiZXBpc29kZVRpdGxlIiwgbWV0YS5lcGlzb2RlVGl0bGUpCiAgICAgICAgICAgICAgICAgICAgLnB1dCgicG9zdGVyVXJsIiwgbWV0YS5wb3N0ZXJVcmwpCiAgICAgICAgICAgICAgICAgICAgLnB1dCgidGh1bWJuYWlsVXJsIiwgbWV0YS50aHVtYm5haWxVcmwpCiAgICAgICAgICAgICAgICAgICAgLnB1dCgic3RyZWFtVXJsIiwgbWV0YS5zdHJlYW1VcmwpCiAgICAgICAgICAgICkKICAgICAgICB9CiAgICAgICAgcHJlZnMoY29udGV4dCkuZWRpdCgpLnB1dFN0cmluZyhLRVlfRU5UUklFUywgYXJyYXkudG9TdHJpbmcoKSkuYXBwbHkoKQogICAgfQp9Cg==
+package io.github.dipu69_star.kairox.data.offline
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * Display metadata for one episode download. The episode id doubles as the
+ * Media3 download request id. streamUrl is kept so a failed download can be
+ * retried without another catalog fetch.
+ */
+data class DownloadMeta(
+    val episodeId: String,
+    val animeId: String,
+    val animeTitle: String,
+    val episodeNumber: Long,
+    val episodeTitle: String,
+    val posterUrl: String,
+    val thumbnailUrl: String,
+    val streamUrl: String
+)
+
+/**
+ * Tiny SharedPreferences-backed store for [DownloadMeta], keyed by episode id.
+ * Media3's own download index tracks state and bytes; this registry only
+ * remembers the human-readable titles and artwork so the Downloads screen can
+ * render rows even before (or without) the index being read.
+ */
+object DownloadRegistry {
+
+    private const val PREFS_NAME = "kairox_download_registry"
+    private const val KEY_ENTRIES = "entries"
+
+    private var entriesFlow: MutableStateFlow<List<DownloadMeta>>? = null
+
+    private fun prefs(context: Context) =
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    @Synchronized
+    fun entries(context: Context): StateFlow<List<DownloadMeta>> {
+        return entriesFlow ?: MutableStateFlow(load(context)).also { entriesFlow = it }
+    }
+
+    fun find(context: Context, episodeId: String): DownloadMeta? =
+        entries(context).value.firstOrNull { it.episodeId == episodeId }
+
+    @Synchronized
+    fun put(context: Context, meta: DownloadMeta) {
+        val current = entries(context).value
+        val updated = current.filterNot { it.episodeId == meta.episodeId } + meta
+        entriesFlow?.value = updated
+        persist(context, updated)
+    }
+
+    @Synchronized
+    fun remove(context: Context, episodeId: String) {
+        val updated = entries(context).value.filterNot { it.episodeId == episodeId }
+        entriesFlow?.value = updated
+        persist(context, updated)
+    }
+
+    private fun load(context: Context): List<DownloadMeta> {
+        val raw = prefs(context).getString(KEY_ENTRIES, null) ?: return emptyList()
+        return try {
+            val array = JSONArray(raw)
+            buildList {
+                for (i in 0 until array.length()) {
+                    val obj = array.optJSONObject(i) ?: continue
+                    val episodeId = obj.optString("episodeId")
+                    if (episodeId.isBlank()) continue
+                    add(
+                        DownloadMeta(
+                            episodeId = episodeId,
+                            animeId = obj.optString("animeId"),
+                            animeTitle = obj.optString("animeTitle"),
+                            episodeNumber = obj.optLong("episodeNumber", 0L),
+                            episodeTitle = obj.optString("episodeTitle"),
+                            posterUrl = obj.optString("posterUrl"),
+                            thumbnailUrl = obj.optString("thumbnailUrl"),
+                            streamUrl = obj.optString("streamUrl")
+                        )
+                    )
+                }
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun persist(context: Context, entries: List<DownloadMeta>) {
+        val array = JSONArray()
+        entries.forEach { meta ->
+            array.put(
+                JSONObject()
+                    .put("episodeId", meta.episodeId)
+                    .put("animeId", meta.animeId)
+                    .put("animeTitle", meta.animeTitle)
+                    .put("episodeNumber", meta.episodeNumber)
+                    .put("episodeTitle", meta.episodeTitle)
+                    .put("posterUrl", meta.posterUrl)
+                    .put("thumbnailUrl", meta.thumbnailUrl)
+                    .put("streamUrl", meta.streamUrl)
+            )
+        }
+        prefs(context).edit().putString(KEY_ENTRIES, array.toString()).apply()
+    }
+}
