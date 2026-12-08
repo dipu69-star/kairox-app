@@ -1,1 +1,18 @@
-PHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPkthaVJveDwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJ0YWdsaW5lIj5TdHJlYW0gQW5pbWUgV2l0aG91dCBMaW1pdHM8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ibmF2X2hvbWUiPkhvbWU8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ibmF2X2xpYnJhcnkiPkxpYnJhcnk8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ibmF2X3NlYXJjaCI+U2VhcmNoPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9Im5hdl9teV9saXN0Ij5NeSBMaXN0PC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9Im5hdl9wcm9maWxlIj5Qcm9maWxlPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InNpZ25faW5fd2l0aF9nb29nbGUiPkNvbnRpbnVlIHdpdGggR29vZ2xlPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9IndhdGNoX25vdyI+V2F0Y2ggTm93PC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InJlc3VtZV93YXRjaGluZyI+UmVzdW1lPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImRldGFpbHMiPkRldGFpbHM8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0icmV0cnkiPlJldHJ5PC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImxvYWRfbW9yZSI+TG9hZCBNb3JlPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImRvd25sb2FkX2NoYW5uZWxfbmFtZSI+RG93bmxvYWRzPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImVtcHR5X2NhdGFsb2dfdGl0bGUiPk5vIFB1Ymxpc2hlZCBBbmltZSBZZXQ8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iZW1wdHlfY2F0YWxvZ19zdWJ0aXRsZSI+VGl0bGVzIGFuZCBlcGlzb2RlcyBwdWJsaXNoZWQgaW4gdGhlIEthaVJveCBBZG1pbiBEYXNoYm9hcmQgd2lsbCBhcHBlYXIgaGVyZSBhdXRvbWF0aWNhbGx5Ljwvc3RyaW5nPgo8L3Jlc291cmNlcz4K
+<resources>
+    <string name="app_name">KaiRox</string>
+    <string name="tagline">Stream Anime Without Limits</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_my_list">My List</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="watch_now">Watch Now</string>
+    <string name="resume_watching">Resume</string>
+    <string name="details">Details</string>
+    <string name="retry">Retry</string>
+    <string name="load_more">Load More</string>
+    <string name="download_channel_name">Downloads</string>
+    <string name="empty_catalog_title">No Published Anime Yet</string>
+    <string name="empty_catalog_subtitle">Titles and episodes published in the KaiRox Admin Dashboard will appear here automatically.</string>
+</resources>
