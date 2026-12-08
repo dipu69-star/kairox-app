@@ -1,1 +1,110 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubW9kZWwKCmltcG9ydCBhbmRyb2lkeC5hbm5vdGF0aW9uLktlZXAKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuVGltZXN0YW1wCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5Eb2N1bWVudElkCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5JZ25vcmVFeHRyYVByb3BlcnRpZXMKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuZmlyZXN0b3JlLlNlcnZlclRpbWVzdGFtcAoKLyoqCiAqIFNvY2lhbCBsYXllciBtb2RlbHMgZm9yIHRoZSBBbmltZVgtdGhlbWUgZmVhdHVyZXMgYWRkZWQgaW4gMS45LjA6CiAqIGxpdmUgY29tbXVuaXR5IGNoYXQsIFdhdGNoIFRvZ2V0aGVyIHJvb21zIGFuZCB0aGUgcG9pbnRzIHdhbGxldC4KICogQ29sbGVjdGlvbnMgKHJ1bGVzIHYxNCk6CiAqICAtIGNvbW11bml0eUNoYXQve21lc3NhZ2VJZH0KICogIC0gd2F0Y2hSb29tcy97cm9vbUlkfSAoKyB3YXRjaFJvb21zL3tyb29tSWR9L21lc3NhZ2VzL3tpZH0sCiAqICAgIHdhdGNoUm9vbXMve3Jvb21JZH0vbWVtYmVycy97dWlkfSkKICogIC0gcG9pbnRzIGxpdmUgb24gdGhlIHVzZXJzL3t1aWR9IGRvYyBpdHNlbGYgKHBvaW50cywgaW52ZW50b3J5LAogKiAgICBsYXN0RGFpbHlDbGFpbSBmaWVsZHMpLCByZWFkL3dyaXR0ZW4gb25seSBieSB0aGVpciBvd25lci4KICovCgpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgQ2hhdE1lc3NhZ2UoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGF1dGhvcklkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JOYW1lOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JQaG90b1VybDogU3RyaW5nID0gIiIsCiAgICB2YWwgdGV4dDogU3RyaW5nID0gIiIsCiAgICB2YWwgZ2lmOiBCb29sZWFuID0gZmFsc2UsCiAgICB2YWwgcmVwbHlUb1RleHQ6IFN0cmluZyA9ICIiLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbAopCgpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgV2F0Y2hSb29tKAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBuYW1lOiBTdHJpbmcgPSAiIiwKICAgIC8qKiBTaG9ydCBqb2luIGNvZGUgKGFsc28gdGhlIGRvYydzIHNoYXJlIGhhbmRsZSkuICovCiAgICB2YWwgY29kZTogU3RyaW5nID0gIiIsCiAgICB2YWwgaG9zdElkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBob3N0TmFtZTogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVUaXRsZTogU3RyaW5nID0gIiIsCiAgICB2YWwgcG9zdGVyVXJsOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBlcGlzb2RlSWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGVwaXNvZGVOdW1iZXI6IExvbmcgPSAxTCwKICAgIHZhbCBpc1ByaXZhdGU6IEJvb2xlYW4gPSBmYWxzZSwKICAgIC8qKiBIb3N0LWNvbnRyb2xsZWQgc2hhcmVkIHBsYXliYWNrIHN0YXRlLiBHdWVzdHMgcmVhZCBpdCBsaXZlIGFuZAogICAgICogIG1pcnJvciBpdCBpbiB0aGVpciBvd24gcGxheWVyIGhlYWRlcjsgdGhlIGhvc3Qgd3JpdGVzIGl0LiAqLwogICAgdmFsIGlzUGxheWluZzogQm9vbGVhbiA9IGZhbHNlLAogICAgdmFsIHBvc2l0aW9uTXM6IExvbmcgPSAwTCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwsCiAgICBAU2VydmVyVGltZXN0YW1wIHZhbCB1cGRhdGVkQXQ6IFRpbWVzdGFtcD8gPSBudWxsCikKCkBLZWVwCkBJZ25vcmVFeHRyYVByb3BlcnRpZXMKZGF0YSBjbGFzcyBSb29tTWVzc2FnZSgKICAgIEBEb2N1bWVudElkIHZhbCBpZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYXV0aG9ySWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGF1dGhvck5hbWU6IFN0cmluZyA9ICIiLAogICAgdmFsIHRleHQ6IFN0cmluZyA9ICIiLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbAopCgpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgUm9vbU1lbWJlcigKICAgIEBEb2N1bWVudElkIHZhbCBpZDogU3RyaW5nID0gIiIsCiAgICB2YWwgbmFtZTogU3RyaW5nID0gIiIsCiAgICB2YWwgcGhvdG9Vcmw6IFN0cmluZyA9ICIiLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgbGFzdFNlZW5BdDogVGltZXN0YW1wPyA9IG51bGwKKQoKLyoqIFBvaW50cyB3YWxsZXQsIHN0b3JlZCBhcyBmaWVsZHMgb24gdXNlcnMve3VpZH0gKG5vdCBhIG5lc3RlZCBkb2MpLiAqLwpkYXRhIGNsYXNzIFBvaW50c1dhbGxldCgKICAgIHZhbCBwb2ludHM6IExvbmcgPSAwTCwKICAgIHZhbCBpbnZlbnRvcnk6IExpc3Q8U3RyaW5nPiA9IGVtcHR5TGlzdCgpLAogICAgdmFsIGxhc3REYWlseUNsYWltOiBTdHJpbmcgPSAiIgopIHsKICAgIC8qKiBBbmltZVggbGV2ZWwgbGFkZGVyOiBhIG5ldyBsZXZlbCBldmVyeSA1MDAgcG9pbnRzLiAqLwogICAgdmFsIGxldmVsOiBJbnQgZ2V0KCkgPSAocG9pbnRzIC8gNTAwTCkudG9JbnQoKSArIDEKfQoKLyoqIFNob3AgY2F0YWxvZ3VlIOKAlCBmaXhlZCBjbGllbnQtc2lkZSBsaXN0IChzYW1lIGl0ZW1zL3ByaWNlcyBhcyB0aGUKICogIEFuaW1lWCB0aGVtZSkuIFB1cmNoYXNlcyBhcmUgdmFsaWRhdGVkIHNlcnZlci1zaWRlIGJ5IHRoZSB3YWxsZXQKICogIHRyYW5zYWN0aW9uIGluIFNvY2lhbFJlcG9zaXRvcnkuICovCmRhdGEgY2xhc3MgU2hvcEl0ZW1EZWYoCiAgICB2YWwgaWQ6IFN0cmluZywKICAgIHZhbCBuYW1lOiBTdHJpbmcsCiAgICB2YWwga2luZDogU3RyaW5nLAogICAgdmFsIHByaWNlOiBMb25nLAogICAgdmFsIGh1ZUE6IExvbmcsCiAgICB2YWwgaHVlQjogTG9uZwopCgp2YWwgU0hPUF9JVEVNUzogTGlzdDxTaG9wSXRlbURlZj4gPSBsaXN0T2YoCiAgICBTaG9wSXRlbURlZigic2t5X2NyeXN0YWxfZnJhbWUiLCAiU2t5IENyeXN0YWwgRnJhbWUiLCAiQXZhdGFyIEZyYW1lIiwgNDUwLCAweEZGMzhCREY4LCAweEZGMUUzQThBKSwKICAgIFNob3BJdGVtRGVmKCJzYWt1cmFfZnJhbWUiLCAiU2FrdXJhIEZyYW1lIiwgIkF2YXRhciBGcmFtZSIsIDMwMCwgMHhGRkY5QThENCwgMHhGRjgzMTg0MyksCiAgICBTaG9wSXRlbURlZigiZHJhZ29uX2F2YXRhciIsICJEcmFnb24gQXZhdGFyIiwgIkF2YXRhciIsIDYwMCwgMHhGRjdDM0FFRCwgMHhGRjExMTgyNyksCiAgICBTaG9wSXRlbURlZigiY2hpYmlfY2F0X2F2YXRhciIsICJDaGliaSBDYXQgQXZhdGFyIiwgIkF2YXRhciIsIDI1MCwgMHhGRkZCQkYyNCwgMHhGRjkyNDAwRSksCiAgICBTaG9wSXRlbURlZigiZ2FsYXh5X2Jhbm5lciIsICJHYWxheHkgQmFubmVyIiwgIlByb2ZpbGUgQmFubmVyIiwgODAwLCAweEZGMzEyRTgxLCAweEZGMEVBNUU5KSwKICAgIFNob3BJdGVtRGVmKCJzdW5zZXRfYmFubmVyIiwgIlN1bnNldCBCYW5uZXIiLCAiUHJvZmlsZSBCYW5uZXIiLCA1MDAsIDB4RkZGOTczMTYsIDB4RkY3RjFEMUQpLAogICAgU2hvcEl0ZW1EZWYoIm5lb25fbmFtZXBsYXRlIiwgIk5lb24gTmFtZXBsYXRlIiwgIk5hbWVwbGF0ZSIsIDM1MCwgMHhGRjIyRDNFRSwgMHhGRjE2NEU2MyksCiAgICBTaG9wSXRlbURlZigiZ29sZGVuX2Nyb3duX2JhZGdlIiwgIkdvbGRlbiBDcm93biBCYWRnZSIsICJCYWRnZSIsIDEyMDAsIDB4RkZGQUNDMTUsIDB4RkY3MTNGMTIpCikKCnZhbCBMRVZFTF9CQURHRVM6IExpc3Q8U3RyaW5nPiA9IGxpc3RPZigiTmV3YmllIiwgIk90YWt1IiwgIlNlbnBhaSIsICJTaG9ndW4iLCAiTGVnZW5kIikKCmNvbnN0IHZhbCBEQUlMWV9SRVdBUkRfUE9JTlRTOiBMb25nID0gNTBMCg==
+package io.github.dipu69_star.kairox.data.model
+
+import androidx.annotation.Keep
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.ServerTimestamp
+
+/**
+ * Social layer models for the AnimeX-theme features added in 1.9.0:
+ * live community chat, Watch Together rooms and the points wallet.
+ * Collections (rules v14):
+ *  - communityChat/{messageId}
+ *  - watchRooms/{roomId} (+ watchRooms/{roomId}/messages/{id},
+ *    watchRooms/{roomId}/members/{uid})
+ *  - points live on the users/{uid} doc itself (points, inventory,
+ *    lastDailyClaim fields), read/written only by their owner.
+ */
+
+@Keep
+@IgnoreExtraProperties
+data class ChatMessage(
+    @DocumentId val id: String = "",
+    val authorId: String = "",
+    val authorName: String = "",
+    val authorPhotoUrl: String = "",
+    val text: String = "",
+    val gif: Boolean = false,
+    val replyToText: String = "",
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class WatchRoom(
+    @DocumentId val id: String = "",
+    val name: String = "",
+    /** Short join code (also the doc's share handle). */
+    val code: String = "",
+    val hostId: String = "",
+    val hostName: String = "",
+    val animeId: String = "",
+    val animeTitle: String = "",
+    val posterUrl: String = "",
+    val episodeId: String = "",
+    val episodeNumber: Long = 1L,
+    val isPrivate: Boolean = false,
+    /** Host-controlled shared playback state. Guests read it live and
+     *  mirror it in their own player header; the host writes it. */
+    val isPlaying: Boolean = false,
+    val positionMs: Long = 0L,
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class RoomMessage(
+    @DocumentId val id: String = "",
+    val authorId: String = "",
+    val authorName: String = "",
+    val text: String = "",
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
+
+@Keep
+@IgnoreExtraProperties
+data class RoomMember(
+    @DocumentId val id: String = "",
+    val name: String = "",
+    val photoUrl: String = "",
+    @ServerTimestamp val lastSeenAt: Timestamp? = null
+)
+
+/** Points wallet, stored as fields on users/{uid} (not a nested doc). */
+data class PointsWallet(
+    val points: Long = 0L,
+    val inventory: List<String> = emptyList(),
+    val lastDailyClaim: String = ""
+) {
+    /** AnimeX level ladder: a new level every 500 points. */
+    val level: Int get() = (points / 500L).toInt() + 1
+}
+
+/** Shop catalogue — fixed client-side list (same items/prices as the
+ *  AnimeX theme). Purchases are validated server-side by the wallet
+ *  transaction in SocialRepository. */
+data class ShopItemDef(
+    val id: String,
+    val name: String,
+    val kind: String,
+    val price: Long,
+    val hueA: Long,
+    val hueB: Long
+)
+
+val SHOP_ITEMS: List<ShopItemDef> = listOf(
+    ShopItemDef("sky_crystal_frame", "Sky Crystal Frame", "Avatar Frame", 450, 0xFF38BDF8, 0xFF1E3A8A),
+    ShopItemDef("sakura_frame", "Sakura Frame", "Avatar Frame", 300, 0xFFF9A8D4, 0xFF831843),
+    ShopItemDef("dragon_avatar", "Dragon Avatar", "Avatar", 600, 0xFF7C3AED, 0xFF111827),
+    ShopItemDef("chibi_cat_avatar", "Chibi Cat Avatar", "Avatar", 250, 0xFFFBBF24, 0xFF92400E),
+    ShopItemDef("galaxy_banner", "Galaxy Banner", "Profile Banner", 800, 0xFF312E81, 0xFF0EA5E9),
+    ShopItemDef("sunset_banner", "Sunset Banner", "Profile Banner", 500, 0xFFF97316, 0xFF7F1D1D),
+    ShopItemDef("neon_nameplate", "Neon Nameplate", "Nameplate", 350, 0xFF22D3EE, 0xFF164E63),
+    ShopItemDef("golden_crown_badge", "Golden Crown Badge", "Badge", 1200, 0xFFFACC15, 0xFF713F12)
+)
+
+val LEVEL_BADGES: List<String> = listOf("Newbie", "Otaku", "Senpai", "Shogun", "Legend")
+
+const val DAILY_REWARD_POINTS: Long = 50L
