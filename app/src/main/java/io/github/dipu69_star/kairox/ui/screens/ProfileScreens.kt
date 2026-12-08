@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -140,7 +141,10 @@ fun ProfileScreen(state: AppState, nav: Navigator) {
                 }
             }
             Column(Modifier.padding(horizontal = 16.dp)) {
-                Box(Modifier.padding(top = (-28).dp)) {
+                // offset (not padding): negative padding throws during measure
+                // and crashed this screen; offset shifts the avatar up over the
+                // banner without changing the layout size it reserves.
+                Box(Modifier.offset(y = (-28).dp)) {
                     Box(
                         Modifier.clickable(enabled = state.isSignedIn) {
                             photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
