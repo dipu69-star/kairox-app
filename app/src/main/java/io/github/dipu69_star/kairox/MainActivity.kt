@@ -1,1 +1,300 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94CgppbXBvcnQgYW5kcm9pZC5jb250ZW50LkludGVudAppbXBvcnQgYW5kcm9pZC5vcy5CdW5kbGUKaW1wb3J0IGFuZHJvaWR4LmFjdGl2aXR5LkNvbXBvbmVudEFjdGl2aXR5CmltcG9ydCBhbmRyb2lkeC5hY3Rpdml0eS5jb21wb3NlLkJhY2tIYW5kbGVyCmltcG9ydCBhbmRyb2lkeC5hY3Rpdml0eS5jb21wb3NlLnNldENvbnRlbnQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5iYWNrZ3JvdW5kCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24uY2xpY2thYmxlCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LkFycmFuZ2VtZW50CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LkJveAppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLmxheW91dC5Db2x1bW4KaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5sYXlvdXQuUm93CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LlNwYWNlcgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLmxheW91dC5maWxsTWF4U2l6ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLmxheW91dC5maWxsTWF4V2lkdGgKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5sYXlvdXQuaGVpZ2h0CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LnBhZGRpbmcKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5sYXlvdXQuc2l6ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLnNoYXBlLkNpcmNsZVNoYXBlCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24uc2hhcGUuUm91bmRlZENvcm5lclNoYXBlCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsLmljb25zLkljb25zCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsLmljb25zLmZpbGxlZC5GYXZvcml0ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbC5pY29ucy5maWxsZWQuRm9ydW0KaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwuaWNvbnMuZmlsbGVkLkdyaWRWaWV3CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsLmljb25zLmZpbGxlZC5Ib21lCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsLmljb25zLmZpbGxlZC5QZXJzb24KaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwuaWNvbnMuZmlsbGVkLlN1cHBvcnRBZ2VudAppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbDMuQWxlcnREaWFsb2cKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLkJ1dHRvbgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbDMuSWNvbgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbDMuTGluZWFyUHJvZ3Jlc3NJbmRpY2F0b3IKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLk1hdGVyaWFsVGhlbWUKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLlN1cmZhY2UKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLlRleHQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLlRleHRCdXR0b24KaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UucnVudGltZS5Db21wb3NhYmxlCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnJ1bnRpbWUuY29sbGVjdEFzU3RhdGUKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UucnVudGltZS5nZXRWYWx1ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5ydW50aW1lLm11dGFibGVTdGF0ZU9mCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnJ1bnRpbWUucmVtZW1iZXIKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UucnVudGltZS5zZXRWYWx1ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS51aS5BbGlnbm1lbnQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkuTW9kaWZpZXIKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkuZHJhdy5jbGlwCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLmdyYXBoaWNzLnZlY3Rvci5JbWFnZVZlY3RvcgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS51aS5wbGF0Zm9ybS5Mb2NhbENvbnRleHQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudGV4dC5mb250LkZvbnRXZWlnaHQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudW5pdC5kcAppbXBvcnQgYW5kcm9pZHguY29yZS5jb250ZW50LkZpbGVQcm92aWRlcgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC5kYXRhLnVwZGF0ZS5VcGRhdGVEb3dubG9hZE1hbmFnZXIKaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3guZGF0YS51cGRhdGUuVXBkYXRlUGhhc2UKaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuQXBwU3RhdGUKaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkubmF2aWdhdGlvbi5OYXZpZ2F0b3IKaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkubmF2aWdhdGlvbi5Sb3V0ZQppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC51aS5zY3JlZW5zLkJsb2NrZWRTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5DaGF0TGlzdFNjcmVlbgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC51aS5zY3JlZW5zLkNoYXRSb29tU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuQ29tbWVudHNTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5Db21tdW5pdHlTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5DcmVhdGVQb3N0U2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuRGV0YWlsU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuRG93bmxvYWRzU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuRWRpdFByb2ZpbGVTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5HZW5yZXNTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5Ib21lU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuTG9naW5TY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5NeUxpc3RTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5Ob3RpZmljYXRpb25zU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuUGxheWVyU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuUHJvZmlsZVNjcmVlbgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC51aS5zY3JlZW5zLlJlZ2lzdGVyU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuUm9vbURldGFpbFNjcmVlbgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC51aS5zY3JlZW5zLlJvb21zU2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuU2NoZWR1bGVTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5TZWFyY2hTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5TZXR0aW5nc1NjcmVlbgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC51aS5zY3JlZW5zLlNob3BTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5TcGxhc2hTY3JlZW4KaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3gudWkuc2NyZWVucy5TdXBwb3J0U2NyZWVuCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMuV2VsY29tZVNjcmVlbgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC51aS50aGVtZS5BY2NlbnRQcmVzZXRzCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnRoZW1lLkthaVJveFRoZW1lCgpjbGFzcyBNYWluQWN0aXZpdHkgOiBDb21wb25lbnRBY3Rpdml0eSgpIHsKICAgIG92ZXJyaWRlIGZ1biBvbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpCiAgICAgICAgc2V0Q29udGVudCB7IEthaVJveFJvb3QoKSB9CiAgICB9Cn0KCnByaXZhdGUgZW51bSBjbGFzcyBQaGFzZSB7IFNQTEFTSCwgV0VMQ09NRSwgTE9HSU4sIFJFR0lTVEVSLCBNQUlOIH0KCkBDb21wb3NhYmxlCmZ1biBLYWlSb3hSb290KCkgewogICAgdmFsIGNvbnRleHQgPSBMb2NhbENvbnRleHQuY3VycmVudAogICAgdmFsIHByZWZzID0gcmVtZW1iZXIgeyBjb250ZXh0LmdldFNoYXJlZFByZWZlcmVuY2VzKCJrYWlyb3giLCBhbmRyb2lkLmNvbnRlbnQuQ29udGV4dC5NT0RFX1BSSVZBVEUpIH0KICAgIHZhbCBzdGF0ZSA9IHJlbWVtYmVyIHsgQXBwU3RhdGUoY29udGV4dCwgcHJlZnMpIH0KICAgIHZhciBwaGFzZSBieSByZW1lbWJlciB7IG11dGFibGVTdGF0ZU9mKFBoYXNlLlNQTEFTSCkgfQogICAgdmFsIG5hdiA9IHJlbWVtYmVyIHsgTmF2aWdhdG9yKCkgfQoKICAgIEthaVJveFRoZW1lKGRhcmtUaGVtZSA9IHN0YXRlLmRhcmtUaGVtZSwgYWNjZW50ID0gQWNjZW50UHJlc2V0c1tzdGF0ZS5hY2NlbnRJbmRleF0uY29sb3IpIHsKICAgICAgICBTdXJmYWNlKE1vZGlmaWVyLmZpbGxNYXhTaXplKCksIGNvbG9yID0gTWF0ZXJpYWxUaGVtZS5jb2xvclNjaGVtZS5iYWNrZ3JvdW5kKSB7CiAgICAgICAgICAgIHdoZW4gKHBoYXNlKSB7CiAgICAgICAgICAgICAgICAvLyBBIHBlcnNpc3RlZCBGaXJlYmFzZSBzZXNzaW9uIGdvZXMgU3BsYXNoIOKGkiBNYWluIGRpcmVjdGx5OwogICAgICAgICAgICAgICAgLy8gZXZlcnlvbmUgZWxzZSBsYW5kcyBvbiB0aGUgV2VsY29tZSBnYXRlICh0aGVtZSBmbG93KS4KICAgICAgICAgICAgICAgIFBoYXNlLlNQTEFTSCAtPiBTcGxhc2hTY3JlZW4gewogICAgICAgICAgICAgICAgICAgIHBoYXNlID0gaWYgKHN0YXRlLmlzU2lnbmVkSW4pIFBoYXNlLk1BSU4gZWxzZSBQaGFzZS5XRUxDT01FCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBQaGFzZS5XRUxDT01FIC0+IFdlbGNvbWVTY3JlZW4oCiAgICAgICAgICAgICAgICAgICAgb25Mb2dpbiA9IHsgcGhhc2UgPSBQaGFzZS5MT0dJTiB9LAogICAgICAgICAgICAgICAgICAgIG9uUmVnaXN0ZXIgPSB7IHBoYXNlID0gUGhhc2UuUkVHSVNURVIgfSwKICAgICAgICAgICAgICAgICAgICBvbkd1ZXN0ID0geyBzdGF0ZS5ndWVzdE1vZGUgPSB0cnVlOyBwaGFzZSA9IFBoYXNlLk1BSU4gfQogICAgICAgICAgICAgICAgKQogICAgICAgICAgICAgICAgUGhhc2UuTE9HSU4gLT4gTG9naW5TY3JlZW4oCiAgICAgICAgICAgICAgICAgICAgc3RhdGUgPSBzdGF0ZSwKICAgICAgICAgICAgICAgICAgICBvblN1Y2Nlc3MgPSB7IHBoYXNlID0gUGhhc2UuTUFJTiB9LAogICAgICAgICAgICAgICAgICAgIG9uUmVnaXN0ZXIgPSB7IHBoYXNlID0gUGhhc2UuUkVHSVNURVIgfSwKICAgICAgICAgICAgICAgICAgICBvbkJhY2sgPSB7IHBoYXNlID0gUGhhc2UuV0VMQ09NRSB9CiAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICBQaGFzZS5SRUdJU1RFUiAtPiBSZWdpc3RlclNjcmVlbigKICAgICAgICAgICAgICAgICAgICBzdGF0ZSA9IHN0YXRlLAogICAgICAgICAgICAgICAgICAgIG9uU3VjY2VzcyA9IHsgcGhhc2UgPSBQaGFzZS5NQUlOIH0sCiAgICAgICAgICAgICAgICAgICAgb25Mb2dpbiA9IHsgcGhhc2UgPSBQaGFzZS5MT0dJTiB9LAogICAgICAgICAgICAgICAgICAgIG9uQmFjayA9IHsgcGhhc2UgPSBQaGFzZS5XRUxDT01FIH0KICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgICAgIFBoYXNlLk1BSU4gLT4gTWFpblNoZWxsKHN0YXRlLCBuYXYsIG9uTG9nb3V0ID0geyBwaGFzZSA9IFBoYXNlLldFTENPTUUgfSkKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQoKQENvbXBvc2FibGUKcHJpdmF0ZSBmdW4gTWFpblNoZWxsKHN0YXRlOiBBcHBTdGF0ZSwgbmF2OiBOYXZpZ2F0b3IsIG9uTG9nb3V0OiAoKSAtPiBVbml0KSB7CiAgICAvLyBBZG1pbiBibG9jayBnYXRlOiB0aGUgc2hlbGwgKE5hdmlnYXRvciArIEFwcFN0YXRlKSBpcyBOT1QgdG9ybiBkb3duIOKAlAogICAgLy8gdGhlIGJsb2NrZWQgc2NyZWVuIGlzIHJlbmRlcmVkIGluIHBsYWNlIG9mIHRoZSBjdXJyZW50IHJvdXRlLCBhbmQgdGhlCiAgICAvLyBleGFjdCBzdGFjayBpcyByZXN0b3JlZCBpZiB0aGUgYmxvY2sgaXMgbGlmdGVkIG9yIHRoZSB1c2VyIHNpZ25zIG91dC4KICAgIGlmIChzdGF0ZS5ibG9ja2VkKSB7CiAgICAgICAgQmxvY2tlZFNjcmVlbihzdGF0ZSkgewogICAgICAgICAgICBzdGF0ZS5zaWduT3V0IHsgc3RhdGUuYmxvY2tlZCA9IGZhbHNlOyBvbkxvZ291dCgpIH0KICAgICAgICB9CiAgICAgICAgcmV0dXJuCiAgICB9CiAgICB2YWwgY3VycmVudCA9IG5hdi5jdXJyZW50CiAgICB2YWwgaXNUYWIgPSBjdXJyZW50IGluIGxpc3RPZihSb3V0ZS5Ib21lLCBSb3V0ZS5HZW5yZXMsIFJvdXRlLkNvbW11bml0eSwgUm91dGUuTXlMaXN0LCBSb3V0ZS5Qcm9maWxlKQogICAgdmFsIGlzUGxheWVyID0gY3VycmVudCBpcyBSb3V0ZS5QbGF5ZXIKCiAgICBCYWNrSGFuZGxlcihlbmFibGVkID0gIWlzUGxheWVyICYmIG5hdi5zdGFjay5zaXplID4gMSkgeyBuYXYucG9wKCkgfQoKICAgIEJveChNb2RpZmllci5maWxsTWF4U2l6ZSgpKSB7CiAgICAgICAgd2hlbiAodmFsIHIgPSBjdXJyZW50KSB7CiAgICAgICAgICAgIFJvdXRlLkhvbWUgLT4gSG9tZVNjcmVlbihzdGF0ZSwgbmF2KQogICAgICAgICAgICBSb3V0ZS5HZW5yZXMgLT4gR2VucmVzU2NyZWVuKHN0YXRlLCBuYXYpCiAgICAgICAgICAgIFJvdXRlLkNvbW11bml0eSAtPiBDb21tdW5pdHlTY3JlZW4oc3RhdGUsIG5hdikKICAgICAgICAgICAgUm91dGUuTXlMaXN0IC0+IE15TGlzdFNjcmVlbihzdGF0ZSwgbmF2KQogICAgICAgICAgICBSb3V0ZS5Qcm9maWxlIC0+IFByb2ZpbGVTY3JlZW4oc3RhdGUsIG5hdikKICAgICAgICAgICAgaXMgUm91dGUuRGV0YWlsIC0+IERldGFpbFNjcmVlbihzdGF0ZSwgbmF2LCByLmFuaW1lSWQpCiAgICAgICAgICAgIGlzIFJvdXRlLlBsYXllciAtPiBQbGF5ZXJTY3JlZW4oc3RhdGUsIG5hdiwgci5hbmltZUlkLCByLmVwaXNvZGVJZCkKICAgICAgICAgICAgUm91dGUuU2VhcmNoIC0+IFNlYXJjaFNjcmVlbihzdGF0ZSwgbmF2KQogICAgICAgICAgICBSb3V0ZS5TY2hlZHVsZSAtPiBTY2hlZHVsZVNjcmVlbihzdGF0ZSwgbmF2KQogICAgICAgICAgICBSb3V0ZS5TZXR0aW5ncyAtPiBTZXR0aW5nc1NjcmVlbihzdGF0ZSwgbmF2LCBvbkxvZ291dCkKICAgICAgICAgICAgUm91dGUuRWRpdFByb2ZpbGUgLT4gRWRpdFByb2ZpbGVTY3JlZW4oc3RhdGUsIG5hdikKICAgICAgICAgICAgUm91dGUuU3VwcG9ydCAtPiBTdXBwb3J0U2NyZWVuKHN0YXRlLCBuYXYpCiAgICAgICAgICAgIFJvdXRlLkRvd25sb2FkcyAtPiBEb3dubG9hZHNTY3JlZW4oc3RhdGUsIG5hdikKICAgICAgICAgICAgUm91dGUuTm90aWZpY2F0aW9ucyAtPiBOb3RpZmljYXRpb25zU2NyZWVuKHN0YXRlLCBuYXYpCiAgICAgICAgICAgIFJvdXRlLkNoYXRMaXN0IC0+IENoYXRMaXN0U2NyZWVuKHN0YXRlLCBuYXYpCiAgICAgICAgICAgIGlzIFJvdXRlLkNoYXRSb29tIC0+IENoYXRSb29tU2NyZWVuKHN0YXRlLCBuYXYsIHIubmFtZSkKICAgICAgICAgICAgUm91dGUuQ3JlYXRlUG9zdCAtPiBDcmVhdGVQb3N0U2NyZWVuKHN0YXRlLCBuYXYpCiAgICAgICAgICAgIGlzIFJvdXRlLkNvbW1lbnRzIC0+IENvbW1lbnRzU2NyZWVuKHN0YXRlLCBuYXYsIHIucG9zdElkKQogICAgICAgICAgICBSb3V0ZS5Sb29tcyAtPiBSb29tc1NjcmVlbihzdGF0ZSwgbmF2KQogICAgICAgICAgICBpcyBSb3V0ZS5Sb29tRGV0YWlsIC0+IFJvb21EZXRhaWxTY3JlZW4oc3RhdGUsIG5hdiwgci5yb29tSWQpCiAgICAgICAgICAgIFJvdXRlLlNob3AgLT4gU2hvcFNjcmVlbihzdGF0ZSwgbmF2KQogICAgICAgIH0KICAgICAgICBpZiAoaXNUYWIpIHsKICAgICAgICAgICAgUGlsbE5hdkJhcihjdXJyZW50LCBNb2RpZmllci5hbGlnbihBbGlnbm1lbnQuQm90dG9tQ2VudGVyKSkgeyBuYXYuc3dpdGNoVGFiKGl0KSB9CiAgICAgICAgfQogICAgICAgIC8vIE5lZWQgSGVscCBwaWxsOiBmbG9hdHMgYWJvdmUgdGhlIHBpbGwgbmF2IG9uIHRhYiBzY3JlZW5zLCBoaWRkZW4KICAgICAgICAvLyB3aGlsZSB3YXRjaGluZyBvciBhbHJlYWR5IGluIFN1cHBvcnQuCiAgICAgICAgaWYgKCFpc1BsYXllciAmJiBjdXJyZW50ICE9IFJvdXRlLlN1cHBvcnQpIHsKICAgICAgICAgICAgQm94KAogICAgICAgICAgICAgICAgTW9kaWZpZXIKICAgICAgICAgICAgICAgICAgICAuYWxpZ24oQWxpZ25tZW50LkJvdHRvbUVuZCkKICAgICAgICAgICAgICAgICAgICAucGFkZGluZyhlbmQgPSAxNi5kcCwgYm90dG9tID0gaWYgKGlzVGFiKSA4OC5kcCBlbHNlIDIwLmRwKQogICAgICAgICAgICAgICAgICAgIC5zaXplKDUyLmRwKQogICAgICAgICAgICAgICAgICAgIC5jbGlwKENpcmNsZVNoYXBlKQogICAgICAgICAgICAgICAgICAgIC5iYWNrZ3JvdW5kKE1hdGVyaWFsVGhlbWUuY29sb3JTY2hlbWUucHJpbWFyeSkKICAgICAgICAgICAgICAgICAgICAuY2xpY2thYmxlIHsgbmF2LnB1c2goUm91dGUuU3VwcG9ydCkgfSwKICAgICAgICAgICAgICAgIGNvbnRlbnRBbGlnbm1lbnQgPSBBbGlnbm1lbnQuQ2VudGVyCiAgICAgICAgICAgICkgewogICAgICAgICAgICAgICAgSWNvbihJY29ucy5GaWxsZWQuU3VwcG9ydEFnZW50LCAiTmVlZCBIZWxwIiwgdGludCA9IE1hdGVyaWFsVGhlbWUuY29sb3JTY2hlbWUub25QcmltYXJ5KQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIFVwZGF0ZUdhdGUoc3RhdGUpCiAgICB9Cn0KCkBDb21wb3NhYmxlCnByaXZhdGUgZnVuIFVwZGF0ZUdhdGUoc3RhdGU6IEFwcFN0YXRlKSB7CiAgICB2YWwgY29udGV4dCA9IExvY2FsQ29udGV4dC5jdXJyZW50CiAgICB2YWwgaW5mbyA9IHN0YXRlLnVwZGF0ZUluZm8KICAgIHZhbCBzdGF0dXMgYnkgVXBkYXRlRG93bmxvYWRNYW5hZ2VyLnN0YXR1cy5jb2xsZWN0QXNTdGF0ZSgpCiAgICBpZiAoaW5mbyA9PSBudWxsIHx8IHN0YXRlLnVwZGF0ZURpc21pc3NlZCkgcmV0dXJuCiAgICB2YWwgZG93bmxvYWRpbmcgPSBzdGF0dXMucGhhc2UgPT0gVXBkYXRlUGhhc2UuRE9XTkxPQURJTkcgfHwgc3RhdHVzLnBoYXNlID09IFVwZGF0ZVBoYXNlLlBST0JJTkcKICAgIHZhbCBjb21wbGV0ZWQgPSBzdGF0dXMucGhhc2UgPT0gVXBkYXRlUGhhc2UuQ09NUExFVEVEICYmCiAgICAgICAgVXBkYXRlRG93bmxvYWRNYW5hZ2VyLmNvbXBsZXRlZFZlcnNpb25Db2RlKGNvbnRleHQpID09IGluZm8ubGF0ZXN0VmVyc2lvbkNvZGUKICAgIEFsZXJ0RGlhbG9nKAogICAgICAgIG9uRGlzbWlzc1JlcXVlc3QgPSB7IGlmICghaW5mby5mb3JjZVVwZGF0ZSkgc3RhdGUudXBkYXRlRGlzbWlzc2VkID0gdHJ1ZSB9LAogICAgICAgIHRpdGxlID0geyBUZXh0KCJVcGRhdGUgYXZhaWxhYmxlIOKAlCAke2luZm8ubGF0ZXN0VmVyc2lvbk5hbWV9IikgfSwKICAgICAgICB0ZXh0ID0gewogICAgICAgICAgICBDb2x1bW4gewogICAgICAgICAgICAgICAgaWYgKGluZm8udXBkYXRlTm90ZXMuaXNOb3RCbGFuaygpKSBUZXh0KGluZm8udXBkYXRlTm90ZXMpCiAgICAgICAgICAgICAgICBTcGFjZXIoTW9kaWZpZXIuaGVpZ2h0KDEwLmRwKSkKICAgICAgICAgICAgICAgIHdoZW4gewogICAgICAgICAgICAgICAgICAgIGNvbXBsZXRlZCAtPiBUZXh0KCJEb3dubG9hZCBjb21wbGV0ZS4gVGFwIEluc3RhbGwgdG8gdXBkYXRlIEthaVJveC4iKQogICAgICAgICAgICAgICAgICAgIGRvd25sb2FkaW5nIC0+IHsKICAgICAgICAgICAgICAgICAgICAgICAgdmFsIHRvdGFsID0gc3RhdHVzLnRvdGFsQnl0ZXMKICAgICAgICAgICAgICAgICAgICAgICAgdmFsIHBjdCA9IGlmICh0b3RhbCA+IDApIChzdGF0dXMuZG93bmxvYWRlZEJ5dGVzICogMTAwIC8gdG90YWwpLnRvSW50KCkgZWxzZSAwCiAgICAgICAgICAgICAgICAgICAgICAgIExpbmVhclByb2dyZXNzSW5kaWNhdG9yKAogICAgICAgICAgICAgICAgICAgICAgICAgICAgcHJvZ3Jlc3MgPSB7IGlmICh0b3RhbCA+IDApIHN0YXR1cy5kb3dubG9hZGVkQnl0ZXMudG9GbG9hdCgpIC8gdG90YWwgZWxzZSAwZiB9LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgbW9kaWZpZXIgPSBNb2RpZmllci5maWxsTWF4V2lkdGgoKQogICAgICAgICAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICAgICAgICAgIFRleHQoIkRvd25sb2FkaW5n4oCmICRwY3QlIiwgc3R5bGUgPSBNYXRlcmlhbFRoZW1lLnR5cG9ncmFwaHkubGFiZWxTbWFsbCkKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgc3RhdHVzLnBoYXNlID09IFVwZGF0ZVBoYXNlLlBBVVNFRCAtPiBUZXh0KCJEb3dubG9hZCBwYXVzZWQg4oCUIHJlc3VtZSBhbnkgdGltZS4iKQogICAgICAgICAgICAgICAgICAgIHN0YXR1cy5waGFzZSA9PSBVcGRhdGVQaGFzZS5GQUlMRUQgLT4gVGV4dChzdGF0dXMuZXJyb3JNZXNzYWdlID86ICJEb3dubG9hZCBmYWlsZWQuIFlvdSBjYW4gcmV0cnkuIikKICAgICAgICAgICAgICAgICAgICBlbHNlIC0+IFRleHQoIkEgbmV3IHZlcnNpb24gb2YgS2FpUm94IGlzIHJlYWR5IHRvIGRvd25sb2FkLiIpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9LAogICAgICAgIGNvbmZpcm1CdXR0b24gPSB7CiAgICAgICAgICAgIHdoZW4gewogICAgICAgICAgICAgICAgY29tcGxldGVkIC0+IEJ1dHRvbihvbkNsaWNrID0gewogICAgICAgICAgICAgICAgICAgIHZhbCBhcGsgPSBVcGRhdGVEb3dubG9hZE1hbmFnZXIuYXBrRmlsZShjb250ZXh0KQogICAgICAgICAgICAgICAgICAgIHZhbCB1cmkgPSBGaWxlUHJvdmlkZXIuZ2V0VXJpRm9yRmlsZShjb250ZXh0LCAiJHtjb250ZXh0LnBhY2thZ2VOYW1lfS5maWxlcHJvdmlkZXIiLCBhcGspCiAgICAgICAgICAgICAgICAgICAgdmFsIGludGVudCA9IEludGVudChJbnRlbnQuQUNUSU9OX1ZJRVcpCiAgICAgICAgICAgICAgICAgICAgICAgIC5zZXREYXRhQW5kVHlwZSh1cmksICJhcHBsaWNhdGlvbi92bmQuYW5kcm9pZC5wYWNrYWdlLWFyY2hpdmUiKQogICAgICAgICAgICAgICAgICAgICAgICAuYWRkRmxhZ3MoSW50ZW50LkZMQUdfR1JBTlRfUkVBRF9VUklfUEVSTUlTU0lPTiBvciBJbnRlbnQuRkxBR19BQ1RJVklUWV9ORVdfVEFTSykKICAgICAgICAgICAgICAgICAgICBjb250ZXh0LnN0YXJ0QWN0aXZpdHkoaW50ZW50KQogICAgICAgICAgICAgICAgfSkgeyBUZXh0KCJJbnN0YWxsIikgfQogICAgICAgICAgICAgICAgZG93bmxvYWRpbmcgLT4gQnV0dG9uKG9uQ2xpY2sgPSB7IFVwZGF0ZURvd25sb2FkTWFuYWdlci5wYXVzZSgpIH0pIHsgVGV4dCgiUGF1c2UiKSB9CiAgICAgICAgICAgICAgICBzdGF0dXMucGhhc2UgPT0gVXBkYXRlUGhhc2UuUEFVU0VEIC0+IEJ1dHRvbihvbkNsaWNrID0geyBVcGRhdGVEb3dubG9hZE1hbmFnZXIucmVzdW1lKGNvbnRleHQpIH0pIHsgVGV4dCgiUmVzdW1lIikgfQogICAgICAgICAgICAgICAgZWxzZSAtPiBCdXR0b24ob25DbGljayA9IHsgVXBkYXRlRG93bmxvYWRNYW5hZ2VyLnN0YXJ0KGNvbnRleHQsIGluZm8pIH0pIHsgVGV4dCgiRG93bmxvYWQiKSB9CiAgICAgICAgICAgIH0KICAgICAgICB9LAogICAgICAgIGRpc21pc3NCdXR0b24gPSB7CiAgICAgICAgICAgIGlmICghaW5mby5mb3JjZVVwZGF0ZSkgewogICAgICAgICAgICAgICAgVGV4dEJ1dHRvbihvbkNsaWNrID0geyBzdGF0ZS51cGRhdGVEaXNtaXNzZWQgPSB0cnVlIH0pIHsgVGV4dCgiTGF0ZXIiKSB9CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICApCn0KCkBDb21wb3NhYmxlCnByaXZhdGUgZnVuIFBpbGxOYXZCYXIoY3VycmVudDogUm91dGUsIG1vZGlmaWVyOiBNb2RpZmllciA9IE1vZGlmaWVyLCBvblRhYjogKFJvdXRlKSAtPiBVbml0KSB7CiAgICBkYXRhIGNsYXNzIFRhYih2YWwgcm91dGU6IFJvdXRlLCB2YWwgbGFiZWw6IFN0cmluZywgdmFsIGljb246IEltYWdlVmVjdG9yKQogICAgdmFsIHRhYnMgPSBsaXN0T2YoCiAgICAgICAgVGFiKFJvdXRlLkhvbWUsICJIb21lIiwgSWNvbnMuRmlsbGVkLkhvbWUpLAogICAgICAgIFRhYihSb3V0ZS5HZW5yZXMsICJHZW5yZXMiLCBJY29ucy5GaWxsZWQuR3JpZFZpZXcpLAogICAgICAgIFRhYihSb3V0ZS5Db21tdW5pdHksICJDb21tdW5pdHkiLCBJY29ucy5GaWxsZWQuRm9ydW0pLAogICAgICAgIFRhYihSb3V0ZS5NeUxpc3QsICJNeSBMaXN0IiwgSWNvbnMuRmlsbGVkLkZhdm9yaXRlKSwKICAgICAgICBUYWIoUm91dGUuUHJvZmlsZSwgIlByb2ZpbGUiLCBJY29ucy5GaWxsZWQuUGVyc29uKSwKICAgICkKICAgIFJvdygKICAgICAgICBtb2RpZmllcgogICAgICAgICAgICAuZmlsbE1heFdpZHRoKCkKICAgICAgICAgICAgLnBhZGRpbmcoaG9yaXpvbnRhbCA9IDE4LmRwLCB2ZXJ0aWNhbCA9IDE0LmRwKQogICAgICAgICAgICAuaGVpZ2h0KDYyLmRwKQogICAgICAgICAgICAuY2xpcChSb3VuZGVkQ29ybmVyU2hhcGUoMzEuZHApKQogICAgICAgICAgICAuYmFja2dyb3VuZChNYXRlcmlhbFRoZW1lLmNvbG9yU2NoZW1lLnN1cmZhY2UuY29weShhbHBoYSA9IDAuOTZmKSkKICAgICAgICAgICAgLnBhZGRpbmcoaG9yaXpvbnRhbCA9IDguZHApLAogICAgICAgIHZlcnRpY2FsQWxpZ25tZW50ID0gQWxpZ25tZW50LkNlbnRlclZlcnRpY2FsbHksCiAgICAgICAgaG9yaXpvbnRhbEFycmFuZ2VtZW50ID0gQXJyYW5nZW1lbnQuU3BhY2VCZXR3ZWVuCiAgICApIHsKICAgICAgICB0YWJzLmZvckVhY2ggeyB0YWIgLT4KICAgICAgICAgICAgdmFsIHNlbGVjdGVkID0gY3VycmVudCA9PSB0YWIucm91dGUKICAgICAgICAgICAgUm93KAogICAgICAgICAgICAgICAgTW9kaWZpZXIKICAgICAgICAgICAgICAgICAgICAuY2xpcChSb3VuZGVkQ29ybmVyU2hhcGUoMjQuZHApKQogICAgICAgICAgICAgICAgICAgIC5iYWNrZ3JvdW5kKGlmIChzZWxlY3RlZCkgTWF0ZXJpYWxUaGVtZS5jb2xvclNjaGVtZS5wcmltYXJ5IGVsc2UgYW5kcm9pZHguY29tcG9zZS51aS5ncmFwaGljcy5Db2xvci5UcmFuc3BhcmVudCkKICAgICAgICAgICAgICAgICAgICAuY2xpY2thYmxlIHsgb25UYWIodGFiLnJvdXRlKSB9CiAgICAgICAgICAgICAgICAgICAgLnBhZGRpbmcoaG9yaXpvbnRhbCA9IGlmIChzZWxlY3RlZCkgMTQuZHAgZWxzZSAxMS5kcCwgdmVydGljYWwgPSAxMC5kcCksCiAgICAgICAgICAgICAgICB2ZXJ0aWNhbEFsaWdubWVudCA9IEFsaWdubWVudC5DZW50ZXJWZXJ0aWNhbGx5CiAgICAgICAgICAgICkgewogICAgICAgICAgICAgICAgSWNvbigKICAgICAgICAgICAgICAgICAgICB0YWIuaWNvbiwgY29udGVudERlc2NyaXB0aW9uID0gdGFiLmxhYmVsLAogICAgICAgICAgICAgICAgICAgIHRpbnQgPSBpZiAoc2VsZWN0ZWQpIE1hdGVyaWFsVGhlbWUuY29sb3JTY2hlbWUub25QcmltYXJ5IGVsc2UgTWF0ZXJpYWxUaGVtZS5jb2xvclNjaGVtZS5vblN1cmZhY2VWYXJpYW50LAogICAgICAgICAgICAgICAgICAgIG1vZGlmaWVyID0gTW9kaWZpZXIuc2l6ZSgyMi5kcCkKICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgICAgIGlmIChzZWxlY3RlZCkgewogICAgICAgICAgICAgICAgICAgIFRleHQoCiAgICAgICAgICAgICAgICAgICAgICAgICIgICIgKyB0YWIubGFiZWwsCiAgICAgICAgICAgICAgICAgICAgICAgIGNvbG9yID0gTWF0ZXJpYWxUaGVtZS5jb2xvclNjaGVtZS5vblByaW1hcnksCiAgICAgICAgICAgICAgICAgICAgICAgIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmxhYmVsTGFyZ2UsCiAgICAgICAgICAgICAgICAgICAgICAgIGZvbnRXZWlnaHQgPSBGb250V2VpZ2h0LkJvbGQKICAgICAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0K
+package io.github.dipu69_star.kairox
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.SupportAgent
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
+import io.github.dipu69_star.kairox.data.update.UpdateDownloadManager
+import io.github.dipu69_star.kairox.data.update.UpdatePhase
+import io.github.dipu69_star.kairox.ui.AppState
+import io.github.dipu69_star.kairox.ui.navigation.Navigator
+import io.github.dipu69_star.kairox.ui.navigation.Route
+import io.github.dipu69_star.kairox.ui.screens.BlockedScreen
+import io.github.dipu69_star.kairox.ui.screens.ChatListScreen
+import io.github.dipu69_star.kairox.ui.screens.ChatRoomScreen
+import io.github.dipu69_star.kairox.ui.screens.CommentsScreen
+import io.github.dipu69_star.kairox.ui.screens.CommunityScreen
+import io.github.dipu69_star.kairox.ui.screens.CreatePostScreen
+import io.github.dipu69_star.kairox.ui.screens.DetailScreen
+import io.github.dipu69_star.kairox.ui.screens.DownloadsScreen
+import io.github.dipu69_star.kairox.ui.screens.EditProfileScreen
+import io.github.dipu69_star.kairox.ui.screens.GenresScreen
+import io.github.dipu69_star.kairox.ui.screens.HomeScreen
+import io.github.dipu69_star.kairox.ui.screens.LoginScreen
+import io.github.dipu69_star.kairox.ui.screens.MyListScreen
+import io.github.dipu69_star.kairox.ui.screens.NotificationsScreen
+import io.github.dipu69_star.kairox.ui.screens.PlayerScreen
+import io.github.dipu69_star.kairox.ui.screens.ProfileScreen
+import io.github.dipu69_star.kairox.ui.screens.RegisterScreen
+import io.github.dipu69_star.kairox.ui.screens.RoomDetailScreen
+import io.github.dipu69_star.kairox.ui.screens.RoomsScreen
+import io.github.dipu69_star.kairox.ui.screens.ScheduleScreen
+import io.github.dipu69_star.kairox.ui.screens.SearchScreen
+import io.github.dipu69_star.kairox.ui.screens.SettingsScreen
+import io.github.dipu69_star.kairox.ui.screens.ShopScreen
+import io.github.dipu69_star.kairox.ui.screens.SplashScreen
+import io.github.dipu69_star.kairox.ui.screens.SupportScreen
+import io.github.dipu69_star.kairox.ui.screens.WelcomeScreen
+import io.github.dipu69_star.kairox.ui.theme.AccentPresets
+import io.github.dipu69_star.kairox.ui.theme.KaiRoxTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { KaiRoxRoot() }
+    }
+}
+
+private enum class Phase { SPLASH, WELCOME, LOGIN, REGISTER, MAIN }
+
+@Composable
+fun KaiRoxRoot() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("kairox", android.content.Context.MODE_PRIVATE) }
+    val state = remember { AppState(context, prefs) }
+    var phase by remember { mutableStateOf(Phase.SPLASH) }
+    val nav = remember { Navigator() }
+
+    KaiRoxTheme(darkTheme = state.darkTheme, accent = AccentPresets[state.accentIndex].color) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            when (phase) {
+                // A persisted Firebase session goes Splash → Main directly;
+                // everyone else lands on the Welcome gate (theme flow).
+                Phase.SPLASH -> SplashScreen {
+                    phase = if (state.isSignedIn) Phase.MAIN else Phase.WELCOME
+                }
+                Phase.WELCOME -> WelcomeScreen(
+                    onLogin = { phase = Phase.LOGIN },
+                    onRegister = { phase = Phase.REGISTER },
+                    onGuest = { state.guestMode = true; phase = Phase.MAIN }
+                )
+                Phase.LOGIN -> LoginScreen(
+                    state = state,
+                    onSuccess = { phase = Phase.MAIN },
+                    onRegister = { phase = Phase.REGISTER },
+                    onBack = { phase = Phase.WELCOME }
+                )
+                Phase.REGISTER -> RegisterScreen(
+                    state = state,
+                    onSuccess = { phase = Phase.MAIN },
+                    onLogin = { phase = Phase.LOGIN },
+                    onBack = { phase = Phase.WELCOME }
+                )
+                Phase.MAIN -> MainShell(state, nav, onLogout = { phase = Phase.WELCOME })
+            }
+        }
+    }
+}
+
+@Composable
+private fun MainShell(state: AppState, nav: Navigator, onLogout: () -> Unit) {
+    // Admin block gate: the shell (Navigator + AppState) is NOT torn down —
+    // the blocked screen is rendered in place of the current route, and the
+    // exact stack is restored if the block is lifted or the user signs out.
+    if (state.blocked) {
+        BlockedScreen(state) {
+            state.signOut { state.blocked = false; onLogout() }
+        }
+        return
+    }
+    val current = nav.current
+    val isTab = current in listOf(Route.Home, Route.Genres, Route.Community, Route.MyList, Route.Profile)
+    val isPlayer = current is Route.Player
+
+    BackHandler(enabled = !isPlayer && nav.stack.size > 1) { nav.pop() }
+
+    Box(Modifier.fillMaxSize()) {
+        when (val r = current) {
+            Route.Home -> HomeScreen(state, nav)
+            Route.Genres -> GenresScreen(state, nav)
+            Route.Community -> CommunityScreen(state, nav)
+            Route.MyList -> MyListScreen(state, nav)
+            Route.Profile -> ProfileScreen(state, nav)
+            is Route.Detail -> DetailScreen(state, nav, r.animeId)
+            is Route.Player -> PlayerScreen(state, nav, r.animeId, r.episodeId)
+            Route.Search -> SearchScreen(state, nav)
+            Route.Schedule -> ScheduleScreen(state, nav)
+            Route.Settings -> SettingsScreen(state, nav, onLogout)
+            Route.EditProfile -> EditProfileScreen(state, nav)
+            Route.Support -> SupportScreen(state, nav)
+            Route.Downloads -> DownloadsScreen(state, nav)
+            Route.Notifications -> NotificationsScreen(state, nav)
+            Route.ChatList -> ChatListScreen(state, nav)
+            is Route.ChatRoom -> ChatRoomScreen(state, nav, r.name)
+            Route.CreatePost -> CreatePostScreen(state, nav)
+            is Route.Comments -> CommentsScreen(state, nav, r.postId)
+            Route.Rooms -> RoomsScreen(state, nav)
+            is Route.RoomDetail -> RoomDetailScreen(state, nav, r.roomId)
+            Route.Shop -> ShopScreen(state, nav)
+        }
+        if (isTab) {
+            PillNavBar(current, Modifier.align(Alignment.BottomCenter)) { nav.switchTab(it) }
+        }
+        // Need Help pill: floats above the pill nav on tab screens, hidden
+        // while watching or already in Support.
+        if (!isPlayer && current != Route.Support) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 16.dp, bottom = if (isTab) 88.dp else 20.dp)
+                    .size(52.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable { nav.push(Route.Support) },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Filled.SupportAgent, "Need Help", tint = MaterialTheme.colorScheme.onPrimary)
+            }
+        }
+        UpdateGate(state)
+    }
+}
+
+@Composable
+private fun UpdateGate(state: AppState) {
+    val context = LocalContext.current
+    val info = state.updateInfo
+    val status by UpdateDownloadManager.status.collectAsState()
+    if (info == null || state.updateDismissed) return
+    val downloading = status.phase == UpdatePhase.DOWNLOADING || status.phase == UpdatePhase.PROBING
+    val completed = status.phase == UpdatePhase.COMPLETED &&
+        UpdateDownloadManager.completedVersionCode(context) == info.latestVersionCode
+    AlertDialog(
+        onDismissRequest = { if (!info.forceUpdate) state.updateDismissed = true },
+        title = { Text("Update available — ${info.latestVersionName}") },
+        text = {
+            Column {
+                if (info.updateNotes.isNotBlank()) Text(info.updateNotes)
+                Spacer(Modifier.height(10.dp))
+                when {
+                    completed -> Text("Download complete. Tap Install to update KaiRox.")
+                    downloading -> {
+                        val total = status.totalBytes
+                        val pct = if (total > 0) (status.downloadedBytes * 100 / total).toInt() else 0
+                        LinearProgressIndicator(
+                            progress = { if (total > 0) status.downloadedBytes.toFloat() / total else 0f },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Text("Downloading… $pct%", style = MaterialTheme.typography.labelSmall)
+                    }
+                    status.phase == UpdatePhase.PAUSED -> Text("Download paused — resume any time.")
+                    status.phase == UpdatePhase.FAILED -> Text(status.errorMessage ?: "Download failed. You can retry.")
+                    else -> Text("A new version of KaiRox is ready to download.")
+                }
+            }
+        },
+        confirmButton = {
+            when {
+                completed -> Button(onClick = {
+                    val apk = UpdateDownloadManager.apkFile(context)
+                    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", apk)
+                    val intent = Intent(Intent.ACTION_VIEW)
+                        .setDataAndType(uri, "application/vnd.android.package-archive")
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(intent)
+                }) { Text("Install") }
+                downloading -> Button(onClick = { UpdateDownloadManager.pause() }) { Text("Pause") }
+                status.phase == UpdatePhase.PAUSED -> Button(onClick = { UpdateDownloadManager.resume(context) }) { Text("Resume") }
+                else -> Button(onClick = { UpdateDownloadManager.start(context, info) }) { Text("Download") }
+            }
+        },
+        dismissButton = {
+            if (!info.forceUpdate) {
+                TextButton(onClick = { state.updateDismissed = true }) { Text("Later") }
+            }
+        }
+    )
+}
+
+@Composable
+private fun PillNavBar(current: Route, modifier: Modifier = Modifier, onTab: (Route) -> Unit) {
+    data class Tab(val route: Route, val label: String, val icon: ImageVector)
+    val tabs = listOf(
+        Tab(Route.Home, "Home", Icons.Filled.Home),
+        Tab(Route.Genres, "Genres", Icons.Filled.GridView),
+        Tab(Route.Community, "Community", Icons.Filled.Forum),
+        Tab(Route.MyList, "My List", Icons.Filled.Favorite),
+        Tab(Route.Profile, "Profile", Icons.Filled.Person),
+    )
+    Row(
+        modifier
+            .fillMaxWidth()
+            .padding(horizontal = 18.dp, vertical = 14.dp)
+            .height(62.dp)
+            .clip(RoundedCornerShape(31.dp))
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f))
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        tabs.forEach { tab ->
+            val selected = current == tab.route
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(if (selected) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent)
+                    .clickable { onTab(tab.route) }
+                    .padding(horizontal = if (selected) 14.dp else 11.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    tab.icon, contentDescription = tab.label,
+                    tint = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(22.dp)
+                )
+                if (selected) {
+                    Text(
+                        "  " + tab.label,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+}
