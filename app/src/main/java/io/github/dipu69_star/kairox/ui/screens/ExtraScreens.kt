@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -51,8 +50,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import io.github.dipu69_star.kairox.data.model.SupportSenders
-import io.github.dipu69_star.kairox.data.relTime
 import io.github.dipu69_star.kairox.data.remote.AiringEntry
 import io.github.dipu69_star.kairox.data.remote.AniListScheduleRepository
 import io.github.dipu69_star.kairox.ui.AppState
@@ -63,9 +60,6 @@ import io.github.dipu69_star.kairox.ui.components.SectionHeader
 import io.github.dipu69_star.kairox.ui.components.encodeGalleryImage
 import io.github.dipu69_star.kairox.ui.navigation.Navigator
 import io.github.dipu69_star.kairox.ui.navigation.Route
-import io.github.dipu69_star.kairox.ui.support.KaiSupportBot
-import io.github.dipu69_star.kairox.ui.support.SupportStrings
-import io.github.dipu69_star.kairox.ui.support.label
 import io.github.dipu69_star.kairox.ui.theme.AccentPresets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -328,220 +322,6 @@ fun EditProfileScreen(state: AppState, nav: Navigator) {
                     ) { Text(if (saving) "Saving…" else "Save", fontWeight = FontWeight.Bold) }
                 }
             }
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Support (Need Help)
-// ---------------------------------------------------------------------------
-
-@Composable
-fun SupportScreen(state: AppState, nav: Navigator) {
-    LaunchedEffect(Unit) { state.startSupportIfNeeded() }
-    var tab by remember { mutableStateOf("Chat") }
-    Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = {
-                if (state.openTicketId != null) state.closeTicket() else nav.pop()
-            }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
-            Text(
-                if (state.openTicketId != null) "Ticket" else "Need Help",
-                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold
-            )
-        }
-        if (state.openTicketId != null) {
-            TicketThread(state)
-        } else {
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(listOf("Chat", "My Tickets")) { t ->
-                    Box(
-                        Modifier.clip(RoundedCornerShape(18.dp))
-                            .background(if (tab == t) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                            .clickable { tab = t }.padding(horizontal = 14.dp, vertical = 7.dp)
-                    ) {
-                        Text(t, color = if (tab == t) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.labelLarge)
-                    }
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            if (tab == "Chat") {
-                SupportChat(state, nav, Modifier.weight(1f))
-            } else {
-                SupportTickets(state, Modifier.weight(1f))
-            }
-        }
-    }
-}
-
-@Composable
-private fun SupportChat(state: AppState, nav: Navigator, modifier: Modifier = Modifier) {
-    var draft by remember { mutableStateOf("") }
-    var summary by remember { mutableStateOf("") }
-    var details by remember { mutableStateOf("") }
-    var ticketMessage by remember { mutableStateOf<String?>(null) }
-    Column(modifier) {
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(KaiSupportBot.topics.take(8), key = { it.id }) { topic ->
-                Box(
-                    Modifier.clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable { state.onSupportTopic(topic.id) }
-                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                ) { Text(topic.chipLabel, style = MaterialTheme.typography.labelLarge) }
-            }
-        }
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp)) {
-            items(state.supportChat, key = { it.id }) { msg ->
-                Row(
-                    Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    horizontalArrangement = if (msg.fromUser) Arrangement.End else Arrangement.Start
-                ) {
-                    if (!msg.fromUser) { AvatarCircle("Kai", 28); Spacer(Modifier.width(8.dp)) }
-                    Column(
-                        Modifier.clip(RoundedCornerShape(16.dp))
-                            .background(if (msg.fromUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        if (!msg.fromUser) Text("Kai", style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                        Text(msg.text, color = if (msg.fromUser) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
-                        if (msg.actions.isNotEmpty()) {
-                            Spacer(Modifier.height(6.dp))
-                            msg.actions.forEach { action ->
-                                OutlinedButton(
-                                    onClick = {
-                                        state.runSupportAction(action) { nav.push(Route.Settings) }
-                                    },
-                                    modifier = Modifier.padding(top = 4.dp)
-                                ) { Text(action.label()) }
-                            }
-                        }
-                        if (msg.askFeedback) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(SupportStrings.feedbackQuestion(state.supportLang), style = MaterialTheme.typography.labelSmall)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(onClick = { state.onSupportFeedback(msg.id, true) }) {
-                                    Text(SupportStrings.feedbackYes(state.supportLang))
-                                }
-                                TextButton(onClick = { state.onSupportFeedback(msg.id, false) }) {
-                                    Text(SupportStrings.feedbackNo(state.supportLang))
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            if (state.supportBusy) {
-                item { Text(SupportStrings.typing(state.supportLang), Modifier.padding(start = 36.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
-            if (state.supportShowTicket) {
-                item {
-                    Column(
-                        Modifier.fillMaxWidth().padding(top = 12.dp).clip(RoundedCornerShape(14.dp))
-                            .background(MaterialTheme.colorScheme.surface).padding(14.dp)
-                    ) {
-                        Text("Contact support", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text("Kai could not solve this — send it to the support team and they will reply in My Tickets.",
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(8.dp))
-                        OutlinedTextField(summary, { summary = it }, label = { Text("Summary") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                        Spacer(Modifier.height(8.dp))
-                        OutlinedTextField(details, { details = it }, label = { Text("Details") }, modifier = Modifier.fillMaxWidth().height(90.dp))
-                        if (ticketMessage != null) Text(ticketMessage!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 6.dp))
-                        Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(onClick = {
-                                if (summary.isBlank()) { ticketMessage = "Add a short summary first."; return@Button }
-                                state.submitTicket(summary, details) { ok ->
-                                    if (ok) { summary = ""; details = ""; ticketMessage = null }
-                                    else ticketMessage = "Could not send. Check your connection and try again."
-                                }
-                            }) { Text("Send to support") }
-                            OutlinedButton(onClick = { state.supportShowTicket = false }) { Text("Cancel") }
-                        }
-                    }
-                }
-            }
-        }
-        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(draft, { draft = it }, placeholder = { Text("Ask Kai anything…") },
-                modifier = Modifier.weight(1f), singleLine = true)
-            IconButton(onClick = {
-                if (draft.isNotBlank()) { state.sendSupportText(draft); draft = "" }
-            }) { Icon(Icons.AutoMirrored.Filled.Send, "Send") }
-        }
-    }
-}
-
-@Composable
-private fun SupportTickets(state: AppState, modifier: Modifier = Modifier) {
-    LazyColumn(modifier, contentPadding = PaddingValues(16.dp)) {
-        if (state.tickets.isEmpty()) {
-            item {
-                Text("No tickets yet. If Kai cannot solve a problem, you can send it to the support team from the chat.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        items(state.tickets, key = { it.id }) { ticket ->
-            Column(
-                Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.surface)
-                    .clickable { state.openTicket(ticket.id) }
-                    .padding(14.dp)
-            ) {
-                Text(ticket.summary.ifBlank { "Support ticket" }, style = MaterialTheme.typography.labelLarge)
-                Text(
-                    "${ticket.status.replaceFirstChar { it.uppercase() }} · ${relTime(ticket.lastMessageAt ?: ticket.createdAt)}",
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun TicketThread(state: AppState) {
-    var draft by remember { mutableStateOf("") }
-    Column(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp)) {
-            items(state.ticketMessages, key = { it.id }) { msg ->
-                val mine = msg.sender == SupportSenders.USER
-                val isBot = msg.sender == SupportSenders.BOT
-                Row(
-                    Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start
-                ) {
-                    Column(
-                        Modifier.clip(RoundedCornerShape(16.dp))
-                            .background(if (mine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        if (!mine) {
-                            Text(if (isBot) "Kai" else msg.authorName.ifBlank { "Support" },
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                        }
-                        Text(msg.text, color = if (mine) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
-                    }
-                }
-            }
-            if (state.ticketMessages.isEmpty()) {
-                item { Text("No messages yet.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
-        }
-        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(draft, { draft = it }, placeholder = { Text("Reply…") },
-                modifier = Modifier.weight(1f), singleLine = true)
-            IconButton(onClick = {
-                if (draft.isNotBlank()) { state.postTicketMessage(draft); draft = "" }
-            }) { Icon(Icons.AutoMirrored.Filled.Send, "Send") }
         }
     }
 }
