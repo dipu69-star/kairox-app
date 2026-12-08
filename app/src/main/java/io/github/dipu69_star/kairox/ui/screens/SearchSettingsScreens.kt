@@ -314,10 +314,6 @@ fun SettingsScreen(state: AppState, nav: Navigator, onLogout: () -> Unit) {
                 }
             }
         }
-        item { SettingsHeader("Support") }
-        item {
-            TextButton(onClick = { nav.push(Route.Support) }) { Text("Need Help — chat with Kai") }
-        }
         item { SettingsHeader("About") }
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
