@@ -1,1 +1,38 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEucmVtb3RlCgppbXBvcnQgYW5kcm9pZC5jb250ZW50LkNvbnRleHQKaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3guUgppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5maXJlc3RvcmUuRmlyZWJhc2VGaXJlc3RvcmUKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy5EaXNwYXRjaGVycwppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLnRhc2tzLmF3YWl0CmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMud2l0aENvbnRleHQKCi8qKgogKiBBZG1pbiB1c2VyLWJsb2NraW5nIGNoZWNrICgxLjQuMykuIFRoZSBhZG1pbiBwYW5lbCB3cml0ZXMKICogYmxvY2tlZFVzZXJzL3t1aWR9IGRvY3VtZW50czsgYSBkb2N1bWVudCdzIGV4aXN0ZW5jZSBtZWFucyB0aGUKICogYWNjb3VudCBpcyBibG9ja2VkLiBUaGUgYXBwIG9ubHkgZXZlciBSRUFEUyB0aGUgc2lnbmVkLWluIHVzZXIncyBvd24KICogZG9jdW1lbnQg4oCUIHRoZSBydWxlcyBhbGxvdyBhIHNpZ25lZC1pbiB1c2VyIHRvIGdldAogKiBibG9ja2VkVXNlcnMve3RoZWlyIG93biB1aWR9IGFuZCBkZW55IGxpc3QsIHNvIHRoaXMgaXMgZGVsaWJlcmF0ZWx5CiAqIGEgb25lLXNob3QgZ2V0KCk6IG5vIGxpc3RlbmVyLCBubyBxdWVyeS4KICoKICogRmFpbC1vcGVuIG9uIGVycm9yOiBhbnkgZXhjZXB0aW9uIChvZmZsaW5lLCB0aW1lb3V0LCBwZXJtaXNzaW9uCiAqIGhpY2N1cCkgcmV0dXJucyBmYWxzZSwgaS5lLiAibm90IGJsb2NrZWQiLiBUaGUgcmVzdWx0IGlzIGtlcHQgb25seQogKiBpbiBtZW1vcnkgYnkgdGhlIGNhbGxlciBhbmQgaXMgbmV2ZXIgcGVyc2lzdGVkLCBzbyBhIGZhaWxlZCBjaGVjayBpcwogKiBzaW1wbHkgcmV0cmllZCBvbiB0aGUgbmV4dCBhcHAgc3RhcnQgLyBuZXh0IHNpZ24taW46IGEgbmV0d29yawogKiBoaWNjdXAgbmV2ZXIgcGVybWFuZW50bHkgbG9ja3MgYSB1c2VyIG91dCwgYW5kIGEgYmxvY2tlZCB1c2VyIGlzCiAqIGNhdWdodCBieSB0aGUgbmV4dCBzdWNjZXNzZnVsIGNoZWNrLgogKi8Kb2JqZWN0IEJsb2NrQ2hlY2sgewoKICAgIHN1c3BlbmQgZnVuIGlzQmxvY2tlZChjb250ZXh0OiBDb250ZXh0LCB1aWQ6IFN0cmluZyk6IEJvb2xlYW4gPQogICAgICAgIHdpdGhDb250ZXh0KERpc3BhdGNoZXJzLklPKSB7CiAgICAgICAgICAgIHRyeSB7CiAgICAgICAgICAgICAgICB2YWwgZGIgPSBGaXJlYmFzZUZpcmVzdG9yZS5nZXRJbnN0YW5jZSgKICAgICAgICAgICAgICAgICAgICBjb250ZXh0LmdldFN0cmluZyhSLnN0cmluZy5maXJlc3RvcmVfZGF0YWJhc2VfaWQpCiAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICBkYi5jb2xsZWN0aW9uKCJibG9ja2VkVXNlcnMiKS5kb2N1bWVudCh1aWQpLmdldCgpLmF3YWl0KCkuZXhpc3RzKCkKICAgICAgICAgICAgfSBjYXRjaCAoZTogRXhjZXB0aW9uKSB7CiAgICAgICAgICAgICAgICBmYWxzZQogICAgICAgICAgICB9CiAgICAgICAgfQp9Cg==
+package io.github.dipu69_star.kairox.data.remote
+
+import android.content.Context
+import io.github.dipu69_star.kairox.R
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+
+/**
+ * Admin user-blocking check (1.4.3). The admin panel writes
+ * blockedUsers/{uid} documents; a document's existence means the
+ * account is blocked. The app only ever READS the signed-in user's own
+ * document — the rules allow a signed-in user to get
+ * blockedUsers/{their own uid} and deny list, so this is deliberately
+ * a one-shot get(): no listener, no query.
+ *
+ * Fail-open on error: any exception (offline, timeout, permission
+ * hiccup) returns false, i.e. "not blocked". The result is kept only
+ * in memory by the caller and is never persisted, so a failed check is
+ * simply retried on the next app start / next sign-in: a network
+ * hiccup never permanently locks a user out, and a blocked user is
+ * caught by the next successful check.
+ */
+object BlockCheck {
+
+    suspend fun isBlocked(context: Context, uid: String): Boolean =
+        withContext(Dispatchers.IO) {
+            try {
+                val db = FirebaseFirestore.getInstance(
+                    context.getString(R.string.firestore_database_id)
+                )
+                db.collection("blockedUsers").document(uid).get().await().exists()
+            } catch (e: Exception) {
+                false
+            }
+        }
+}
