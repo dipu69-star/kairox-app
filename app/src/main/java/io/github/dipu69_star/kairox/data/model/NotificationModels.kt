@@ -1,1 +1,38 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubW9kZWwKCmltcG9ydCBhbmRyb2lkeC5hbm5vdGF0aW9uLktlZXAKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuVGltZXN0YW1wCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5Eb2N1bWVudElkCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5JZ25vcmVFeHRyYVByb3BlcnRpZXMKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuZmlyZXN0b3JlLlNlcnZlclRpbWVzdGFtcAoKLyoqIE5vdGlmaWNhdGlvbiB0eXBlcyAocnVsZXMgdjkgY29udHJhY3QgZm9yIG5vdGlmaWNhdGlvbnMve2lkfSkuICovCm9iamVjdCBOb3RpZmljYXRpb25UeXBlcyB7CiAgICBjb25zdCB2YWwgUE9TVF9VUFZPVEUgPSAicG9zdF91cHZvdGUiCiAgICBjb25zdCB2YWwgUE9TVF9DT01NRU5UID0gInBvc3RfY29tbWVudCIKICAgIGNvbnN0IHZhbCBDT01NRU5UX1JFUExZID0gImNvbW1lbnRfcmVwbHkiCiAgICBjb25zdCB2YWwgQ09NTUVOVF9MSUtFID0gImNvbW1lbnRfbGlrZSIKICAgIGNvbnN0IHZhbCBQT0xMX1ZPVEUgPSAicG9sbF92b3RlIgp9CgovKioKICogT25lIGluLWFwcCBub3RpZmljYXRpb24gaW4gdGhlIHJlY2lwaWVudCdzIGluYm94LiBXcml0dGVuIGJ5IHRoZQogKiBBQ1RPUidzIGNsaWVudCAoZmlyZS1hbmQtZm9yZ2V0IOKAlCBhIGZhaWxlZCB3cml0ZSBuZXZlciBhZmZlY3RzIHRoZQogKiBhY3Rpb24gdGhhdCBjYXVzZWQgaXQpLCByZWFkIG9ubHkgYnkgdGhlIHJlY2lwaWVudC4gY29tbWVudElkIGFuZAogKiBwcmV2aWV3IGFyZSBvcHRpb25hbCBhbmQgYXJlIG9taXR0ZWQgZnJvbSB0aGUgZG9jIHdoZW4gYmxhbmsgKHRoZQogKiBydWxlcyByZWplY3QgYSBwcmVzZW50LWJ1dC1pbnZhbGlkIGNvbW1lbnRJZCkuCiAqLwpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgQXBwTm90aWZpY2F0aW9uKAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB1c2VySWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGFjdG9ySWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGFjdG9yTmFtZTogU3RyaW5nID0gIiIsCiAgICB2YWwgdHlwZTogU3RyaW5nID0gIiIsCiAgICB2YWwgcG9zdElkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBjb21tZW50SWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHByZXZpZXc6IFN0cmluZyA9ICIiLAogICAgdmFsIHJlYWQ6IEJvb2xlYW4gPSBmYWxzZSwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQo=
+package io.github.dipu69_star.kairox.data.model
+
+import androidx.annotation.Keep
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.ServerTimestamp
+
+/** Notification types (rules v9 contract for notifications/{id}). */
+object NotificationTypes {
+    const val POST_UPVOTE = "post_upvote"
+    const val POST_COMMENT = "post_comment"
+    const val COMMENT_REPLY = "comment_reply"
+    const val COMMENT_LIKE = "comment_like"
+    const val POLL_VOTE = "poll_vote"
+}
+
+/**
+ * One in-app notification in the recipient's inbox. Written by the
+ * ACTOR's client (fire-and-forget — a failed write never affects the
+ * action that caused it), read only by the recipient. commentId and
+ * preview are optional and are omitted from the doc when blank (the
+ * rules reject a present-but-invalid commentId).
+ */
+@Keep
+@IgnoreExtraProperties
+data class AppNotification(
+    @DocumentId val id: String = "",
+    val userId: String = "",
+    val actorId: String = "",
+    val actorName: String = "",
+    val type: String = "",
+    val postId: String = "",
+    val commentId: String = "",
+    val preview: String = "",
+    val read: Boolean = false,
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
