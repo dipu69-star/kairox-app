@@ -1,1 +1,42 @@
-IyBLYWlSb3gKCkthaVJveCBpcyBhbiBhbmltZSBzdHJlYW1pbmcgYXBwIGZvciBBbmRyb2lkOiBhIHJlYWwgY2F0YWxvZyB3aXRoIENvbnRpbnVlCldhdGNoaW5nLCBlcGlzb2RlIGRvd25sb2FkcywgYSBjb21tdW5pdHkgd2l0aCBwb3N0cy9wb2xscy9tYXRjaHVwcy90aWVyCmxpc3RzLCB3YXRjaC10b2dldGhlciByb29tcywgYSBwb2ludHMgd2FsbGV0ICYgc2hvcCwgYW5kIHRoZSBLYWkgc3VwcG9ydAphc3Npc3RhbnQg4oCUIGFsbCBiYWNrZWQgYnkgRmlyZWJhc2UgKHByb2plY3QgYGthaXJveC03ODJiYmApLgoKVmVyc2lvbiAyLjAuMCBpcyBhIGZyZXNoIHN0YXJ0OiB0aGUgYXBwIGlzIGJ1aWx0IDEwMCUgb24gdGhlIEFuaW1lWCB0aGVtZQooc2t5IGJsdWUgYCMzOEJERjhgICsgd2hpdGUsIHBpbGwgbmF2aWdhdGlvbiwgU3BsYXNoIOKGkiBXZWxjb21lIOKGkgpMb2dpbi9SZWdpc3RlciDihpIgTWFpbiBwaGFzZSBmbG93KSB3aXRoIHRoZSByZWFsIEthaVJveCBiYWNrZW5kIHdpcmVkIGludG8KdGhhdCBhcmNoaXRlY3R1cmUuIEF1dGggc3RhdGUgbGl2ZXMgaW4gdGhlIHNpbmdsZSBhcHAtc3RhdGUgaG9sZGVyLCBzbwpzaWduaW5nIGluIG9yIG91dCBuZXZlciByZWJ1aWxkcyB0aGUgbmF2aWdhdGlvbiBzaGVsbC4KCiMjIEJ1aWxkCgpDSSAoYC5naXRodWIvd29ya2Zsb3dzL2J1aWxkLWFway55bWxgKSBidWlsZHMgdGhlIGRlYnVnIEFQSyBvbiBldmVyeSBwdXNoCnRvIGBtYWluYDoKCi0gSkRLIDE3LCBBbmRyb2lkIFNESyBgcGxhdGZvcm1zO2FuZHJvaWQtMzZgICsgYGJ1aWxkLXRvb2xzOzM2LjAuMGAKLSBHcmFkbGUgOS4zLjEKLSBUaGUgZGVidWcgYnVpbGQgaXMgc2lnbmVkIHdpdGggdGhlIHNoYXJlZCBLYWlSb3ggZGVidWcga2V5c3RvcmUsIHJlc3RvcmVkCiAgZnJvbSB0aGUgYERFQlVHX0tFWVNUT1JFX0I2NGAgQWN0aW9ucyBzZWNyZXQgdG8gYGRlYnVnLmtleXN0b3JlYCBpbiB0aGUKICByZXBvIHJvb3QgKHNlZSB0aGUgYGRlYnVnQ29uZmlnYCBzaWduaW5nIGNvbmZpZyBpbiBgYXBwL2J1aWxkLmdyYWRsZS5rdHNgKS4KICBJdHMgc2lnbmVyIFNIQS0xIGlzIGA1ZTYzYmY0ZDM1MmI0ZTY1YjZkOWNiZDIxNTA4YzkyMDU4MTFlZTg4YCwgdGhlCiAgY2VydGlmaWNhdGUgcmVnaXN0ZXJlZCBpbiBGaXJlYmFzZSBmb3IgR29vZ2xlIFNpZ24tSW4uCgpMb2NhbGx5OiBgLi9ncmFkbGV3IDphcHA6YXNzZW1ibGVEZWJ1Z2Agd2l0aCBhIGBkZWJ1Zy5rZXlzdG9yZWAgaW4gdGhlIHJlcG8Kcm9vdCwgb3IgcnVuIGB0eXBlY2hlY2suc2hgIGZvciBhIGZhc3Qga290bGluYyB0eXBlLWNoZWNrIG9mIHRoZSBzb3VyY2VzLgoKIyMgTGF5b3V0CgotIGBhcHAvc3JjL21haW4vamF2YS9pby9naXRodWIvZGlwdTY5X3N0YXIva2Fpcm94L2Ag4oCUIGFsbCBzb3VyY2VzCiAgLSBgTWFpbkFjdGl2aXR5Lmt0YCDigJQgcGhhc2UgbWFjaGluZSArIHNoZWxsIChwaWxsIG5hdiwgTmVlZCBIZWxwIHBpbGwsCiAgICB1cGRhdGUgZ2F0ZSwgYWRtaW4gYmxvY2sgZ2F0ZSkKICAtIGB1aS9BcHBTdGF0ZS5rdGAg4oCUIHRoZSBzaW5nbGUgc3RhdGUgaG9sZGVyOiBhdXRoLCBjYXRhbG9nLCBsaWJyYXJ5LAogICAgY29tbXVuaXR5LCBjaGF0LCByb29tcywgd2FsbGV0LCBzdXBwb3J0LCB1cGRhdGUgY2hlY2sKICAtIGB1aS9zY3JlZW5zL2Ag4oCUIHRoZSB0aGVtZSBzY3JlZW5zLCB3aXJlZCB0byByZWFsIGRhdGEKICAtIGBkYXRhL21vZGVsL2Ag4oCUIEZpcmVzdG9yZSBkb2N1bWVudCBtb2RlbHMKICAtIGBkYXRhL3JlbW90ZS9gIOKAlCByZXBvc2l0b3JpZXMgKGNhdGFsb2csIHVzZXIgZGF0YSwgY29tbXVuaXR5LCBzb2NpYWwsCiAgICBub3RpZmljYXRpb25zLCBzdXBwb3J0KSwgQXV0aE1hbmFnZXIsIGJsb2NrIGNoZWNrLCBpbnN0YWxscyBoZWFydGJlYXQKICAtIGBkYXRhL29mZmxpbmUvYCDigJQgTWVkaWEzIGVwaXNvZGUgZG93bmxvYWRzCiAgLSBgZGF0YS91cGRhdGUvYCDigJQgc2VnbWVudGVkLCByZXN1bWFibGUgaW4tYXBwIHVwZGF0ZSBkb3dubG9hZGVyCg==
+# KaiRox
+
+KaiRox is an anime streaming app for Android: a real catalog with Continue
+Watching, episode downloads, a community with posts/polls/matchups/tier
+lists, watch-together rooms, a points wallet & shop, and the Kai support
+assistant — all backed by Firebase (project `kairox-782bb`).
+
+Version 2.0.0 is a fresh start: the app is built 100% on the AnimeX theme
+(sky blue `#38BDF8` + white, pill navigation, Splash → Welcome →
+Login/Register → Main phase flow) with the real KaiRox backend wired into
+that architecture. Auth state lives in the single app-state holder, so
+signing in or out never rebuilds the navigation shell.
+
+## Build
+
+CI (`.github/workflows/build-apk.yml`) builds the debug APK on every push
+to `main`:
+
+- JDK 17, Android SDK `platforms;android-36` + `build-tools;36.0.0`
+- Gradle 9.3.1
+- The debug build is signed with the shared KaiRox debug keystore, restored
+  from the `DEBUG_KEYSTORE_B64` Actions secret to `debug.keystore` in the
+  repo root (see the `debugConfig` signing config in `app/build.gradle.kts`).
+  Its signer SHA-1 is `5e63bf4d352b4e65b6d9cbd21508c9205811ee88`, the
+  certificate registered in Firebase for Google Sign-In.
+
+Locally: `./gradlew :app:assembleDebug` with a `debug.keystore` in the repo
+root, or run `typecheck.sh` for a fast kotlinc type-check of the sources.
+
+## Layout
+
+- `app/src/main/java/io/github/dipu69_star/kairox/` — all sources
+  - `MainActivity.kt` — phase machine + shell (pill nav, Need Help pill,
+    update gate, admin block gate)
+  - `ui/AppState.kt` — the single state holder: auth, catalog, library,
+    community, chat, rooms, wallet, support, update check
+  - `ui/screens/` — the theme screens, wired to real data
+  - `data/model/` — Firestore document models
+  - `data/remote/` — repositories (catalog, user data, community, social,
+    notifications, support), AuthManager, block check, installs heartbeat
+  - `data/offline/` — Media3 episode downloads
+  - `data/update/` — segmented, resumable in-app update downloader
