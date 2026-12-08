@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -125,26 +124,20 @@ fun ProfileScreen(state: AppState, nav: Navigator) {
     val episodesWatched = state.history.size
     val hoursWatched = (state.history.sumOf { it.positionMs } / 3_600_000L).toInt()
     val profile = state.profile
-    val bannerBitmap = rememberProfileBitmap(profile?.bannerData?.ifBlank { null })
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 110.dp)) {
         item {
-            Box(Modifier.fillMaxWidth().height(110.dp)) {
-                when {
-                    bannerBitmap != null -> Image(bannerBitmap, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    !profile?.bannerUrl.isNullOrBlank() -> AsyncImage(profile?.bannerUrl, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    else -> Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF0C4A6E), Color(0xFF38BDF8)))))
-                }
-                Row(Modifier.align(Alignment.TopEnd).padding(8.dp)) {
-                    IconButton(onClick = { nav.push(Route.Downloads) }) { Icon(Icons.Filled.Download, "Downloads", tint = Color.White) }
-                    IconButton(onClick = { nav.push(Route.Notifications) }) { Icon(Icons.Filled.Notifications, "Notifications", tint = Color.White) }
-                    IconButton(onClick = { nav.push(Route.Settings) }) { Icon(Icons.Filled.Settings, "Settings", tint = Color.White) }
-                }
+            // No banner (owner's order): a plain top row with the shortcut
+            // icons, then the avatar at the top of the profile column.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.End
+            ) {
+                IconButton(onClick = { nav.push(Route.Downloads) }) { Icon(Icons.Filled.Download, "Downloads") }
+                IconButton(onClick = { nav.push(Route.Notifications) }) { Icon(Icons.Filled.Notifications, "Notifications") }
+                IconButton(onClick = { nav.push(Route.Settings) }) { Icon(Icons.Filled.Settings, "Settings") }
             }
             Column(Modifier.padding(horizontal = 16.dp)) {
-                // offset (not padding): negative padding throws during measure
-                // and crashed this screen; offset shifts the avatar up over the
-                // banner without changing the layout size it reserves.
-                Box(Modifier.offset(y = (-28).dp)) {
+                Box {
                     Box(
                         Modifier.clickable(enabled = state.isSignedIn) {
                             photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
