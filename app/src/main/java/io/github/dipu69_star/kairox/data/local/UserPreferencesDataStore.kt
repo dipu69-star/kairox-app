@@ -1,1 +1,233 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubG9jYWwKCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuQ29udGV4dAppbXBvcnQgYW5kcm9pZHguZGF0YXN0b3JlLmNvcmUuRGF0YVN0b3JlCmltcG9ydCBhbmRyb2lkeC5kYXRhc3RvcmUucHJlZmVyZW5jZXMuY29yZS5QcmVmZXJlbmNlcwppbXBvcnQgYW5kcm9pZHguZGF0YXN0b3JlLnByZWZlcmVuY2VzLmNvcmUuYm9vbGVhblByZWZlcmVuY2VzS2V5CmltcG9ydCBhbmRyb2lkeC5kYXRhc3RvcmUucHJlZmVyZW5jZXMuY29yZS5lZGl0CmltcG9ydCBhbmRyb2lkeC5kYXRhc3RvcmUucHJlZmVyZW5jZXMuY29yZS5mbG9hdFByZWZlcmVuY2VzS2V5CmltcG9ydCBhbmRyb2lkeC5kYXRhc3RvcmUucHJlZmVyZW5jZXMuY29yZS5sb25nUHJlZmVyZW5jZXNLZXkKaW1wb3J0IGFuZHJvaWR4LmRhdGFzdG9yZS5wcmVmZXJlbmNlcy5jb3JlLnN0cmluZ1ByZWZlcmVuY2VzS2V5CmltcG9ydCBhbmRyb2lkeC5kYXRhc3RvcmUucHJlZmVyZW5jZXMuY29yZS5zdHJpbmdTZXRQcmVmZXJlbmNlc0tleQppbXBvcnQgYW5kcm9pZHguZGF0YXN0b3JlLnByZWZlcmVuY2VzLnByZWZlcmVuY2VzRGF0YVN0b3JlCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubW9kZWwuVGhlbWVNb2RlCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuZmxvdy5GbG93CmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuZmxvdy5maXJzdAppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLmZsb3cubWFwCgpwcml2YXRlIHZhbCBDb250ZXh0LmFuaWZhbURhdGFTdG9yZTogRGF0YVN0b3JlPFByZWZlcmVuY2VzPiBieSBwcmVmZXJlbmNlc0RhdGFTdG9yZShuYW1lID0gImFuaWZhbV9wcmVmcyIpCgovKiogT25lIGxvY2FsbHktc2hlbHZlZCBsaWJyYXJ5IGVudHJ5ICgxLjcuMCk6IHRoZSBPbiBIb2xkIC8gRHJvcHBlZCBzaGVsdmVzLgogKiAgRmlyZXN0b3JlIHJ1bGVzIG9ubHkgcGVybWl0IHRoZSB0aHJlZSB3YXRjaGxpc3Qgc3RhdHVzZXMKICogICh3YXRjaGluZyAvIHBsYW5fdG9fd2F0Y2ggLyBjb21wbGV0ZWQpLCBzbyB0aGVzZSB0d28gc2hlbHZlcyBsaXZlIGluCiAqICBEYXRhU3RvcmUgb24gdGhlIGRldmljZSDigJQgcmVhbCwgcGVyc2lzdGVkLCBhbmQgc2hvd24gaW4gTGlicmFyeSBtZXJnZWQKICogIHdpdGggdGhlIEZpcmVzdG9yZSBsaXN0cy4gKi8KZGF0YSBjbGFzcyBMb2NhbFNoZWxmRW50cnkoCiAgICB2YWwgYW5pbWVJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgc3RhdHVzOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhbmltZVRpdGxlOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBwb3N0ZXJVcmw6IFN0cmluZyA9ICIiCikKCi8qKgogKiBTYXZlZCBwbGFjZW1lbnQgb2YgdGhlIGZsb2F0aW5nICJOZWVkIEhlbHAiIHBpbGwgKDEuNy42LCBleHRlbmRlZAogKiBpbiAxLjcuNykuIFdoZW4gW2RvY2tlZF0gaXMgdHJ1ZSB0aGUgcGlsbCByZXN0cyBoYWxmLW9mZiB0aGUgW3NpZGVdCiAqIGVkZ2UgKC0xID0gbGVmdCwgKzEgPSByaWdodCkgYXQgW3lGcmFjdGlvbl0uIFdoZW4gaXQgaXMgZmFsc2UgdGhlCiAqIHBpbGwgcmVzdHMgZnVsbHkgdmlzaWJsZSBhdCAoW3hGcmFjdGlvbl0sIFt5RnJhY3Rpb25dKSDigJQgd2hlcmUgdGhlCiAqIHVzZXIgZHJvcHBlZCBpdC4gQm90aCBmcmFjdGlvbnMgYXJlIHJlbGF0aXZlIHRvIHRoZSBmcmVlIGFyZWEgYWJvdmUKICogdGhlIGJvdHRvbSBuYXZpZ2F0aW9uIGNocm9tZSAoMCA9IHN0YXJ0L3RvcCwgMSA9IGVuZC9ib3R0b20pLCBzbwogKiB0aGUgc3BvdCBzdXJ2aXZlcyByb3RhdGlvbiBhbmQgZGlmZmVyZW50IHNjcmVlbiBzaXplcy4gUG9zaXRpb25zCiAqIHNhdmVkIGJ5IDEuNy42IGhhdmUgbm8geCBmcmFjdGlvbjsgdGhleSB3ZXJlIGFsd2F5cyBkb2NrZWQsIHNvIHRoZQogKiBtaXNzaW5nIHZhbHVlIGlzIG5ldmVyIGNvbnN1bHRlZCBmb3IgdGhlbS4KICovCmRhdGEgY2xhc3MgSGVscFBpbGxQb3NpdGlvbigKICAgIHZhbCBkb2NrZWQ6IEJvb2xlYW4gPSBmYWxzZSwKICAgIHZhbCBzaWRlOiBJbnQgPSAxLAogICAgdmFsIHhGcmFjdGlvbjogRmxvYXQgPSAxZiwKICAgIHZhbCB5RnJhY3Rpb246IEZsb2F0ID0gMWYKKQoKZGF0YSBjbGFzcyBMb2NhbFByZWZlcmVuY2VzKAogICAgdmFsIG9uYm9hcmRpbmdDb21wbGV0ZWQ6IEJvb2xlYW4gPSBmYWxzZSwKICAgIHZhbCB0aGVtZU1vZGU6IFRoZW1lTW9kZSA9IFRoZW1lTW9kZS5EQVJLLAogICAgLy8gVXNlci1jaG9zZW4gYXBwIGFjY2VudCAoMS41LjEpLCBzdG9yZWQgYXMgYW4gQVJHQiBMb25nLgogICAgLy8gMEwgPSBuZXZlciBjaG9zZW4gLT4gdGhlIGRlZmF1bHQgZWxlY3RyaWMgdmlvbGV0IGFwcGxpZXMgKDEuNi4wKS4KICAgIHZhbCBhY2NlbnRDb2xvckFyZ2I6IExvbmcgPSAwTCwKICAgIHZhbCBwcmVmZXJyZWRRdWFsaXR5OiBTdHJpbmcgPSAiQXV0byIsCiAgICB2YWwgcHJlZmVycmVkU3VidGl0bGVMYW5nOiBTdHJpbmcgPSAib2ZmIiwKICAgIHZhbCBhdXRvUGxheU5leHQ6IEJvb2xlYW4gPSB0cnVlLAogICAgdmFsIHJlY2VudFNlYXJjaGVzOiBMaXN0PFN0cmluZz4gPSBlbXB0eUxpc3QoKSwKICAgIHZhbCBsb2NhbFNoZWx2ZXM6IExpc3Q8TG9jYWxTaGVsZkVudHJ5PiA9IGVtcHR5TGlzdCgpCikKCmNsYXNzIFVzZXJQcmVmZXJlbmNlc0RhdGFTdG9yZShjb250ZXh0OiBDb250ZXh0KSB7CiAgICBwcml2YXRlIHZhbCBkYXRhU3RvcmUgPSBjb250ZXh0LmFwcGxpY2F0aW9uQ29udGV4dC5hbmlmYW1EYXRhU3RvcmUKCiAgICBwcml2YXRlIG9iamVjdCBLZXlzIHsKICAgICAgICB2YWwgT05CT0FSRElOR19DT01QTEVURUQgPSBib29sZWFuUHJlZmVyZW5jZXNLZXkoIm9uYm9hcmRpbmdfY29tcGxldGVkIikKICAgICAgICB2YWwgVEhFTUVfTU9ERSA9IHN0cmluZ1ByZWZlcmVuY2VzS2V5KCJ0aGVtZV9tb2RlIikKICAgICAgICB2YWwgQUNDRU5UX0NPTE9SX0FSR0IgPSBsb25nUHJlZmVyZW5jZXNLZXkoImFjY2VudF9jb2xvcl9hcmdiIikKICAgICAgICB2YWwgUFJFRkVSUkVEX1FVQUxJVFkgPSBzdHJpbmdQcmVmZXJlbmNlc0tleSgicHJlZmVycmVkX3F1YWxpdHkiKQogICAgICAgIHZhbCBQUkVGRVJSRURfU1VCVElUTEVfTEFORyA9IHN0cmluZ1ByZWZlcmVuY2VzS2V5KCJwcmVmZXJyZWRfc3VidGl0bGVfbGFuZyIpCiAgICAgICAgdmFsIEFVVE9fUExBWV9ORVhUID0gYm9vbGVhblByZWZlcmVuY2VzS2V5KCJhdXRvX3BsYXlfbmV4dCIpCiAgICAgICAgdmFsIFJFQ0VOVF9TRUFSQ0hFUyA9IHN0cmluZ1NldFByZWZlcmVuY2VzS2V5KCJyZWNlbnRfc2VhcmNoZXMiKQogICAgICAgIC8vIEF1ZGllbmNlIGhlYXJ0YmVhdCAoMS40LjIpOiBhbm9ueW1vdXMgaW5zdGFsbCBpZCArIGxhc3QgcGluZyB0aW1lLgogICAgICAgIHZhbCBJTlNUQUxMX0lEID0gc3RyaW5nUHJlZmVyZW5jZXNLZXkoImluc3RhbGxfaWQiKQogICAgICAgIHZhbCBMQVNUX0hFQVJUQkVBVF9NUyA9IGxvbmdQcmVmZXJlbmNlc0tleSgibGFzdF9oZWFydGJlYXRfbXMiKQogICAgICAgIC8vIExvY2FsIGxpYnJhcnkgc2hlbHZlcyAoMS43LjApOiBlbnRyaWVzIGVuY29kZWQgYXMKICAgICAgICAvLyAiYW5pbWVJZAFzdGF0dXMBdGl0bGUBcG9zdGVyVXJsIiBpbiBhIHN0cmluZyBzZXQuCiAgICAgICAgdmFsIExPQ0FMX1NIRUxWRVMgPSBzdHJpbmdTZXRQcmVmZXJlbmNlc0tleSgibG9jYWxfc2hlbHZlcyIpCiAgICAgICAgLy8gR3Vlc3Qgc3VwcG9ydCBpZGVudGl0eSAoMS43LjUpOiBndWVzdHMgaGF2ZSBubyBGaXJlYmFzZSBhdXRoLAogICAgICAgIC8vIHNvIHRoZWlyIHN1cHBvcnQgdGlja2V0cyBjYXJyeSBhIGRldmljZS1nZW5lcmF0ZWQgdG9rZW4sIGFuZAogICAgICAgIC8vIHRoZSBpZHMgb2YgdGhlIHRpY2tldHMgdGhleSBjcmVhdGVkIGFyZSBrZXB0IGhlcmUgc28gdGhlCiAgICAgICAgLy8gU3VwcG9ydCBzY3JlZW4gY2FuIHJlYWQgdGhvc2UgdGlja2V0cyBiYWNrIGJ5IGRvY3VtZW50IGlkLgogICAgICAgIHZhbCBHVUVTVF9TVVBQT1JUX1RPS0VOID0gc3RyaW5nUHJlZmVyZW5jZXNLZXkoImd1ZXN0X3N1cHBvcnRfdG9rZW4iKQogICAgICAgIHZhbCBHVUVTVF9USUNLRVRfSURTID0gc3RyaW5nU2V0UHJlZmVyZW5jZXNLZXkoImd1ZXN0X3RpY2tldF9pZHMiKQogICAgICAgIC8vIERyYWdnYWJsZSAiTmVlZCBIZWxwIiBwaWxsIHBsYWNlbWVudCAoMS43LjYsIGV4dGVuZGVkIGluCiAgICAgICAgLy8gMS43LjcpOiB3aGV0aGVyIGl0IHJlc3RzIGRvY2tlZCBoYWxmLW9mZiBhbiBlZGdlLCB3aGljaAogICAgICAgIC8vIGVkZ2UsIGFuZCBpdHMgaG9yaXpvbnRhbC92ZXJ0aWNhbCBwb3NpdGlvbiBhcyBmcmFjdGlvbnMuCiAgICAgICAgdmFsIEhFTFBfUElMTF9ET0NLRUQgPSBib29sZWFuUHJlZmVyZW5jZXNLZXkoImhlbHBfcGlsbF9kb2NrZWQiKQogICAgICAgIHZhbCBIRUxQX1BJTExfU0lERSA9IHN0cmluZ1ByZWZlcmVuY2VzS2V5KCJoZWxwX3BpbGxfc2lkZSIpCiAgICAgICAgdmFsIEhFTFBfUElMTF9YX0ZSQUNUSU9OID0gZmxvYXRQcmVmZXJlbmNlc0tleSgiaGVscF9waWxsX3hfZnJhY3Rpb24iKQogICAgICAgIHZhbCBIRUxQX1BJTExfWV9GUkFDVElPTiA9IGZsb2F0UHJlZmVyZW5jZXNLZXkoImhlbHBfcGlsbF95X2ZyYWN0aW9uIikKICAgIH0KCiAgICBwcml2YXRlIGZ1biBkZWNvZGVTaGVsZihyYXc6IFN0cmluZyk6IExvY2FsU2hlbGZFbnRyeT8gewogICAgICAgIHZhbCBwYXJ0cyA9IHJhdy5zcGxpdCgiXHUwMDAxIikKICAgICAgICBpZiAocGFydHMuc2l6ZSAhPSA0KSByZXR1cm4gbnVsbAogICAgICAgIHJldHVybiBMb2NhbFNoZWxmRW50cnkocGFydHNbMF0sIHBhcnRzWzFdLCBwYXJ0c1syXSwgcGFydHNbM10pCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gZW5jb2RlU2hlbGYoZW50cnk6IExvY2FsU2hlbGZFbnRyeSk6IFN0cmluZyA9CiAgICAgICAgbGlzdE9mKGVudHJ5LmFuaW1lSWQsIGVudHJ5LnN0YXR1cywgZW50cnkuYW5pbWVUaXRsZSwgZW50cnkucG9zdGVyVXJsKQogICAgICAgICAgICAuam9pblRvU3RyaW5nKCJcdTAwMDEiKSB7IGl0LnJlcGxhY2UoIlx1MDAwMSIsICIgIikgfQoKICAgIHZhbCBwcmVmZXJlbmNlc0Zsb3c6IEZsb3c8TG9jYWxQcmVmZXJlbmNlcz4gPSBkYXRhU3RvcmUuZGF0YS5tYXAgeyBwcmVmcyAtPgogICAgICAgIExvY2FsUHJlZmVyZW5jZXMoCiAgICAgICAgICAgIG9uYm9hcmRpbmdDb21wbGV0ZWQgPSBwcmVmc1tLZXlzLk9OQk9BUkRJTkdfQ09NUExFVEVEXSA/OiBmYWxzZSwKICAgICAgICAgICAgdGhlbWVNb2RlID0gVGhlbWVNb2RlLmZyb21TZXJpYWxpemVkKHByZWZzW0tleXMuVEhFTUVfTU9ERV0pLAogICAgICAgICAgICBhY2NlbnRDb2xvckFyZ2IgPSBwcmVmc1tLZXlzLkFDQ0VOVF9DT0xPUl9BUkdCXSA/OiAwTCwKICAgICAgICAgICAgcHJlZmVycmVkUXVhbGl0eSA9IHByZWZzW0tleXMuUFJFRkVSUkVEX1FVQUxJVFldID86ICJBdXRvIiwKICAgICAgICAgICAgcHJlZmVycmVkU3VidGl0bGVMYW5nID0gcHJlZnNbS2V5cy5QUkVGRVJSRURfU1VCVElUTEVfTEFOR10gPzogIm9mZiIsCiAgICAgICAgICAgIGF1dG9QbGF5TmV4dCA9IHByZWZzW0tleXMuQVVUT19QTEFZX05FWFRdID86IHRydWUsCiAgICAgICAgICAgIHJlY2VudFNlYXJjaGVzID0gKHByZWZzW0tleXMuUkVDRU5UX1NFQVJDSEVTXSA/OiBlbXB0eVNldCgpKS50b0xpc3QoKS5zb3J0ZWQoKSwKICAgICAgICAgICAgbG9jYWxTaGVsdmVzID0gKHByZWZzW0tleXMuTE9DQUxfU0hFTFZFU10gPzogZW1wdHlTZXQoKSkKICAgICAgICAgICAgICAgIC5tYXBOb3ROdWxsIHsgZGVjb2RlU2hlbGYoaXQpIH0KICAgICAgICAgICAgICAgIC5zb3J0ZWRCeSB7IGl0LmFuaW1lVGl0bGUubG93ZXJjYXNlKCkgfQogICAgICAgICkKICAgIH0KCiAgICAvKiogQWRkcy9yZXBsYWNlcyB0aGUgbG9jYWwgc2hlbGYgZW50cnkgZm9yIFthbmltZUlkXSAoc3RhdHVzIG9uX2hvbGQgLyBkcm9wcGVkKS4gKi8KICAgIHN1c3BlbmQgZnVuIHNldExvY2FsU2hlbGYoYW5pbWVJZDogU3RyaW5nLCBzdGF0dXM6IFN0cmluZywgYW5pbWVUaXRsZTogU3RyaW5nLCBwb3N0ZXJVcmw6IFN0cmluZykgewogICAgICAgIGRhdGFTdG9yZS5lZGl0IHsgcHJlZnMgLT4KICAgICAgICAgICAgdmFsIGtlcHQgPSAocHJlZnNbS2V5cy5MT0NBTF9TSEVMVkVTXSA/OiBlbXB0eVNldCgpKQogICAgICAgICAgICAgICAgLmZpbHRlciB7IGRlY29kZVNoZWxmKGl0KT8uYW5pbWVJZCAhPSBhbmltZUlkIH0KICAgICAgICAgICAgcHJlZnNbS2V5cy5MT0NBTF9TSEVMVkVTXSA9IGtlcHQudG9TZXQoKSArCiAgICAgICAgICAgICAgICBlbmNvZGVTaGVsZihMb2NhbFNoZWxmRW50cnkoYW5pbWVJZCwgc3RhdHVzLCBhbmltZVRpdGxlLCBwb3N0ZXJVcmwpKQogICAgICAgIH0KICAgIH0KCiAgICBzdXNwZW5kIGZ1biByZW1vdmVMb2NhbFNoZWxmKGFuaW1lSWQ6IFN0cmluZykgewogICAgICAgIGRhdGFTdG9yZS5lZGl0IHsgcHJlZnMgLT4KICAgICAgICAgICAgdmFsIGN1cnJlbnQgPSBwcmVmc1tLZXlzLkxPQ0FMX1NIRUxWRVNdID86IHJldHVybkBlZGl0CiAgICAgICAgICAgIHByZWZzW0tleXMuTE9DQUxfU0hFTFZFU10gPSBjdXJyZW50CiAgICAgICAgICAgICAgICAuZmlsdGVyIHsgZGVjb2RlU2hlbGYoaXQpPy5hbmltZUlkICE9IGFuaW1lSWQgfQogICAgICAgICAgICAgICAgLnRvU2V0KCkKICAgICAgICB9CiAgICB9CgogICAgc3VzcGVuZCBmdW4gc2V0T25ib2FyZGluZ0NvbXBsZXRlZChjb21wbGV0ZWQ6IEJvb2xlYW4pIHsKICAgICAgICBkYXRhU3RvcmUuZWRpdCB7IGl0W0tleXMuT05CT0FSRElOR19DT01QTEVURURdID0gY29tcGxldGVkIH0KICAgIH0KCiAgICBzdXNwZW5kIGZ1biBzZXRUaGVtZU1vZGUobW9kZTogVGhlbWVNb2RlKSB7CiAgICAgICAgZGF0YVN0b3JlLmVkaXQgeyBpdFtLZXlzLlRIRU1FX01PREVdID0gbW9kZS5zZXJpYWxpemVkIH0KICAgIH0KCiAgICBzdXNwZW5kIGZ1biBzZXRBY2NlbnRDb2xvckFyZ2IoYXJnYjogTG9uZykgewogICAgICAgIGRhdGFTdG9yZS5lZGl0IHsgaXRbS2V5cy5BQ0NFTlRfQ09MT1JfQVJHQl0gPSBhcmdiIH0KICAgIH0KCiAgICBzdXNwZW5kIGZ1biBzZXRQcmVmZXJyZWRRdWFsaXR5KHF1YWxpdHk6IFN0cmluZykgewogICAgICAgIGRhdGFTdG9yZS5lZGl0IHsgaXRbS2V5cy5QUkVGRVJSRURfUVVBTElUWV0gPSBxdWFsaXR5IH0KICAgIH0KCiAgICBzdXNwZW5kIGZ1biBzZXRQcmVmZXJyZWRTdWJ0aXRsZUxhbmcobGFuZzogU3RyaW5nKSB7CiAgICAgICAgZGF0YVN0b3JlLmVkaXQgeyBpdFtLZXlzLlBSRUZFUlJFRF9TVUJUSVRMRV9MQU5HXSA9IGxhbmcgfQogICAgfQoKICAgIHN1c3BlbmQgZnVuIHNldEF1dG9QbGF5TmV4dChlbmFibGVkOiBCb29sZWFuKSB7CiAgICAgICAgZGF0YVN0b3JlLmVkaXQgeyBpdFtLZXlzLkFVVE9fUExBWV9ORVhUXSA9IGVuYWJsZWQgfQogICAgfQoKICAgIHN1c3BlbmQgZnVuIGFkZFJlY2VudFNlYXJjaChxdWVyeTogU3RyaW5nKSB7CiAgICAgICAgdmFsIGNsZWFuID0gcXVlcnkudHJpbSgpCiAgICAgICAgaWYgKGNsZWFuLmlzQmxhbmsoKSkgcmV0dXJuCiAgICAgICAgZGF0YVN0b3JlLmVkaXQgeyBwcmVmcyAtPgogICAgICAgICAgICB2YWwgdXBkYXRlZCA9IChwcmVmc1tLZXlzLlJFQ0VOVF9TRUFSQ0hFU10gPzogZW1wdHlTZXQoKSkudG9NdXRhYmxlU2V0KCkKICAgICAgICAgICAgdXBkYXRlZC5hZGQoY2xlYW4pCiAgICAgICAgICAgIHdoaWxlICh1cGRhdGVkLnNpemUgPiAxMCkgewogICAgICAgICAgICAgICAgdXBkYXRlZC5yZW1vdmUodXBkYXRlZC5maXJzdCgpKQogICAgICAgICAgICB9CiAgICAgICAgICAgIHByZWZzW0tleXMuUkVDRU5UX1NFQVJDSEVTXSA9IHVwZGF0ZWQKICAgICAgICB9CiAgICB9CgogICAgc3VzcGVuZCBmdW4gY2xlYXJSZWNlbnRTZWFyY2hlcygpIHsKICAgICAgICBkYXRhU3RvcmUuZWRpdCB7IGl0LnJlbW92ZShLZXlzLlJFQ0VOVF9TRUFSQ0hFUykgfQogICAgfQoKICAgIHN1c3BlbmQgZnVuIGluc3RhbGxJZCgpOiBTdHJpbmc/ID0gZGF0YVN0b3JlLmRhdGEuZmlyc3QoKVtLZXlzLklOU1RBTExfSURdCgogICAgc3VzcGVuZCBmdW4gc2V0SW5zdGFsbElkKGlkOiBTdHJpbmcpIHsKICAgICAgICBkYXRhU3RvcmUuZWRpdCB7IGl0W0tleXMuSU5TVEFMTF9JRF0gPSBpZCB9CiAgICB9CgogICAgc3VzcGVuZCBmdW4gbGFzdEhlYXJ0YmVhdE1zKCk6IExvbmcgPQogICAgICAgIGRhdGFTdG9yZS5kYXRhLmZpcnN0KClbS2V5cy5MQVNUX0hFQVJUQkVBVF9NU10gPzogMEwKCiAgICBzdXNwZW5kIGZ1biBzZXRMYXN0SGVhcnRiZWF0TXMobXM6IExvbmcpIHsKICAgICAgICBkYXRhU3RvcmUuZWRpdCB7IGl0W0tleXMuTEFTVF9IRUFSVEJFQVRfTVNdID0gbXMgfQogICAgfQoKICAgIHN1c3BlbmQgZnVuIGd1ZXN0U3VwcG9ydFRva2VuKCk6IFN0cmluZz8gPSBkYXRhU3RvcmUuZGF0YS5maXJzdCgpW0tleXMuR1VFU1RfU1VQUE9SVF9UT0tFTl0KCiAgICBzdXNwZW5kIGZ1biBzZXRHdWVzdFN1cHBvcnRUb2tlbih0b2tlbjogU3RyaW5nKSB7CiAgICAgICAgZGF0YVN0b3JlLmVkaXQgeyBpdFtLZXlzLkdVRVNUX1NVUFBPUlRfVE9LRU5dID0gdG9rZW4gfQogICAgfQoKICAgIHN1c3BlbmQgZnVuIGd1ZXN0VGlja2V0SWRzKCk6IExpc3Q8U3RyaW5nPiA9CiAgICAgICAgKGRhdGFTdG9yZS5kYXRhLmZpcnN0KClbS2V5cy5HVUVTVF9USUNLRVRfSURTXSA/OiBlbXB0eVNldCgpKS50b0xpc3QoKQoKICAgIHN1c3BlbmQgZnVuIGFkZEd1ZXN0VGlja2V0SWQodGlja2V0SWQ6IFN0cmluZykgewogICAgICAgIGlmICh0aWNrZXRJZC5pc0JsYW5rKCkpIHJldHVybgogICAgICAgIGRhdGFTdG9yZS5lZGl0IHsgcHJlZnMgLT4KICAgICAgICAgICAgdmFsIHVwZGF0ZWQgPSAocHJlZnNbS2V5cy5HVUVTVF9USUNLRVRfSURTXSA/OiBlbXB0eVNldCgpKS50b011dGFibGVTZXQoKQogICAgICAgICAgICB1cGRhdGVkLmFkZCh0aWNrZXRJZCkKICAgICAgICAgICAgcHJlZnNbS2V5cy5HVUVTVF9USUNLRVRfSURTXSA9IHVwZGF0ZWQKICAgICAgICB9CiAgICB9CgogICAgLyoqIFRoZSBzYXZlZCAiTmVlZCBIZWxwIiBwaWxsIHBsYWNlbWVudCwgb3IgbnVsbCBpZiB0aGUgdXNlciBoYXMKICAgICAqICBuZXZlciBkcmFnZ2VkIHRoZSBwaWxsICh0aGUgc2hlbGwgdGhlbiB1c2VzIHRoZSAxLjcuNSBkZWZhdWx0OgogICAgICogIGZ1bGwgcGlsbCwgYm90dG9tLWVuZCBjb3JuZXIpLiAqLwogICAgc3VzcGVuZCBmdW4gaGVscFBpbGxQb3NpdGlvbigpOiBIZWxwUGlsbFBvc2l0aW9uPyB7CiAgICAgICAgdmFsIHByZWZzID0gZGF0YVN0b3JlLmRhdGEuZmlyc3QoKQogICAgICAgIGlmICghcHJlZnMuY29udGFpbnMoS2V5cy5IRUxQX1BJTExfRE9DS0VEKSkgcmV0dXJuIG51bGwKICAgICAgICByZXR1cm4gSGVscFBpbGxQb3NpdGlvbigKICAgICAgICAgICAgZG9ja2VkID0gcHJlZnNbS2V5cy5IRUxQX1BJTExfRE9DS0VEXSA/OiBmYWxzZSwKICAgICAgICAgICAgc2lkZSA9IGlmIChwcmVmc1tLZXlzLkhFTFBfUElMTF9TSURFXSA9PSAibGVmdCIpIC0xIGVsc2UgMSwKICAgICAgICAgICAgeEZyYWN0aW9uID0gKHByZWZzW0tleXMuSEVMUF9QSUxMX1hfRlJBQ1RJT05dID86IDFmKS5jb2VyY2VJbigwZiwgMWYpLAogICAgICAgICAgICB5RnJhY3Rpb24gPSAocHJlZnNbS2V5cy5IRUxQX1BJTExfWV9GUkFDVElPTl0gPzogMWYpLmNvZXJjZUluKDBmLCAxZikKICAgICAgICApCiAgICB9CgogICAgc3VzcGVuZCBmdW4gc2V0SGVscFBpbGxQb3NpdGlvbihwb3NpdGlvbjogSGVscFBpbGxQb3NpdGlvbikgewogICAgICAgIGRhdGFTdG9yZS5lZGl0IHsgcHJlZnMgLT4KICAgICAgICAgICAgcHJlZnNbS2V5cy5IRUxQX1BJTExfRE9DS0VEXSA9IHBvc2l0aW9uLmRvY2tlZAogICAgICAgICAgICBwcmVmc1tLZXlzLkhFTFBfUElMTF9TSURFXSA9IGlmIChwb3NpdGlvbi5zaWRlIDwgMCkgImxlZnQiIGVsc2UgInJpZ2h0IgogICAgICAgICAgICBwcmVmc1tLZXlzLkhFTFBfUElMTF9YX0ZSQUNUSU9OXSA9IHBvc2l0aW9uLnhGcmFjdGlvbi5jb2VyY2VJbigwZiwgMWYpCiAgICAgICAgICAgIHByZWZzW0tleXMuSEVMUF9QSUxMX1lfRlJBQ1RJT05dID0gcG9zaXRpb24ueUZyYWN0aW9uLmNvZXJjZUluKDBmLCAxZikKICAgICAgICB9CiAgICB9Cn0K
+package io.github.dipu69_star.kairox.data.local
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import io.github.dipu69_star.kairox.data.model.ThemeMode
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+
+private val Context.anifamDataStore: DataStore<Preferences> by preferencesDataStore(name = "anifam_prefs")
+
+/** One locally-shelved library entry (1.7.0): the On Hold / Dropped shelves.
+ *  Firestore rules only permit the three watchlist statuses
+ *  (watching / plan_to_watch / completed), so these two shelves live in
+ *  DataStore on the device — real, persisted, and shown in Library merged
+ *  with the Firestore lists. */
+data class LocalShelfEntry(
+    val animeId: String = "",
+    val status: String = "",
+    val animeTitle: String = "",
+    val posterUrl: String = ""
+)
+
+/**
+ * Saved placement of the floating "Need Help" pill (1.7.6, extended
+ * in 1.7.7). When [docked] is true the pill rests half-off the [side]
+ * edge (-1 = left, +1 = right) at [yFraction]. When it is false the
+ * pill rests fully visible at ([xFraction], [yFraction]) — where the
+ * user dropped it. Both fractions are relative to the free area above
+ * the bottom navigation chrome (0 = start/top, 1 = end/bottom), so
+ * the spot survives rotation and different screen sizes. Positions
+ * saved by 1.7.6 have no x fraction; they were always docked, so the
+ * missing value is never consulted for them.
+ */
+data class HelpPillPosition(
+    val docked: Boolean = false,
+    val side: Int = 1,
+    val xFraction: Float = 1f,
+    val yFraction: Float = 1f
+)
+
+data class LocalPreferences(
+    val onboardingCompleted: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.DARK,
+    // User-chosen app accent (1.5.1), stored as an ARGB Long.
+    // 0L = never chosen -> the default electric violet applies (1.6.0).
+    val accentColorArgb: Long = 0L,
+    val preferredQuality: String = "Auto",
+    val preferredSubtitleLang: String = "off",
+    val autoPlayNext: Boolean = true,
+    val recentSearches: List<String> = emptyList(),
+    val localShelves: List<LocalShelfEntry> = emptyList()
+)
+
+class UserPreferencesDataStore(context: Context) {
+    private val dataStore = context.applicationContext.anifamDataStore
+
+    private object Keys {
+        val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
+        val ACCENT_COLOR_ARGB = longPreferencesKey("accent_color_argb")
+        val PREFERRED_QUALITY = stringPreferencesKey("preferred_quality")
+        val PREFERRED_SUBTITLE_LANG = stringPreferencesKey("preferred_subtitle_lang")
+        val AUTO_PLAY_NEXT = booleanPreferencesKey("auto_play_next")
+        val RECENT_SEARCHES = stringSetPreferencesKey("recent_searches")
+        // Audience heartbeat (1.4.2): anonymous install id + last ping time.
+        val INSTALL_ID = stringPreferencesKey("install_id")
+        val LAST_HEARTBEAT_MS = longPreferencesKey("last_heartbeat_ms")
+        // Local library shelves (1.7.0): entries encoded as
+        // "animeIdstatustitleposterUrl" in a string set.
+        val LOCAL_SHELVES = stringSetPreferencesKey("local_shelves")
+        // Guest support identity (1.7.5): guests have no Firebase auth,
+        // so their support tickets carry a device-generated token, and
+        // the ids of the tickets they created are kept here so the
+        // Support screen can read those tickets back by document id.
+        val GUEST_SUPPORT_TOKEN = stringPreferencesKey("guest_support_token")
+        val GUEST_TICKET_IDS = stringSetPreferencesKey("guest_ticket_ids")
+        // Draggable "Need Help" pill placement (1.7.6, extended in
+        // 1.7.7): whether it rests docked half-off an edge, which
+        // edge, and its horizontal/vertical position as fractions.
+        val HELP_PILL_DOCKED = booleanPreferencesKey("help_pill_docked")
+        val HELP_PILL_SIDE = stringPreferencesKey("help_pill_side")
+        val HELP_PILL_X_FRACTION = floatPreferencesKey("help_pill_x_fraction")
+        val HELP_PILL_Y_FRACTION = floatPreferencesKey("help_pill_y_fraction")
+    }
+
+    private fun decodeShelf(raw: String): LocalShelfEntry? {
+        val parts = raw.split("\u0001")
+        if (parts.size != 4) return null
+        return LocalShelfEntry(parts[0], parts[1], parts[2], parts[3])
+    }
+
+    private fun encodeShelf(entry: LocalShelfEntry): String =
+        listOf(entry.animeId, entry.status, entry.animeTitle, entry.posterUrl)
+            .joinToString("\u0001") { it.replace("\u0001", " ") }
+
+    val preferencesFlow: Flow<LocalPreferences> = dataStore.data.map { prefs ->
+        LocalPreferences(
+            onboardingCompleted = prefs[Keys.ONBOARDING_COMPLETED] ?: false,
+            themeMode = ThemeMode.fromSerialized(prefs[Keys.THEME_MODE]),
+            accentColorArgb = prefs[Keys.ACCENT_COLOR_ARGB] ?: 0L,
+            preferredQuality = prefs[Keys.PREFERRED_QUALITY] ?: "Auto",
+            preferredSubtitleLang = prefs[Keys.PREFERRED_SUBTITLE_LANG] ?: "off",
+            autoPlayNext = prefs[Keys.AUTO_PLAY_NEXT] ?: true,
+            recentSearches = (prefs[Keys.RECENT_SEARCHES] ?: emptySet()).toList().sorted(),
+            localShelves = (prefs[Keys.LOCAL_SHELVES] ?: emptySet())
+                .mapNotNull { decodeShelf(it) }
+                .sortedBy { it.animeTitle.lowercase() }
+        )
+    }
+
+    /** Adds/replaces the local shelf entry for [animeId] (status on_hold / dropped). */
+    suspend fun setLocalShelf(animeId: String, status: String, animeTitle: String, posterUrl: String) {
+        dataStore.edit { prefs ->
+            val kept = (prefs[Keys.LOCAL_SHELVES] ?: emptySet())
+                .filter { decodeShelf(it)?.animeId != animeId }
+            prefs[Keys.LOCAL_SHELVES] = kept.toSet() +
+                encodeShelf(LocalShelfEntry(animeId, status, animeTitle, posterUrl))
+        }
+    }
+
+    suspend fun removeLocalShelf(animeId: String) {
+        dataStore.edit { prefs ->
+            val current = prefs[Keys.LOCAL_SHELVES] ?: return@edit
+            prefs[Keys.LOCAL_SHELVES] = current
+                .filter { decodeShelf(it)?.animeId != animeId }
+                .toSet()
+        }
+    }
+
+    suspend fun setOnboardingCompleted(completed: Boolean) {
+        dataStore.edit { it[Keys.ONBOARDING_COMPLETED] = completed }
+    }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        dataStore.edit { it[Keys.THEME_MODE] = mode.serialized }
+    }
+
+    suspend fun setAccentColorArgb(argb: Long) {
+        dataStore.edit { it[Keys.ACCENT_COLOR_ARGB] = argb }
+    }
+
+    suspend fun setPreferredQuality(quality: String) {
+        dataStore.edit { it[Keys.PREFERRED_QUALITY] = quality }
+    }
+
+    suspend fun setPreferredSubtitleLang(lang: String) {
+        dataStore.edit { it[Keys.PREFERRED_SUBTITLE_LANG] = lang }
+    }
+
+    suspend fun setAutoPlayNext(enabled: Boolean) {
+        dataStore.edit { it[Keys.AUTO_PLAY_NEXT] = enabled }
+    }
+
+    suspend fun addRecentSearch(query: String) {
+        val clean = query.trim()
+        if (clean.isBlank()) return
+        dataStore.edit { prefs ->
+            val updated = (prefs[Keys.RECENT_SEARCHES] ?: emptySet()).toMutableSet()
+            updated.add(clean)
+            while (updated.size > 10) {
+                updated.remove(updated.first())
+            }
+            prefs[Keys.RECENT_SEARCHES] = updated
+        }
+    }
+
+    suspend fun clearRecentSearches() {
+        dataStore.edit { it.remove(Keys.RECENT_SEARCHES) }
+    }
+
+    suspend fun installId(): String? = dataStore.data.first()[Keys.INSTALL_ID]
+
+    suspend fun setInstallId(id: String) {
+        dataStore.edit { it[Keys.INSTALL_ID] = id }
+    }
+
+    suspend fun lastHeartbeatMs(): Long =
+        dataStore.data.first()[Keys.LAST_HEARTBEAT_MS] ?: 0L
+
+    suspend fun setLastHeartbeatMs(ms: Long) {
+        dataStore.edit { it[Keys.LAST_HEARTBEAT_MS] = ms }
+    }
+
+    suspend fun guestSupportToken(): String? = dataStore.data.first()[Keys.GUEST_SUPPORT_TOKEN]
+
+    suspend fun setGuestSupportToken(token: String) {
+        dataStore.edit { it[Keys.GUEST_SUPPORT_TOKEN] = token }
+    }
+
+    suspend fun guestTicketIds(): List<String> =
+        (dataStore.data.first()[Keys.GUEST_TICKET_IDS] ?: emptySet()).toList()
+
+    suspend fun addGuestTicketId(ticketId: String) {
+        if (ticketId.isBlank()) return
+        dataStore.edit { prefs ->
+            val updated = (prefs[Keys.GUEST_TICKET_IDS] ?: emptySet()).toMutableSet()
+            updated.add(ticketId)
+            prefs[Keys.GUEST_TICKET_IDS] = updated
+        }
+    }
+
+    /** The saved "Need Help" pill placement, or null if the user has
+     *  never dragged the pill (the shell then uses the 1.7.5 default:
+     *  full pill, bottom-end corner). */
+    suspend fun helpPillPosition(): HelpPillPosition? {
+        val prefs = dataStore.data.first()
+        if (!prefs.contains(Keys.HELP_PILL_DOCKED)) return null
+        return HelpPillPosition(
+            docked = prefs[Keys.HELP_PILL_DOCKED] ?: false,
+            side = if (prefs[Keys.HELP_PILL_SIDE] == "left") -1 else 1,
+            xFraction = (prefs[Keys.HELP_PILL_X_FRACTION] ?: 1f).coerceIn(0f, 1f),
+            yFraction = (prefs[Keys.HELP_PILL_Y_FRACTION] ?: 1f).coerceIn(0f, 1f)
+        )
+    }
+
+    suspend fun setHelpPillPosition(position: HelpPillPosition) {
+        dataStore.edit { prefs ->
+            prefs[Keys.HELP_PILL_DOCKED] = position.docked
+            prefs[Keys.HELP_PILL_SIDE] = if (position.side < 0) "left" else "right"
+            prefs[Keys.HELP_PILL_X_FRACTION] = position.xFraction.coerceIn(0f, 1f)
+            prefs[Keys.HELP_PILL_Y_FRACTION] = position.yFraction.coerceIn(0f, 1f)
+        }
+    }
+}
