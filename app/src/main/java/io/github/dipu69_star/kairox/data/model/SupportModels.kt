@@ -1,1 +1,68 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubW9kZWwKCmltcG9ydCBhbmRyb2lkeC5hbm5vdGF0aW9uLktlZXAKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuVGltZXN0YW1wCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5Eb2N1bWVudElkCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5JZ25vcmVFeHRyYVByb3BlcnRpZXMKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuZmlyZXN0b3JlLlNlcnZlclRpbWVzdGFtcAoKLyoqIFNlbmRlciB2YWx1ZXMgZm9yIFtTdXBwb3J0TWVzc2FnZV0gKHJ1bGVzIHYxMyBjb250cmFjdCkuICovCm9iamVjdCBTdXBwb3J0U2VuZGVycyB7CiAgICBjb25zdCB2YWwgVVNFUiA9ICJ1c2VyIgogICAgY29uc3QgdmFsIEJPVCA9ICJib3QiCiAgICBjb25zdCB2YWwgU1RBRkYgPSAic3RhZmYiCn0KCi8qKiBTdGF0dXMgdmFsdWVzIGZvciBbU3VwcG9ydFRpY2tldF0gKHJ1bGVzIHYxMyBjb250cmFjdCkuICovCm9iamVjdCBTdXBwb3J0VGlja2V0U3RhdHVzIHsKICAgIGNvbnN0IHZhbCBPUEVOID0gIm9wZW4iCiAgICBjb25zdCB2YWwgUkVTT0xWRUQgPSAicmVzb2x2ZWQiCn0KCi8qKgogKiBPbmUgaHVtYW4tc3VwcG9ydCB0aWNrZXQgaW4gc3VwcG9ydFRpY2tldHMve2lkfSAocnVsZXMgdjEzKS4gQ3JlYXRlZAogKiBmcm9tIHRoZSBpbi1hcHAgIk5lZWQgSGVscCIgYXNzaXN0YW50IHdoZW4gdGhlIGJvdCBjb3VsZCBub3Qgc29sdmUgdGhlCiAqIHByb2JsZW0uIFNpZ25lZC1pbiB1c2VycyBhcmUgaWRlbnRpZmllZCBieSBbdXNlcklkXSA9IHRoZWlyIHVpZDsKICogZ3Vlc3RzIHVzZSB1c2VySWQgImd1ZXN0IiBwbHVzIGEgW2d1ZXN0TmFtZV0gdGhleSB0eXBlIGFuZCBhIHJhbmRvbQogKiBbZ3Vlc3RUb2tlbl0gZ2VuZXJhdGVkIG9uIHRoZSBkZXZpY2Ug4oCUIHRoZSBndWVzdCdzIGFwcCBrZWVwcyB0aGUKICogdGlja2V0IGlkcyBsb2NhbGx5IGFuZCByZWFkcyB0aGVtIGJhY2sgYnkgZGlyZWN0IGRvY3VtZW50IGdldCAodGhlCiAqIHVuZ3Vlc3NhYmxlIGlkIGlzIHRoZSBjYXBhYmlsaXR5OyBsaXN0aW5nIGd1ZXN0IHRpY2tldHMgaXMKICogc3RhZmYtb25seSBpbiB0aGUgcnVsZXMsIHNvIHRoZXkgY2Fubm90IGJlIGVudW1lcmF0ZWQpLgogKgogKiBbZGlhZ25vc3RpY3NdIHZhbHVlcyBhcmUgYWxsIHN0cmluZ3MgYnkgY29udHJhY3QgKHJ1bGVzIHYxMyBjYXBzIHRoZQogKiBrZXkgc2V0IGFuZCBlYWNoIHZhbHVlJ3MgbGVuZ3RoKS4KICovCkBLZWVwCkBJZ25vcmVFeHRyYVByb3BlcnRpZXMKZGF0YSBjbGFzcyBTdXBwb3J0VGlja2V0KAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB1c2VySWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHVzZXJFbWFpbDogU3RyaW5nID0gIiIsCiAgICB2YWwgZGlzcGxheU5hbWU6IFN0cmluZyA9ICIiLAogICAgdmFsIGd1ZXN0TmFtZTogU3RyaW5nID0gIiIsCiAgICB2YWwgZ3Vlc3RUb2tlbjogU3RyaW5nID0gIiIsCiAgICB2YWwgc3VtbWFyeTogU3RyaW5nID0gIiIsCiAgICB2YWwgZGV0YWlsczogU3RyaW5nID0gIiIsCiAgICB2YWwgZGlhZ25vc3RpY3M6IE1hcDxTdHJpbmcsIFN0cmluZz4gPSBlbXB0eU1hcCgpLAogICAgdmFsIHN0YXR1czogU3RyaW5nID0gU3VwcG9ydFRpY2tldFN0YXR1cy5PUEVOLAogICAgdmFsIGhhbmRsZWRCeTogU3RyaW5nID0gIiIsCiAgICBAU2VydmVyVGltZXN0YW1wIHZhbCBjcmVhdGVkQXQ6IFRpbWVzdGFtcD8gPSBudWxsLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgdXBkYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGxhc3RNZXNzYWdlQXQ6IFRpbWVzdGFtcD8gPSBudWxsCikKCi8qKgogKiBPbmUgbWVzc2FnZSBpbiBzdXBwb3J0VGlja2V0cy97dGlja2V0SWR9L21lc3NhZ2VzL3tpZH0uIFRoZSBib3QKICogY29udmVyc2F0aW9uIHRyYW5zY3JpcHQgaXMgd3JpdHRlbiBoZXJlIHdoZW4gYSB0aWNrZXQgaXMgY3JlYXRlZAogKiAoc2VuZGVycyAidXNlciIvImJvdCIpOyBhZnRlcndhcmRzIHRoZSB1c2VyIGFuZCBzdGFmZiBleGNoYW5nZQogKiBtZXNzYWdlcyBpbiB0aGUgc2FtZSB0aHJlYWQgKHNlbmRlciAic3RhZmYiIGZyb20gdGhlIGFkbWluIHBhbmVsKS4KICovCkBLZWVwCkBJZ25vcmVFeHRyYVByb3BlcnRpZXMKZGF0YSBjbGFzcyBTdXBwb3J0TWVzc2FnZSgKICAgIEBEb2N1bWVudElkIHZhbCBpZDogU3RyaW5nID0gIiIsCiAgICB2YWwgc2VuZGVyOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB0ZXh0OiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JOYW1lOiBTdHJpbmcgPSAiIiwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQo=
+package io.github.dipu69_star.kairox.data.model
+
+import androidx.annotation.Keep
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.ServerTimestamp
+
+/** Sender values for [SupportMessage] (rules v13 contract). */
+object SupportSenders {
+    const val USER = "user"
+    const val BOT = "bot"
+    const val STAFF = "staff"
+}
+
+/** Status values for [SupportTicket] (rules v13 contract). */
+object SupportTicketStatus {
+    const val OPEN = "open"
+    const val RESOLVED = "resolved"
+}
+
+/**
+ * One human-support ticket in supportTickets/{id} (rules v13). Created
+ * from the in-app "Need Help" assistant when the bot could not solve the
+ * problem. Signed-in users are identified by [userId] = their uid;
+ * guests use userId "guest" plus a [guestName] they type and a random
+ * [guestToken] generated on the device — the guest's app keeps the
+ * ticket ids locally and reads them back by direct document get (the
+ * unguessable id is the capability; listing guest tickets is
+ * staff-only in the rules, so they cannot be enumerated).
+ *
+ * [diagnostics] values are all strings by contract (rules v13 caps the
+ * key set and each value's length).
+ */
+@Keep
+@IgnoreExtraProperties
+data class SupportTicket(
+    @DocumentId val id: String = "",
+    val userId: String = "",
+    val userEmail: String = "",
+    val displayName: String = "",
+    val guestName: String = "",
+    val guestToken: String = "",
+    val summary: String = "",
+    val details: String = "",
+    val diagnostics: Map<String, String> = emptyMap(),
+    val status: String = SupportTicketStatus.OPEN,
+    val handledBy: String = "",
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null,
+    @ServerTimestamp val lastMessageAt: Timestamp? = null
+)
+
+/**
+ * One message in supportTickets/{ticketId}/messages/{id}. The bot
+ * conversation transcript is written here when a ticket is created
+ * (senders "user"/"bot"); afterwards the user and staff exchange
+ * messages in the same thread (sender "staff" from the admin panel).
+ */
+@Keep
+@IgnoreExtraProperties
+data class SupportMessage(
+    @DocumentId val id: String = "",
+    val sender: String = "",
+    val text: String = "",
+    val authorName: String = "",
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
