@@ -1,1 +1,122 @@
-aW1wb3J0IGNvbS5nb29nbGUuZ21zLmdvb2dsZXNlcnZpY2VzLkdvb2dsZVNlcnZpY2VzUGx1Z2luLk1pc3NpbmdHb29nbGVTZXJ2aWNlc1N0cmF0ZWd5CgpwbHVnaW5zIHsKICBhbGlhcyhsaWJzLnBsdWdpbnMuYW5kcm9pZC5hcHBsaWNhdGlvbikKICBhbGlhcyhsaWJzLnBsdWdpbnMua290bGluLmNvbXBvc2UpCiAgYWxpYXMobGlicy5wbHVnaW5zLmtvdGxpbi5zZXJpYWxpemF0aW9uKQogIGFsaWFzKGxpYnMucGx1Z2lucy5zZWNyZXRzKQogIGFsaWFzKGxpYnMucGx1Z2lucy5nb29nbGUuc2VydmljZXMpCn0KCmFuZHJvaWQgewogIG5hbWVzcGFjZSA9ICJpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94IgogIGNvbXBpbGVTZGsgeyB2ZXJzaW9uID0gcmVsZWFzZSgzNikgeyBtaW5vckFwaUxldmVsID0gMSB9IH0KCiAgZGVmYXVsdENvbmZpZyB7CiAgICBhcHBsaWNhdGlvbklkID0gImlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3giCiAgICBtaW5TZGsgPSAyNAogICAgdGFyZ2V0U2RrID0gMzYKICAgIHZlcnNpb25Db2RlID0gMjgKICAgIHZlcnNpb25OYW1lID0gIjIuMC4wIgoKICAgIHRlc3RJbnN0cnVtZW50YXRpb25SdW5uZXIgPSAiYW5kcm9pZHgudGVzdC5ydW5uZXIuQW5kcm9pZEpVbml0UnVubmVyIgogIH0KCiAgLy8gU2lnbmluZyBjb25maWdzIHJlcHJvZHVjZWQgZnJvbSB0aGUgcHJldmlvdXMgS2FpUm94IHByb2plY3Q6IHRoZSBDSQogIC8vIHdvcmtmbG93IHJlc3RvcmVzIHRoZSBzaGFyZWQgZGVidWcga2V5c3RvcmUgdG8gJHtyb290RGlyfS9kZWJ1Zy5rZXlzdG9yZQogIC8vIChmcm9tIHRoZSBERUJVR19LRVlTVE9SRV9CNjQgc2VjcmV0KSBhbmQgdGhlIGRlYnVnIGJ1aWxkIGlzIHNpZ25lZCB3aXRoCiAgLy8gaXQsIHNvIHRoZSBBUEsgc2lnbmVyIFNIQS0xIHN0YXlzCiAgLy8gNWU2M2JmNGQzNTJiNGU2NWI2ZDljYmQyMTUwOGM5MjA1ODExZWU4OCDigJQgdGhlIGNlcnRpZmljYXRlIHJlZ2lzdGVyZWQgaW4KICAvLyBGaXJlYmFzZSBmb3IgR29vZ2xlIFNpZ24tSW4gb24gcHJvamVjdCBrYWlyb3gtNzgyYmIuCiAgc2lnbmluZ0NvbmZpZ3MgewogICAgY3JlYXRlKCJyZWxlYXNlIikgewogICAgICB2YWwga2V5c3RvcmVQYXRoID0gU3lzdGVtLmdldGVudigiS0VZU1RPUkVfUEFUSCIpID86ICIke3Jvb3REaXJ9L215LXVwbG9hZC1rZXkuamtzIgogICAgICBzdG9yZUZpbGUgPSBmaWxlKGtleXN0b3JlUGF0aCkKICAgICAgc3RvcmVQYXNzd29yZCA9IFN5c3RlbS5nZXRlbnYoIlNUT1JFX1BBU1NXT1JEIikKICAgICAga2V5QWxpYXMgPSAidXBsb2FkIgogICAgICBrZXlQYXNzd29yZCA9IFN5c3RlbS5nZXRlbnYoIktFWV9QQVNTV09SRCIpCiAgICB9CiAgICBjcmVhdGUoImRlYnVnQ29uZmlnIikgewogICAgICBzdG9yZUZpbGUgPSBmaWxlKCIke3Jvb3REaXJ9L2RlYnVnLmtleXN0b3JlIikKICAgICAgc3RvcmVQYXNzd29yZCA9ICJhbmRyb2lkIgogICAgICBrZXlBbGlhcyA9ICJhbmRyb2lkZGVidWdrZXkiCiAgICAgIGtleVBhc3N3b3JkID0gImFuZHJvaWQiCiAgICB9CiAgfQoKICBidWlsZFR5cGVzIHsKICAgIHJlbGVhc2UgewogICAgICBpc0NydW5jaFBuZ3MgPSBmYWxzZQogICAgICBpc01pbmlmeUVuYWJsZWQgPSBmYWxzZQogICAgICBwcm9ndWFyZEZpbGVzKGdldERlZmF1bHRQcm9ndWFyZEZpbGUoInByb2d1YXJkLWFuZHJvaWQtb3B0aW1pemUudHh0IiksICJwcm9ndWFyZC1ydWxlcy5wcm8iKQogICAgICBzaWduaW5nQ29uZmlnID0gc2lnbmluZ0NvbmZpZ3MuZ2V0QnlOYW1lKCJyZWxlYXNlIikKICAgIH0KICAgIGRlYnVnIHsKICAgICAgc2lnbmluZ0NvbmZpZyA9IHNpZ25pbmdDb25maWdzLmdldEJ5TmFtZSgiZGVidWdDb25maWciKQogICAgfQogIH0KICBjb21waWxlT3B0aW9ucyB7CiAgICBzb3VyY2VDb21wYXRpYmlsaXR5ID0gSmF2YVZlcnNpb24uVkVSU0lPTl8xMQogICAgdGFyZ2V0Q29tcGF0aWJpbGl0eSA9IEphdmFWZXJzaW9uLlZFUlNJT05fMTEKICB9CiAgYnVpbGRGZWF0dXJlcyB7CiAgICBjb21wb3NlID0gdHJ1ZQogICAgYnVpbGRDb25maWcgPSB0cnVlCiAgfQogIHRlc3RPcHRpb25zIHsgdW5pdFRlc3RzIHsgaXNJbmNsdWRlQW5kcm9pZFJlc291cmNlcyA9IHRydWUgfSB9CiAgZGVwZW5kZW5jaWVzSW5mbyB7CiAgICBpbmNsdWRlSW5BcGsgPSBmYWxzZQogICAgaW5jbHVkZUluQnVuZGxlID0gdHJ1ZQogIH0KfQoKLy8gQ29uZmlndXJlIHRoZSBTZWNyZXRzIEdyYWRsZSBQbHVnaW4gdG8gdXNlIC5lbnYgYW5kIC5lbnYuZXhhbXBsZSBmaWxlcwovLyB0byBtYXRjaCB0aGUgY29udmVudGlvbiB1c2VkIGluIFdlYiBwcm9qZWN0cy4Kc2VjcmV0cyB7CiAgcHJvcGVydGllc0ZpbGVOYW1lID0gIi5lbnYiCiAgZGVmYXVsdFByb3BlcnRpZXNGaWxlTmFtZSA9ICIuZW52LmV4YW1wbGUiCiAgaWdub3JlTGlzdC5hZGQoIkZJUkVCQVNFX0FQUENIRUNLX0RFQlVHX1RPS0VOIikKfQoKZ29vZ2xlU2VydmljZXMgeyBtaXNzaW5nR29vZ2xlU2VydmljZXNTdHJhdGVneSA9IE1pc3NpbmdHb29nbGVTZXJ2aWNlc1N0cmF0ZWd5LldBUk4gfQoKZGVwZW5kZW5jaWVzIHsKICBpbXBsZW1lbnRhdGlvbihwbGF0Zm9ybShsaWJzLmFuZHJvaWR4LmNvbXBvc2UuYm9tKSkKICBpbXBsZW1lbnRhdGlvbihwbGF0Zm9ybShsaWJzLmZpcmViYXNlLmJvbSkpCiAgaW1wbGVtZW50YXRpb24obGlicy5hbmRyb2lkeC5hY3Rpdml0eS5jb21wb3NlKQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbC5pY29ucy5jb3JlKQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbC5pY29ucy5leHRlbmRlZCkKICBpbXBsZW1lbnRhdGlvbihsaWJzLmFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzKQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbDMud2luZG93LnNpemUpCiAgaW1wbGVtZW50YXRpb24obGlicy5hbmRyb2lkeC5jb21wb3NlLnVpKQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHguY29tcG9zZS51aS5ncmFwaGljcykKICBpbXBsZW1lbnRhdGlvbihsaWJzLmFuZHJvaWR4LmNvbXBvc2UudWkudG9vbGluZy5wcmV2aWV3KQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHguY29yZS5rdHgpCiAgaW1wbGVtZW50YXRpb24obGlicy5hbmRyb2lkeC5kYXRhc3RvcmUucHJlZmVyZW5jZXMpCiAgaW1wbGVtZW50YXRpb24obGlicy5hbmRyb2lkeC5saWZlY3ljbGUucnVudGltZS5jb21wb3NlKQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHgubGlmZWN5Y2xlLnJ1bnRpbWUua3R4KQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHgubGlmZWN5Y2xlLnZpZXdtb2RlbC5jb21wb3NlKQogIGltcGxlbWVudGF0aW9uKGxpYnMuY29pbC5jb21wb3NlKQogIGltcGxlbWVudGF0aW9uKGxpYnMua290bGlueC5zZXJpYWxpemF0aW9uLmpzb24pCgogIC8vIE1lZGlhMyBFeG9QbGF5ZXIgZm9yIGFkYXB0aXZlIEhMUyBzdHJlYW1pbmcgJiBzdWJ0aXRsZS9xdWFsaXR5IHRyYWNrIHNlbGVjdGlvbgogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHgubWVkaWEzLmV4b3BsYXllcikKICBpbXBsZW1lbnRhdGlvbihsaWJzLmFuZHJvaWR4Lm1lZGlhMy5leG9wbGF5ZXIuaGxzKQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHgubWVkaWEzLnVpKQogIGltcGxlbWVudGF0aW9uKGxpYnMuYW5kcm9pZHgubWVkaWEzLmNvbW1vbikKCiAgLy8gTWVkaWEzIG9mZmxpbmUgZG93bmxvYWRzIChEb3dubG9hZE1hbmFnZXIvRG93bmxvYWRTZXJ2aWNlIHNoaXAgaW5zaWRlCiAgLy8gbWVkaWEzLWV4b3BsYXllciBpbiAxLjExOyBkYXRhc291cmNlICsgZGF0YWJhc2UgbWFkZSBleHBsaWNpdCBmb3IgU2ltcGxlQ2FjaGUpCiAgaW1wbGVtZW50YXRpb24obGlicy5hbmRyb2lkeC5tZWRpYTMuZGF0YXNvdXJjZSkKICBpbXBsZW1lbnRhdGlvbihsaWJzLmFuZHJvaWR4Lm1lZGlhMy5kYXRhYmFzZSkKCiAgLy8gRmlyZWJhc2UgRmlyZXN0b3JlICYgQXV0aCB3aXRoIEpldHBhY2sgQ3JlZGVudGlhbCBNYW5hZ2VyIChHb29nbGUgU2lnbi1JbikKICBpbXBsZW1lbnRhdGlvbihsaWJzLmZpcmViYXNlLmZpcmVzdG9yZSkKICBpbXBsZW1lbnRhdGlvbihsaWJzLmZpcmViYXNlLmF1dGgpCiAgaW1wbGVtZW50YXRpb24obGlicy5hbmRyb2lkeC5jcmVkZW50aWFscykKICBpbXBsZW1lbnRhdGlvbihsaWJzLmFuZHJvaWR4LmNyZWRlbnRpYWxzLnBsYXkuc2VydmljZXMpCiAgaW1wbGVtZW50YXRpb24obGlicy5nb29nbGVpZCkKCiAgaW1wbGVtZW50YXRpb24obGlicy5rb3RsaW54LmNvcm91dGluZXMuYW5kcm9pZCkKICBpbXBsZW1lbnRhdGlvbihsaWJzLmtvdGxpbnguY29yb3V0aW5lcy5jb3JlKQp9Cg==
+import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+
+plugins {
+  alias(libs.plugins.android.application)
+  alias(libs.plugins.kotlin.compose)
+  alias(libs.plugins.kotlin.serialization)
+  alias(libs.plugins.secrets)
+  alias(libs.plugins.google.services)
+}
+
+android {
+  namespace = "io.github.dipu69_star.kairox"
+  compileSdk { version = release(36) { minorApiLevel = 1 } }
+
+  defaultConfig {
+    applicationId = "io.github.dipu69_star.kairox"
+    minSdk = 24
+    targetSdk = 36
+    versionCode = 28
+    versionName = "2.0.0"
+
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+  }
+
+  // Signing configs reproduced from the previous KaiRox project: the CI
+  // workflow restores the shared debug keystore to ${rootDir}/debug.keystore
+  // (from the DEBUG_KEYSTORE_B64 secret) and the debug build is signed with
+  // it, so the APK signer SHA-1 stays
+  // 5e63bf4d352b4e65b6d9cbd21508c9205811ee88 — the certificate registered in
+  // Firebase for Google Sign-In on project kairox-782bb.
+  signingConfigs {
+    create("release") {
+      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
+      storeFile = file(keystorePath)
+      storePassword = System.getenv("STORE_PASSWORD")
+      keyAlias = "upload"
+      keyPassword = System.getenv("KEY_PASSWORD")
+    }
+    create("debugConfig") {
+      storeFile = file("${rootDir}/debug.keystore")
+      storePassword = "android"
+      keyAlias = "androiddebugkey"
+      keyPassword = "android"
+    }
+  }
+
+  buildTypes {
+    release {
+      isCrunchPngs = false
+      isMinifyEnabled = false
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      signingConfig = signingConfigs.getByName("release")
+    }
+    debug {
+      signingConfig = signingConfigs.getByName("debugConfig")
+    }
+  }
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+  }
+  buildFeatures {
+    compose = true
+    buildConfig = true
+  }
+  testOptions { unitTests { isIncludeAndroidResources = true } }
+  dependenciesInfo {
+    includeInApk = false
+    includeInBundle = true
+  }
+}
+
+// Configure the Secrets Gradle Plugin to use .env and .env.example files
+// to match the convention used in Web projects.
+secrets {
+  propertiesFileName = ".env"
+  defaultPropertiesFileName = ".env.example"
+  ignoreList.add("FIREBASE_APPCHECK_DEBUG_TOKEN")
+}
+
+googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
+
+dependencies {
+  implementation(platform(libs.androidx.compose.bom))
+  implementation(platform(libs.firebase.bom))
+  implementation(libs.androidx.activity.compose)
+  implementation(libs.androidx.compose.material.icons.core)
+  implementation(libs.androidx.compose.material.icons.extended)
+  implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.compose.material3.window.size)
+  implementation(libs.androidx.compose.ui)
+  implementation(libs.androidx.compose.ui.graphics)
+  implementation(libs.androidx.compose.ui.tooling.preview)
+  implementation(libs.androidx.core.ktx)
+  implementation(libs.androidx.datastore.preferences)
+  implementation(libs.androidx.lifecycle.runtime.compose)
+  implementation(libs.androidx.lifecycle.runtime.ktx)
+  implementation(libs.androidx.lifecycle.viewmodel.compose)
+  implementation(libs.coil.compose)
+  implementation(libs.kotlinx.serialization.json)
+
+  // Media3 ExoPlayer for adaptive HLS streaming & subtitle/quality track selection
+  implementation(libs.androidx.media3.exoplayer)
+  implementation(libs.androidx.media3.exoplayer.hls)
+  implementation(libs.androidx.media3.ui)
+  implementation(libs.androidx.media3.common)
+
+  // Media3 offline downloads (DownloadManager/DownloadService ship inside
+  // media3-exoplayer in 1.11; datasource + database made explicit for SimpleCache)
+  implementation(libs.androidx.media3.datasource)
+  implementation(libs.androidx.media3.database)
+
+  // Firebase Firestore & Auth with Jetpack Credential Manager (Google Sign-In)
+  implementation(libs.firebase.firestore)
+  implementation(libs.firebase.auth)
+  implementation(libs.androidx.credentials)
+  implementation(libs.androidx.credentials.play.services)
+  implementation(libs.googleid)
+
+  implementation(libs.kotlinx.coroutines.android)
+  implementation(libs.kotlinx.coroutines.core)
+}
