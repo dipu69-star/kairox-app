@@ -1,1 +1,69 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEucmVtb3RlCgppbXBvcnQgYW5kcm9pZC51dGlsLkxvZwppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5GaXJlYmFzZQppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5hdXRoLmF1dGgKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuZmlyZXN0b3JlLkZpcmViYXNlRmlyZXN0b3JlRXhjZXB0aW9uCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuQ2FuY2VsbGF0aW9uRXhjZXB0aW9uCmltcG9ydCBvcmcuanNvbi5KU09OQXJyYXkKaW1wb3J0IG9yZy5qc29uLkpTT05PYmplY3QKCmVudW0gY2xhc3MgT3BlcmF0aW9uVHlwZSh2YWwgdmFsdWU6IFN0cmluZykgewogICAgQ1JFQVRFKCJjcmVhdGUiKSwKICAgIFVQREFURSgidXBkYXRlIiksCiAgICBERUxFVEUoImRlbGV0ZSIpLAogICAgTElTVCgibGlzdCIpLAogICAgR0VUKCJnZXQiKSwKICAgIFdSSVRFKCJ3cml0ZSIpLAp9CgpmdW4gaGFuZGxlRmlyZXN0b3JlRXJyb3IoCiAgICBleGNlcHRpb246IFRocm93YWJsZSwKICAgIG9wZXJhdGlvblR5cGU6IE9wZXJhdGlvblR5cGUsCiAgICBwYXRoOiBTdHJpbmc/Cik6IFN0cmluZyB7CiAgICB2YWwgY2F1c2VzID0gZ2VuZXJhdGVTZXF1ZW5jZShleGNlcHRpb24pIHsgaXQuY2F1c2UgfQogICAgdmFsIHJvb3RFcnJvciA9IGNhdXNlcy5maXJzdE9yTnVsbCB7IGl0IGlzIEZpcmViYXNlRmlyZXN0b3JlRXhjZXB0aW9uIH0KICAgICAgICA/OiBjYXVzZXMuZmlyc3RPck51bGwgeyBpdCAhaXMgQ2FuY2VsbGF0aW9uRXhjZXB0aW9uIH0KICAgICAgICA/OiBleGNlcHRpb24KCiAgICB2YWwgY3VycmVudFVzZXIgPSB0cnkgewogICAgICAgIEZpcmViYXNlLmF1dGguY3VycmVudFVzZXIKICAgIH0gY2F0Y2ggKF86IEV4Y2VwdGlvbikgewogICAgICAgIG51bGwKICAgIH0KCiAgICB2YWwgcHJvdmlkZXJJbmZvTGlzdCA9IGN1cnJlbnRVc2VyPy5wcm92aWRlckRhdGE/Lm1hcCB7IHByb3ZpZGVyIC0+CiAgICAgICAgSlNPTk9iamVjdCgpLmFwcGx5IHsKICAgICAgICAgICAgcHV0KCJwcm92aWRlcklkIiwgcHJvdmlkZXIucHJvdmlkZXJJZCkKICAgICAgICAgICAgcHV0KCJlbWFpbCIsIHByb3ZpZGVyLmVtYWlsKQogICAgICAgIH0KICAgIH0gPzogZW1wdHlMaXN0KCkKCiAgICB2YWwgYXV0aEluZm9Kc29uID0gSlNPTk9iamVjdCgpLmFwcGx5IHsKICAgICAgICBwdXQoInVzZXJJZCIsIGN1cnJlbnRVc2VyPy51aWQpCiAgICAgICAgcHV0KCJlbWFpbCIsIGN1cnJlbnRVc2VyPy5lbWFpbCkKICAgICAgICBwdXQoImVtYWlsVmVyaWZpZWQiLCBjdXJyZW50VXNlcj8uaXNFbWFpbFZlcmlmaWVkKQogICAgICAgIHB1dCgidGVuYW50SWQiLCBjdXJyZW50VXNlcj8udGVuYW50SWQpCiAgICAgICAgcHV0KCJwcm92aWRlckluZm8iLCBKU09OQXJyYXkocHJvdmlkZXJJbmZvTGlzdCkpCiAgICB9CgogICAgdmFsIGVycm9ySW5mb0pzb24gPSBKU09OT2JqZWN0KCkuYXBwbHkgewogICAgICAgIHB1dCgiZXJyb3IiLCByb290RXJyb3IubWVzc2FnZSA/OiByb290RXJyb3IudG9TdHJpbmcoKSkKICAgICAgICBwdXQoIm9wZXJhdGlvblR5cGUiLCBvcGVyYXRpb25UeXBlLnZhbHVlKQogICAgICAgIHB1dCgicGF0aCIsIHBhdGgpCiAgICAgICAgcHV0KCJhdXRoSW5mbyIsIGF1dGhJbmZvSnNvbikKICAgIH0KCiAgICB2YWwganNvblN0cmluZyA9IGVycm9ySW5mb0pzb24udG9TdHJpbmcoKQogICAgTG9nLmUoIkZpcmVzdG9yZUVycm9yIiwgIkZpcmVzdG9yZSBFcnJvcjogJGpzb25TdHJpbmciKQogICAgcmV0dXJuIGpzb25TdHJpbmcKfQoKZnVuIHVud3JhcEZpcmVzdG9yZUVycm9yKGVycm9yOiBUaHJvd2FibGUpOiBUaHJvd2FibGUgewogICAgdmFsIGZpcmVzdG9yZUVycm9yID0gZ2VuZXJhdGVTZXF1ZW5jZShlcnJvcikgeyBpdC5jYXVzZSB9CiAgICAgICAgLmZpbHRlcklzSW5zdGFuY2U8RmlyZWJhc2VGaXJlc3RvcmVFeGNlcHRpb24+KCkKICAgICAgICAuZmlyc3RPck51bGwoKQogICAgaWYgKGZpcmVzdG9yZUVycm9yID09IG51bGwgJiYgZXJyb3IgaXMgQ2FuY2VsbGF0aW9uRXhjZXB0aW9uKSB0aHJvdyBlcnJvcgogICAgcmV0dXJuIGZpcmVzdG9yZUVycm9yID86IGVycm9yCn0K
+package io.github.dipu69_star.kairox.data.remote
+
+import android.util.Log
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestoreException
+import kotlinx.coroutines.CancellationException
+import org.json.JSONArray
+import org.json.JSONObject
+
+enum class OperationType(val value: String) {
+    CREATE("create"),
+    UPDATE("update"),
+    DELETE("delete"),
+    LIST("list"),
+    GET("get"),
+    WRITE("write"),
+}
+
+fun handleFirestoreError(
+    exception: Throwable,
+    operationType: OperationType,
+    path: String?
+): String {
+    val causes = generateSequence(exception) { it.cause }
+    val rootError = causes.firstOrNull { it is FirebaseFirestoreException }
+        ?: causes.firstOrNull { it !is CancellationException }
+        ?: exception
+
+    val currentUser = try {
+        Firebase.auth.currentUser
+    } catch (_: Exception) {
+        null
+    }
+
+    val providerInfoList = currentUser?.providerData?.map { provider ->
+        JSONObject().apply {
+            put("providerId", provider.providerId)
+            put("email", provider.email)
+        }
+    } ?: emptyList()
+
+    val authInfoJson = JSONObject().apply {
+        put("userId", currentUser?.uid)
+        put("email", currentUser?.email)
+        put("emailVerified", currentUser?.isEmailVerified)
+        put("tenantId", currentUser?.tenantId)
+        put("providerInfo", JSONArray(providerInfoList))
+    }
+
+    val errorInfoJson = JSONObject().apply {
+        put("error", rootError.message ?: rootError.toString())
+        put("operationType", operationType.value)
+        put("path", path)
+        put("authInfo", authInfoJson)
+    }
+
+    val jsonString = errorInfoJson.toString()
+    Log.e("FirestoreError", "Firestore Error: $jsonString")
+    return jsonString
+}
+
+fun unwrapFirestoreError(error: Throwable): Throwable {
+    val firestoreError = generateSequence(error) { it.cause }
+        .filterIsInstance<FirebaseFirestoreException>()
+        .firstOrNull()
+    if (firestoreError == null && error is CancellationException) throw error
+    return firestoreError ?: error
+}
