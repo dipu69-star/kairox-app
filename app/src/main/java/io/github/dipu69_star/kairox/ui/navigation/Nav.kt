@@ -1,1 +1,45 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLm5hdmlnYXRpb24KCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnJ1bnRpbWUubXV0YWJsZVN0YXRlTGlzdE9mCgovKioKICogVGhlbWUgbmF2aWdhdGlvbjogYSBzaW1wbGUgYmFjay1zdGFjayBoZWxkIGJ5IHRoZSBzaGVsbC4gSURzIGFyZSBGaXJlc3RvcmUKICogZG9jdW1lbnQgSURzIChTdHJpbmcpIOKAlCB0aGUgY2F0YWxvZyBoYXMgbm8gbnVtZXJpYyBpZHMuCiAqLwpzZWFsZWQgY2xhc3MgUm91dGUgewogICAgZGF0YSBvYmplY3QgSG9tZSA6IFJvdXRlKCkKICAgIGRhdGEgb2JqZWN0IEdlbnJlcyA6IFJvdXRlKCkKICAgIGRhdGEgb2JqZWN0IENvbW11bml0eSA6IFJvdXRlKCkKICAgIGRhdGEgb2JqZWN0IE15TGlzdCA6IFJvdXRlKCkKICAgIGRhdGEgb2JqZWN0IFByb2ZpbGUgOiBSb3V0ZSgpCiAgICBkYXRhIGNsYXNzIERldGFpbCh2YWwgYW5pbWVJZDogU3RyaW5nKSA6IFJvdXRlKCkKICAgIGRhdGEgY2xhc3MgUGxheWVyKHZhbCBhbmltZUlkOiBTdHJpbmcsIHZhbCBlcGlzb2RlSWQ6IFN0cmluZykgOiBSb3V0ZSgpCiAgICBkYXRhIG9iamVjdCBTZWFyY2ggOiBSb3V0ZSgpCiAgICBkYXRhIG9iamVjdCBTY2hlZHVsZSA6IFJvdXRlKCkKICAgIGRhdGEgb2JqZWN0IFNldHRpbmdzIDogUm91dGUoKQogICAgZGF0YSBvYmplY3QgRWRpdFByb2ZpbGUgOiBSb3V0ZSgpCiAgICBkYXRhIG9iamVjdCBTdXBwb3J0IDogUm91dGUoKQogICAgZGF0YSBvYmplY3QgRG93bmxvYWRzIDogUm91dGUoKQogICAgZGF0YSBvYmplY3QgTm90aWZpY2F0aW9ucyA6IFJvdXRlKCkKICAgIGRhdGEgb2JqZWN0IENoYXRMaXN0IDogUm91dGUoKQogICAgZGF0YSBjbGFzcyBDaGF0Um9vbSh2YWwgbmFtZTogU3RyaW5nKSA6IFJvdXRlKCkKICAgIGRhdGEgb2JqZWN0IENyZWF0ZVBvc3QgOiBSb3V0ZSgpCiAgICBkYXRhIGNsYXNzIENvbW1lbnRzKHZhbCBwb3N0SWQ6IFN0cmluZykgOiBSb3V0ZSgpCiAgICBkYXRhIG9iamVjdCBSb29tcyA6IFJvdXRlKCkKICAgIGRhdGEgY2xhc3MgUm9vbURldGFpbCh2YWwgcm9vbUlkOiBTdHJpbmcpIDogUm91dGUoKQogICAgZGF0YSBvYmplY3QgU2hvcCA6IFJvdXRlKCkKfQoKdmFsIFRhYlJvdXRlcyA9IGxpc3RPZihSb3V0ZS5Ib21lLCBSb3V0ZS5HZW5yZXMsIFJvdXRlLkNvbW11bml0eSwgUm91dGUuTXlMaXN0LCBSb3V0ZS5Qcm9maWxlKQoKY2xhc3MgTmF2aWdhdG9yKHN0YXJ0OiBSb3V0ZSA9IFJvdXRlLkhvbWUpIHsKICAgIHZhbCBzdGFjayA9IG11dGFibGVTdGF0ZUxpc3RPZihzdGFydCkKICAgIHZhbCBjdXJyZW50OiBSb3V0ZSBnZXQoKSA9IHN0YWNrLmxhc3QoKQogICAgZnVuIHB1c2gocjogUm91dGUpIHsgc3RhY2suYWRkKHIpIH0KICAgIGZ1biBwb3AoKTogQm9vbGVhbiA9IGlmIChzdGFjay5zaXplID4gMSkgeyBzdGFjay5yZW1vdmVBdChzdGFjay5sYXN0SW5kZXgpOyB0cnVlIH0gZWxzZSBmYWxzZQogICAgZnVuIHN3aXRjaFRhYihyOiBSb3V0ZSkgewogICAgICAgIC8vIFRhYnMgcmVzZXQgdGhlIHN0YWNrIHRvIHRoYXQgdGFiIChBbmlGYW0tc3R5bGUgc2hlbGwgYmVoYXZpb3VyKS4KICAgICAgICBzdGFjay5jbGVhcigpOyBzdGFjay5hZGQocikKICAgIH0KICAgIGZ1biByZXBsYWNlVG9wKHI6IFJvdXRlKSB7IHN0YWNrW3N0YWNrLmxhc3RJbmRleF0gPSByIH0KfQo=
+package io.github.dipu69_star.kairox.ui.navigation
+
+import androidx.compose.runtime.mutableStateListOf
+
+/**
+ * Theme navigation: a simple back-stack held by the shell. IDs are Firestore
+ * document IDs (String) — the catalog has no numeric ids.
+ */
+sealed class Route {
+    data object Home : Route()
+    data object Genres : Route()
+    data object Community : Route()
+    data object MyList : Route()
+    data object Profile : Route()
+    data class Detail(val animeId: String) : Route()
+    data class Player(val animeId: String, val episodeId: String) : Route()
+    data object Search : Route()
+    data object Schedule : Route()
+    data object Settings : Route()
+    data object EditProfile : Route()
+    data object Support : Route()
+    data object Downloads : Route()
+    data object Notifications : Route()
+    data object ChatList : Route()
+    data class ChatRoom(val name: String) : Route()
+    data object CreatePost : Route()
+    data class Comments(val postId: String) : Route()
+    data object Rooms : Route()
+    data class RoomDetail(val roomId: String) : Route()
+    data object Shop : Route()
+}
+
+val TabRoutes = listOf(Route.Home, Route.Genres, Route.Community, Route.MyList, Route.Profile)
+
+class Navigator(start: Route = Route.Home) {
+    val stack = mutableStateListOf(start)
+    val current: Route get() = stack.last()
+    fun push(r: Route) { stack.add(r) }
+    fun pop(): Boolean = if (stack.size > 1) { stack.removeAt(stack.lastIndex); true } else false
+    fun switchTab(r: Route) {
+        // Tabs reset the stack to that tab (AniFam-style shell behaviour).
+        stack.clear(); stack.add(r)
+    }
+    fun replaceTop(r: Route) { stack[stack.lastIndex] = r }
+}
