@@ -167,6 +167,9 @@ fun registerWithEmail(
                     .build()
                 result.user?.updateProfile(request)?.await()
             }
+            // Best-effort email verification: sent after the account exists,
+            // and a failure here must never fail the registration itself.
+            runCatching { result.user?.sendEmailVerification()?.await() }
             onAuthSuccess()
         } catch (e: Exception) {
             Log.e(AUTH_TAG, "Email registration failed", e)
