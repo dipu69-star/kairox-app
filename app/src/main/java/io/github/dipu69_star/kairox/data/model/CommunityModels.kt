@@ -1,1 +1,171 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubW9kZWwKCmltcG9ydCBhbmRyb2lkeC5hbm5vdGF0aW9uLktlZXAKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuVGltZXN0YW1wCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5Eb2N1bWVudElkCmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLmZpcmVzdG9yZS5JZ25vcmVFeHRyYVByb3BlcnRpZXMKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuZmlyZXN0b3JlLlNlcnZlclRpbWVzdGFtcAoKLyoqIFRoZSB0ZW4gQ29tbXVuaXR5IHBvc3QgdHlwZXM6IHNldmVuIHRleHQgdHlwZXMgcGx1cyB0aGUgcG9sbCAvIG1hdGNodXAgLyB0aWVyLWxpc3QgYnVpbGRlcnMuICovCnZhbCBDT01NVU5JVFlfUE9TVF9UWVBFUzogTGlzdDxQYWlyPFN0cmluZywgU3RyaW5nPj4gPSBsaXN0T2YoCiAgICAiZ2VuZXJhbCIgdG8gIkdlbmVyYWwiLAogICAgInF1ZXN0aW9uIiB0byAiUXVlc3Rpb24iLAogICAgImRpc2N1c3Npb24iIHRvICJEaXNjdXNzaW9uIiwKICAgICJzdWdnZXN0aW9uIiB0byAiU3VnZ2VzdGlvbiIsCiAgICAiZmVlZGJhY2siIHRvICJGZWVkYmFjayIsCiAgICAic2Vhc29uYWwiIHRvICJTZWFzb25hbCIsCiAgICAicmVjb21tZW5kIiB0byAiUmVjb21tZW5kIiwKICAgICJwb2xsIiB0byAiUG9sbCIsCiAgICAibWF0Y2h1cCIgdG8gIk1hdGNodXAiLAogICAgInRpZXJfbGlzdCIgdG8gIlRpZXIgbGlzdCIKKQoKLyoqIFBvc3QgdHlwZXMgd2hvc2UgY29udGVudCBpcyBidWlsdCBieSBhIGRlZGljYXRlZCBjb21wb3NlciBtb2RlIChub3QgZnJlZSB0ZXh0ICsgb25lIGF0dGFjaG1lbnQpLiAqLwp2YWwgQ09NTVVOSVRZX0JVSUxERVJfVFlQRVM6IFNldDxTdHJpbmc+ID0gc2V0T2YoInBvbGwiLCAibWF0Y2h1cCIsICJ0aWVyX2xpc3QiKQoKLyoqIE9uZSByb3cgb2YgYSB0aWVyLWxpc3QgcG9zdDogcGFyYWxsZWwgYXJyYXlzIChpZHMgLyB0aXRsZXMgLyBwb3N0ZXJzIGluIHRoZSBzYW1lIG9yZGVyKS4gKi8KQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIFRpZXJSb3coCiAgICB2YWwgbGFiZWw6IFN0cmluZyA9ICIiLAogICAgdmFsIGFuaW1lSWRzOiBMaXN0PFN0cmluZz4gPSBlbXB0eUxpc3QoKSwKICAgIHZhbCBhbmltZVRpdGxlczogTGlzdDxTdHJpbmc+ID0gZW1wdHlMaXN0KCksCiAgICB2YWwgYW5pbWVQb3N0ZXJzOiBMaXN0PFN0cmluZz4gPSBlbXB0eUxpc3QoKQopCgovKiogTWFwcyBhIGJ1aWxkZXItdm90ZSBjaG9pY2UgdG8gdGhlIGNvdW50ZXIgZmllbGQgb24gdGhlIHBvc3QgZG9jLiAqLwpmdW4gQ29tbXVuaXR5UG9zdC5idWlsZGVyRmllbGRNYXAoKTogTWFwPFN0cmluZywgU3RyaW5nPiA9IHdoZW4gKHR5cGUpIHsKICAgICJwb2xsIiAtPiBwb2xsT3B0aW9ucy5pbmRpY2VzLmFzc29jaWF0ZSB7IGluZGV4IC0+IGluZGV4LnRvU3RyaW5nKCkgdG8gInBvbGxDb3VudCRpbmRleCIgfQogICAgIm1hdGNodXAiIC0+IG1hcE9mKCJhIiB0byAidm90ZXNBIiwgImIiIHRvICJ2b3Rlc0IiKQogICAgZWxzZSAtPiBlbXB0eU1hcCgpCn0KCmZ1biBjb21tdW5pdHlQb3N0VHlwZUxhYmVsKHR5cGU6IFN0cmluZyk6IFN0cmluZyA9CiAgICBDT01NVU5JVFlfUE9TVF9UWVBFUy5maXJzdE9yTnVsbCB7IGl0LmZpcnN0ID09IHR5cGUgfT8uc2Vjb25kID86ICJHZW5lcmFsIgoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIENvbW11bml0eVBvc3QoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGF1dGhvcklkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JOYW1lOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JQaG90b1VybDogU3RyaW5nID0gIiIsCiAgICB2YWwgYXV0aG9yUm9sZTogU3RyaW5nID0gInVzZXIiLAogICAgdmFsIHR5cGU6IFN0cmluZyA9ICJnZW5lcmFsIiwKICAgIHZhbCB0aXRsZTogU3RyaW5nID0gIiIsCiAgICB2YWwgYm9keTogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVUaXRsZTogU3RyaW5nID0gIiIsCiAgICB2YWwgcG9zdGVyVXJsOiBTdHJpbmcgPSAiIiwKICAgIC8vIFBvbGwgYnVpbGRlciBmaWVsZHMgKHR5cGUgPT0gInBvbGwiKTogdGhlIG9wdGlvbnMgcGx1cyBvbmUgY291bnRlciBwZXIKICAgIC8vIG9wdGlvbi4gT25seSBwb2xsQ291bnQwLi5wb2xsQ291bnR7bi0xfSBhcmUgd3JpdHRlbiwgZm9yIG4gb3B0aW9ucy4KICAgIHZhbCBwb2xsT3B0aW9uczogTGlzdDxTdHJpbmc+ID0gZW1wdHlMaXN0KCksCiAgICB2YWwgcG9sbENvdW50MDogTG9uZyA9IDBMLAogICAgdmFsIHBvbGxDb3VudDE6IExvbmcgPSAwTCwKICAgIHZhbCBwb2xsQ291bnQyOiBMb25nID0gMEwsCiAgICB2YWwgcG9sbENvdW50MzogTG9uZyA9IDBMLAogICAgLy8gTWF0Y2h1cCBidWlsZGVyIGZpZWxkcyAodHlwZSA9PSAibWF0Y2h1cCIpOiB0d28gY2F0YWxvZyB0aXRsZXMgZ29pbmcgaGVhZCB0byBoZWFkLgogICAgdmFsIGFuaW1lQUlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhbmltZUFUaXRsZTogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVBUG9zdGVyOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhbmltZUJJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYW5pbWVCVGl0bGU6IFN0cmluZyA9ICIiLAogICAgdmFsIGFuaW1lQlBvc3RlcjogU3RyaW5nID0gIiIsCiAgICB2YWwgdm90ZXNBOiBMb25nID0gMEwsCiAgICB2YWwgdm90ZXNCOiBMb25nID0gMEwsCiAgICAvLyBUaWVyLWxpc3QgYnVpbGRlciBmaWVsZCAodHlwZSA9PSAidGllcl9saXN0Iik6IFMvQS9CL0MvRCByb3dzIG9mIGNhdGFsb2cgdGl0bGVzLgogICAgdmFsIHRpZXJSb3dzOiBMaXN0PFRpZXJSb3c+ID0gZW1wdHlMaXN0KCksCiAgICB2YWwgcGlubmVkOiBCb29sZWFuID0gZmFsc2UsCiAgICB2YWwgdXBDb3VudDogTG9uZyA9IDBMLAogICAgdmFsIGRvd25Db3VudDogTG9uZyA9IDBMLAogICAgdmFsIGNvbW1lbnRDb3VudDogTG9uZyA9IDBMLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKSB7CiAgICB2YWwgc2NvcmU6IExvbmcgZ2V0KCkgPSB1cENvdW50IC0gZG93bkNvdW50CgogICAgLyoqIFZvdGUgY291bnRlciBwZXIgcG9sbCBvcHRpb24sIHRyaW1tZWQgdG8gdGhlIG9wdGlvbnMgdGhhdCBleGlzdC4gKi8KICAgIHZhbCBwb2xsQ291bnRzOiBMaXN0PExvbmc+CiAgICAgICAgZ2V0KCkgPSBsaXN0T2YocG9sbENvdW50MCwgcG9sbENvdW50MSwgcG9sbENvdW50MiwgcG9sbENvdW50MykudGFrZShwb2xsT3B0aW9ucy5zaXplKQoKICAgIHZhbCBwb2xsVG90YWxWb3RlczogTG9uZyBnZXQoKSA9IHBvbGxDb3VudHMuc3VtKCkKCiAgICB2YWwgbWF0Y2h1cFRvdGFsVm90ZXM6IExvbmcgZ2V0KCkgPSB2b3Rlc0EgKyB2b3Rlc0IKfQoKQEtlZXAKQElnbm9yZUV4dHJhUHJvcGVydGllcwpkYXRhIGNsYXNzIFBvc3RDb21tZW50KAogICAgQERvY3VtZW50SWQgdmFsIGlkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgYXV0aG9yTmFtZTogU3RyaW5nID0gIiIsCiAgICB2YWwgYXV0aG9yUGhvdG9Vcmw6IFN0cmluZyA9ICIiLAogICAgdmFsIGJvZHk6IFN0cmluZyA9ICIiLAogICAgLy8gUnVsZXMgdjY6IHJlcGxpZXMgYXJlIE9ORSBsZXZlbCDigJQgcGFyZW50SWQgaG9sZHMgdGhlIFRPUC1MRVZFTAogICAgLy8gY29tbWVudCdzIGlkOyBibGFuayA9IHRvcC1sZXZlbCBjb21tZW50LiBsaWtlQ291bnQgc3RhcnRzIGF0IDAgYW5kCiAgICAvLyBvbmx5IGV2ZXIgbW92ZXMgdmlhIHRoZSBjb3VudGVyLW9ubHkgbGlrZS91bmxpa2UgdHJhbnNhY3Rpb25zLgogICAgdmFsIHBhcmVudElkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBsaWtlQ291bnQ6IExvbmcgPSAwTCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIGNyZWF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQoKLyoqCiAqIEEgY29tbWVudCBvbiBvbmUgZXBpc29kZSAoMS40LjcpOiBlcGlzb2Rlcy97ZXBpc29kZUlkfS9jb21tZW50cy97Y29tbWVudElkfS4KICogU2FtZSBmaWVsZCBzaGFwZSBhcyBbUG9zdENvbW1lbnRdIOKAlCBydWxlcyB2MTIgbWlycm9ycyB0aGUgcG9zdHMgY29tbWVudHMKICogYmxvY2sgaW5zaWRlIGVwaXNvZGVzLiBMaWtlcyByaWRlIHRoZSBzaGFyZWQgY29tbWVudFZvdGVzIGNvbGxlY3Rpb24gd2l0aAogKiB0aGUgRVBJU09ERSBpZCBpbiB0aGUgcG9zdElkIHNsb3QgKGRvYyBpZCB7ZXBpc29kZUlkfV97Y29tbWVudElkfV97dWlkfSkuCiAqLwpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgRXBpc29kZUNvbW1lbnQoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIGF1dGhvcklkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JOYW1lOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBhdXRob3JQaG90b1VybDogU3RyaW5nID0gIiIsCiAgICB2YWwgYm9keTogU3RyaW5nID0gIiIsCiAgICAvLyBwYXJlbnRJZCBpcyB3cml0dGVuIGZvciBmdXR1cmUgb25lLWxldmVsIHJlcGxpZXMgKHNhbWUgY29udmVudGlvbiBhcwogICAgLy8gcG9zdCBjb21tZW50cyk7IHRoZSAxLjQuNyBVSSByZW5kZXJzIGEgZmxhdCBuZXdlc3QtZmlyc3QgbGlzdC4KICAgIHZhbCBwYXJlbnRJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgbGlrZUNvdW50OiBMb25nID0gMEwsCiAgICBAU2VydmVyVGltZXN0YW1wIHZhbCBjcmVhdGVkQXQ6IFRpbWVzdGFtcD8gPSBudWxsCikKCi8qKiBPbmUgZG9jIHBlciB1c2VyIHBlciBjb21tZW50OiBjb21tZW50Vm90ZXMve3Bvc3RJZH1fe2NvbW1lbnRJZH1fe3VpZH0sIHZhbHVlIGFsd2F5cyAxLiAqLwpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgQ29tbWVudFZvdGUoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHBvc3RJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgY29tbWVudElkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB1c2VySWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHZhbHVlOiBMb25nID0gMUwsCiAgICBAU2VydmVyVGltZXN0YW1wIHZhbCBjcmVhdGVkQXQ6IFRpbWVzdGFtcD8gPSBudWxsLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgdXBkYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbAopCgovKiogT25lIGRvYyBwZXIgdXNlciBwZXIgcG9zdDogcG9zdFZvdGVzL3twb3N0SWR9X3t1aWR9LiAqLwpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgUG9zdFZvdGUoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHBvc3RJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgdXNlcklkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCB2YWx1ZTogTG9uZyA9IDBMLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQoKLyoqCiAqIE9uZSBkb2MgcGVyIHVzZXIgcGVyIHBvc3Q6IHBvbGxWb3Rlcy97cG9zdElkfV97dWlkfS4KICogY2hvaWNlIGlzICIwIi4uIjMiIGZvciBwb2xscyBhbmQgImEiLyJiIiBmb3IgbWF0Y2h1cHMuCiAqLwpAS2VlcApASWdub3JlRXh0cmFQcm9wZXJ0aWVzCmRhdGEgY2xhc3MgUG9sbFZvdGUoCiAgICBARG9jdW1lbnRJZCB2YWwgaWQ6IFN0cmluZyA9ICIiLAogICAgdmFsIHBvc3RJZDogU3RyaW5nID0gIiIsCiAgICB2YWwgdXNlcklkOiBTdHJpbmcgPSAiIiwKICAgIHZhbCBjaG9pY2U6IFN0cmluZyA9ICIiLAogICAgQFNlcnZlclRpbWVzdGFtcCB2YWwgY3JlYXRlZEF0OiBUaW1lc3RhbXA/ID0gbnVsbCwKICAgIEBTZXJ2ZXJUaW1lc3RhbXAgdmFsIHVwZGF0ZWRBdDogVGltZXN0YW1wPyA9IG51bGwKKQo=
+package io.github.dipu69_star.kairox.data.model
+
+import androidx.annotation.Keep
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.ServerTimestamp
+
+/** The ten Community post types: seven text types plus the poll / matchup / tier-list builders. */
+val COMMUNITY_POST_TYPES: List<Pair<String, String>> = listOf(
+    "general" to "General",
+    "question" to "Question",
+    "discussion" to "Discussion",
+    "suggestion" to "Suggestion",
+    "feedback" to "Feedback",
+    "seasonal" to "Seasonal",
+    "recommend" to "Recommend",
+    "poll" to "Poll",
+    "matchup" to "Matchup",
+    "tier_list" to "Tier list"
+)
+
+/** Post types whose content is built by a dedicated composer mode (not free text + one attachment). */
+val COMMUNITY_BUILDER_TYPES: Set<String> = setOf("poll", "matchup", "tier_list")
+
+/** One row of a tier-list post: parallel arrays (ids / titles / posters in the same order). */
+@Keep
+@IgnoreExtraProperties
+data class TierRow(
+    val label: String = "",
+    val animeIds: List<String> = emptyList(),
+    val animeTitles: List<String> = emptyList(),
+    val animePosters: List<String> = emptyList()
+)
+
+/** Maps a builder-vote choice to the counter field on the post doc. */
+fun CommunityPost.builderFieldMap(): Map<String, String> = when (type) {
+    "poll" -> pollOptions.indices.associate { index -> index.toString() to "pollCount$index" }
+    "matchup" -> mapOf("a" to "votesA", "b" to "votesB")
+    else -> emptyMap()
+}
+
+fun communityPostTypeLabel(type: String): String =
+    COMMUNITY_POST_TYPES.firstOrNull { it.first == type }?.second ?: "General"
+
+@Keep
+@IgnoreExtraProperties
+data class CommunityPost(
+    @DocumentId val id: String = "",
+    val authorId: String = "",
+    val authorName: String = "",
+    val authorPhotoUrl: String = "",
+    val authorRole: String = "user",
+    val type: String = "general",
+    val title: String = "",
+    val body: String = "",
+    val animeId: String = "",
+    val animeTitle: String = "",
+    val posterUrl: String = "",
+    // Poll builder fields (type == "poll"): the options plus one counter per
+    // option. Only pollCount0..pollCount{n-1} are written, for n options.
+    val pollOptions: List<String> = emptyList(),
+    val pollCount0: Long = 0L,
+    val pollCount1: Long = 0L,
+    val pollCount2: Long = 0L,
+    val pollCount3: Long = 0L,
+    // Matchup builder fields (type == "matchup"): two catalog titles going head to head.
+    val animeAId: String = "",
+    val animeATitle: String = "",
+    val animeAPoster: String = "",
+    val animeBId: String = "",
+    val animeBTitle: String = "",
+    val animeBPoster: String = "",
+    val votesA: Long = 0L,
+    val votesB: Long = 0L,
+    // Tier-list builder field (type == "tier_list"): S/A/B/C/D rows of catalog titles.
+    val tierRows: List<TierRow> = emptyList(),
+    val pinned: Boolean = false,
+    val upCount: Long = 0L,
+    val downCount: Long = 0L,
+    val commentCount: Long = 0L,
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+) {
+    val score: Long get() = upCount - downCount
+
+    /** Vote counter per poll option, trimmed to the options that exist. */
+    val pollCounts: List<Long>
+        get() = listOf(pollCount0, pollCount1, pollCount2, pollCount3).take(pollOptions.size)
+
+    val pollTotalVotes: Long get() = pollCounts.sum()
+
+    val matchupTotalVotes: Long get() = votesA + votesB
+}
+
+@Keep
+@IgnoreExtraProperties
+data class PostComment(
+    @DocumentId val id: String = "",
+    val authorId: String = "",
+    val authorName: String = "",
+    val authorPhotoUrl: String = "",
+    val body: String = "",
+    // Rules v6: replies are ONE level — parentId holds the TOP-LEVEL
+    // comment's id; blank = top-level comment. likeCount starts at 0 and
+    // only ever moves via the counter-only like/unlike transactions.
+    val parentId: String = "",
+    val likeCount: Long = 0L,
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
+
+/**
+ * A comment on one episode (1.4.7): episodes/{episodeId}/comments/{commentId}.
+ * Same field shape as [PostComment] — rules v12 mirrors the posts comments
+ * block inside episodes. Likes ride the shared commentVotes collection with
+ * the EPISODE id in the postId slot (doc id {episodeId}_{commentId}_{uid}).
+ */
+@Keep
+@IgnoreExtraProperties
+data class EpisodeComment(
+    @DocumentId val id: String = "",
+    val authorId: String = "",
+    val authorName: String = "",
+    val authorPhotoUrl: String = "",
+    val body: String = "",
+    // parentId is written for future one-level replies (same convention as
+    // post comments); the 1.4.7 UI renders a flat newest-first list.
+    val parentId: String = "",
+    val likeCount: Long = 0L,
+    @ServerTimestamp val createdAt: Timestamp? = null
+)
+
+/** One doc per user per comment: commentVotes/{postId}_{commentId}_{uid}, value always 1. */
+@Keep
+@IgnoreExtraProperties
+data class CommentVote(
+    @DocumentId val id: String = "",
+    val postId: String = "",
+    val commentId: String = "",
+    val userId: String = "",
+    val value: Long = 1L,
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+/** One doc per user per post: postVotes/{postId}_{uid}. */
+@Keep
+@IgnoreExtraProperties
+data class PostVote(
+    @DocumentId val id: String = "",
+    val postId: String = "",
+    val userId: String = "",
+    val value: Long = 0L,
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
+
+/**
+ * One doc per user per post: pollVotes/{postId}_{uid}.
+ * choice is "0".."3" for polls and "a"/"b" for matchups.
+ */
+@Keep
+@IgnoreExtraProperties
+data class PollVote(
+    @DocumentId val id: String = "",
+    val postId: String = "",
+    val userId: String = "",
+    val choice: String = "",
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
+)
