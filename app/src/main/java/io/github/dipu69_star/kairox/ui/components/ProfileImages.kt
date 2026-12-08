@@ -1,1 +1,243 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLmNvbXBvbmVudHMKCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuQ29udGV4dAppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5CaXRtYXAKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuQml0bWFwRmFjdG9yeQppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5JbWFnZURlY29kZXIKaW1wb3J0IGFuZHJvaWQubmV0LlVyaQppbXBvcnQgYW5kcm9pZC5vcy5CdWlsZAppbXBvcnQgYW5kcm9pZC51dGlsLkJhc2U2NAppbXBvcnQgYW5kcm9pZC51dGlsLkxvZwppbXBvcnQgamF2YS5pby5CeXRlQXJyYXlPdXRwdXRTdHJlYW0KaW1wb3J0IGtvdGxpbi5tYXRoLm1pbgoKLyoqCiAqIEdhbGxlcnkgcHJvZmlsZS1pbWFnZSBjb2RlYyAoMS40LjQ7IGRlY29kZSBoYXJkZW5lZCAxLjcuNCkuIFRoZXJlIGlzCiAqIG5vIEZpcmViYXNlIFN0b3JhZ2UgaW4gdGhpcyBwcm9qZWN0LCBzbyBhIGdhbGxlcnktcGlja2VkIGF2YXRhci9iYW5uZXIKICogaXMgY29tcHJlc3NlZCB0byBhIHNtYWxsIEpQRUcgYW5kIHN0b3JlZCBCYXNlNjQtZW5jb2RlZCBvbiB0aGUgdXNlcidzCiAqIG93biBwcm9maWxlIGRvYyAocGhvdG9EYXRhIC8gYmFubmVyRGF0YSwgcnVsZXMgdjgrKS4gRGVjb2RpbmcgYSBzdG9yZWQKICogdmFsdWUgaXMgYSBwbGFpbiBCYXNlNjQgZGVjb2RlOyBDb2lsIHRoZW4gbG9hZHMgdGhlIEJ5dGVBcnJheSBsaWtlIGFueQogKiBvdGhlciBpbWFnZSBtb2RlbC4KICovCmZ1biBkZWNvZGVQcm9maWxlSW1hZ2UoZGF0YTogU3RyaW5nPyk6IEJ5dGVBcnJheT8gewogICAgaWYgKGRhdGEuaXNOdWxsT3JCbGFuaygpKSByZXR1cm4gbnVsbAogICAgcmV0dXJuIHRyeSB7CiAgICAgICAgQmFzZTY0LmRlY29kZShkYXRhLCBCYXNlNjQuREVGQVVMVCkKICAgIH0gY2F0Y2ggKGU6IElsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbikgewogICAgICAgIG51bGwKICAgIH0KfQoKLyoqCiAqIE91dGNvbWUgb2YgW2VuY29kZUdhbGxlcnlJbWFnZV0uIEZhaWx1cmVzIGFyZSB0eXBlZCBzbyB0aGUgVUkgY2FuIHRlbGwKICogdGhlIHVzZXIgV0hBVCB3ZW50IHdyb25nICgxLjcuNCDigJQgaW4gMS43LjMgZXZlcnkgZmFpbHVyZSBjb2xsYXBzZWQKICogaW50byBvbmUgbnVsbCBhbmQgb25lIGdlbmVyaWMgImNvdWxkIG5vdCB1c2UgdGhhdCBwaG90byIgbWVzc2FnZSwKICogd2hpY2ggbWFkZSBhIHJlYWwgb24tZGV2aWNlIGZhaWx1cmUgaW1wb3NzaWJsZSB0byBkaWFnbm9zZSkuCiAqLwpzZWFsZWQgaW50ZXJmYWNlIEdhbGxlcnlFbmNvZGVSZXN1bHQgewogICAgZGF0YSBjbGFzcyBTdWNjZXNzKHZhbCBlbmNvZGVkOiBTdHJpbmcpIDogR2FsbGVyeUVuY29kZVJlc3VsdAoKICAgIGRhdGEgY2xhc3MgRmFpbHVyZSh2YWwgcmVhc29uOiBSZWFzb24pIDogR2FsbGVyeUVuY29kZVJlc3VsdCB7CiAgICAgICAgLyoqIFNob3J0LCBzcGVjaWZpYywgdXNlci1mYWNpbmcgZXhwbGFuYXRpb24gb2YgdGhpcyBmYWlsdXJlLiAqLwogICAgICAgIHZhbCBtZXNzYWdlOiBTdHJpbmcKICAgICAgICAgICAgZ2V0KCkgPSB3aGVuIChyZWFzb24pIHsKICAgICAgICAgICAgICAgIFJlYXNvbi5VTlJFQURBQkxFIC0+CiAgICAgICAgICAgICAgICAgICAgIkNvdWxkIG5vdCByZWFkIHRoYXQgcGhvdG8g4oCUIHBsZWFzZSB0cnkgYSBkaWZmZXJlbnQgb25lIgogICAgICAgICAgICAgICAgUmVhc29uLlRPT19MQVJHRSAtPgogICAgICAgICAgICAgICAgICAgICJUaGF0IHBob3RvIGlzIHRvbyBsYXJnZSB0byB1c2Ug4oCUIHBsZWFzZSB0cnkgYSBkaWZmZXJlbnQgb25lIgogICAgICAgICAgICAgICAgUmVhc29uLkZBSUxFRCAtPgogICAgICAgICAgICAgICAgICAgICJDb3VsZCBub3QgdXNlIHRoYXQgcGhvdG8g4oCUIHBsZWFzZSB0cnkgYSBkaWZmZXJlbnQgb25lIgogICAgICAgICAgICB9CiAgICB9CgogICAgZW51bSBjbGFzcyBSZWFzb24gewogICAgICAgIC8qKiBUaGUgcGlja2VkIGltYWdlIGNvdWxkIG5vdCBiZSBkZWNvZGVkIGF0IGFsbCAoZm9ybWF0L3N0cmVhbSkuICovCiAgICAgICAgVU5SRUFEQUJMRSwKCiAgICAgICAgLyoqIEl0IGRlY29kZWQsIGJ1dCBuZXZlciBjb21wcmVzc2VkIHVuZGVyIHRoZSBzaXplIGJ1ZGdldC4gKi8KICAgICAgICBUT09fTEFSR0UsCgogICAgICAgIC8qKiBBbnl0aGluZyBlbHNlIChpbmNsdWRpbmcgb3V0LW9mLW1lbW9yeSkgd2hpbGUgcHJlcGFyaW5nIGl0LiAqLwogICAgICAgIEZBSUxFRAogICAgfQp9CgovKiogTGFyZ2VzdCBwb3dlci1vZi10d28gc2FtcGxlIHRoYXQga2VlcHMgYm90aCBkaW1lbnNpb25zID49IFtkZXNpcmVkXS4gKi8KcHJpdmF0ZSBmdW4gc2FtcGxlU2l6ZUZvcih3aWR0aDogSW50LCBoZWlnaHQ6IEludCwgZGVzaXJlZFdpZHRoOiBJbnQsIGRlc2lyZWRIZWlnaHQ6IEludCk6IEludCB7CiAgICB2YXIgc2FtcGxlID0gMQogICAgd2hpbGUgKHdpZHRoIC8gKHNhbXBsZSAqIDIpID49IGRlc2lyZWRXaWR0aCAmJiBoZWlnaHQgLyAoc2FtcGxlICogMikgPj0gZGVzaXJlZEhlaWdodCkgewogICAgICAgIHNhbXBsZSAqPSAyCiAgICB9CiAgICByZXR1cm4gc2FtcGxlCn0KCi8qKgogKiBEZWNvZGVzIHRoZSBwaWNrZWQgW3VyaV0gZG93biB0byByb3VnaGx5IHRoZSB0YXJnZXQgc2l6ZSwgbmV2ZXIgYXQKICogZnVsbCByZXNvbHV0aW9uLiBUd28gZW5naW5lcyBhcmUgdHJpZWQsIGJlY2F1c2UgbmVpdGhlciBjb3ZlcnMgZXZlcnkKICogcmVhbC13b3JsZCBmaWxlIG9uIGV2ZXJ5IHBob25lICgxLjcuNCk6CiAqCiAqIDEuIFtJbWFnZURlY29kZXJdIChBUEkgMjgrKSDigJQgdGhlIHBsYXRmb3JtIGNvZGVjIHBhdGguIEl0IGRlY29kZXMKICogICAgSEVJQy9IRUlGIGFuZCBBVklGIHN0aWxscyB0aGF0IFtCaXRtYXBGYWN0b3J5XSBjYW5ub3Qgb3BlbiBvbiBzb21lCiAqICAgIE9FTSBidWlsZHMgKHRoZSAxLjcuMyBmYWlsdXJlIG9uIGEgVml2bzogQml0bWFwRmFjdG9yeS1vbmx5IGRlY29kZQogKiAgICByZXR1cm5lZCBudWxsIGZvciB0aGUgcGlja2VkIHBob3RvKSwgYW5kIGl0IGFwcGxpZXMgRVhJRgogKiAgICBvcmllbnRhdGlvbiBpdHNlbGYuIFRoZSBzb2Z0d2FyZSBhbGxvY2F0b3IgaXMgZm9yY2VkIHNvIHRoZSByZXN1bHQKICogICAgY2FuIGFsd2F5cyBiZSBjcm9wcGVkL3NjYWxlZCBhZnRlcndhcmRzLgogKiAyLiBTYW1wbGVkIFtCaXRtYXBGYWN0b3J5XSDigJQgdGhlIHByZS0xLjcuNCBwYXRoLCBrZXB0IGFzIGEgZmFsbGJhY2sKICogICAgZm9yIGFueXRoaW5nIEltYWdlRGVjb2RlciByZWplY3RzLgogKgogKiBSZXR1cm5zIG51bGwgb25seSB3aGVuIEJPVEggZW5naW5lcyBmYWlsLgogKi8KcHJpdmF0ZSBmdW4gZGVjb2RlUGlja2VkQml0bWFwKAogICAgY29udGV4dDogQ29udGV4dCwKICAgIHVyaTogVXJpLAogICAgdGFyZ2V0V2lkdGg6IEludCwKICAgIHRhcmdldEhlaWdodDogSW50Cik6IEJpdG1hcD8gewogICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSBCdWlsZC5WRVJTSU9OX0NPREVTLlApIHsKICAgICAgICB0cnkgewogICAgICAgICAgICB2YWwgc291cmNlID0gSW1hZ2VEZWNvZGVyLmNyZWF0ZVNvdXJjZShjb250ZXh0LmNvbnRlbnRSZXNvbHZlciwgdXJpKQogICAgICAgICAgICAvLyBBaW0gZm9yIH4yeCB0aGUgdGFyZ2V0OiBlbm91Z2ggaGVhZHJvb20gZm9yIHRoZSBjZW50ZXIKICAgICAgICAgICAgLy8gY3JvcCwgYm91bmRlZCBtZW1vcnkgb24gaHVnZSBjYW1lcmEgcGhvdG9zLgogICAgICAgICAgICB2YWwgZGVjb2RlZCA9IEltYWdlRGVjb2Rlci5kZWNvZGVCaXRtYXAoc291cmNlKSB7IGRlY29kZXIsIGluZm8sIF8gLT4KICAgICAgICAgICAgICAgIGRlY29kZXIuYWxsb2NhdG9yID0gSW1hZ2VEZWNvZGVyLkFMTE9DQVRPUl9TT0ZUV0FSRQogICAgICAgICAgICAgICAgdmFsIHNhbXBsZSA9IHNhbXBsZVNpemVGb3IoCiAgICAgICAgICAgICAgICAgICAgaW5mby5zaXplLndpZHRoLCBpbmZvLnNpemUuaGVpZ2h0LAogICAgICAgICAgICAgICAgICAgIHRhcmdldFdpZHRoICogMiwgdGFyZ2V0SGVpZ2h0ICogMgogICAgICAgICAgICAgICAgKQogICAgICAgICAgICAgICAgaWYgKHNhbXBsZSA+IDEpIGRlY29kZXIuc2V0VGFyZ2V0U2FtcGxlU2l6ZShzYW1wbGUpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgaWYgKGRlY29kZWQud2lkdGggPiAwICYmIGRlY29kZWQuaGVpZ2h0ID4gMCkgcmV0dXJuIGRlY29kZWQKICAgICAgICAgICAgZGVjb2RlZC5yZWN5Y2xlKCkKICAgICAgICB9IGNhdGNoICh0OiBUaHJvd2FibGUpIHsKICAgICAgICAgICAgTG9nLmUoIlByb2ZpbGVJbWFnZXMiLCAiSW1hZ2VEZWNvZGVyIGZhaWxlZCBmb3IgcGlja2VkIGltYWdlIiwgdCkKICAgICAgICB9CiAgICB9CgogICAgLy8gQml0bWFwRmFjdG9yeSBmYWxsYmFjazogYm91bmRzIGZpcnN0LCB0aGVuIGEgc2FtcGxlZCBkZWNvZGUsIHNvIGEKICAgIC8vIGZ1bGwtcmVzb2x1dGlvbiBwaG90byBpcyBuZXZlciBsb2FkZWQgaW50byBtZW1vcnkuCiAgICB2YWwgYm91bmRzID0gQml0bWFwRmFjdG9yeS5PcHRpb25zKCkuYXBwbHkgeyBpbkp1c3REZWNvZGVCb3VuZHMgPSB0cnVlIH0KICAgIHRyeSB7CiAgICAgICAgY29udGV4dC5jb250ZW50UmVzb2x2ZXIub3BlbklucHV0U3RyZWFtKHVyaSk/LnVzZSB7IGlucHV0IC0+CiAgICAgICAgICAgIEJpdG1hcEZhY3RvcnkuZGVjb2RlU3RyZWFtKGlucHV0LCBudWxsLCBib3VuZHMpCiAgICAgICAgfSA/OiByZXR1cm4gbnVsbAogICAgfSBjYXRjaCAodDogVGhyb3dhYmxlKSB7CiAgICAgICAgTG9nLmUoIlByb2ZpbGVJbWFnZXMiLCAiQm91bmRzIGRlY29kZSBmYWlsZWQgZm9yIHBpY2tlZCBpbWFnZSIsIHQpCiAgICAgICAgcmV0dXJuIG51bGwKICAgIH0KICAgIGlmIChib3VuZHMub3V0V2lkdGggPD0gMCB8fCBib3VuZHMub3V0SGVpZ2h0IDw9IDApIHsKICAgICAgICBMb2cuZSgKICAgICAgICAgICAgIlByb2ZpbGVJbWFnZXMiLAogICAgICAgICAgICAiQm91bmRzIGRlY29kZSBwcm9kdWNlZCBubyBzaXplIChtaW1lPSR7Ym91bmRzLm91dE1pbWVUeXBlfSkiCiAgICAgICAgKQogICAgICAgIHJldHVybiBudWxsCiAgICB9CiAgICB2YWwgZGVjb2RlT3B0cyA9IEJpdG1hcEZhY3RvcnkuT3B0aW9ucygpLmFwcGx5IHsKICAgICAgICBpblNhbXBsZVNpemUgPSBzYW1wbGVTaXplRm9yKGJvdW5kcy5vdXRXaWR0aCwgYm91bmRzLm91dEhlaWdodCwgdGFyZ2V0V2lkdGgsIHRhcmdldEhlaWdodCkKICAgIH0KICAgIHJldHVybiB0cnkgewogICAgICAgIGNvbnRleHQuY29udGVudFJlc29sdmVyLm9wZW5JbnB1dFN0cmVhbSh1cmkpPy51c2UgeyBpbnB1dCAtPgogICAgICAgICAgICBCaXRtYXBGYWN0b3J5LmRlY29kZVN0cmVhbShpbnB1dCwgbnVsbCwgZGVjb2RlT3B0cykKICAgICAgICB9CiAgICB9IGNhdGNoICh0OiBUaHJvd2FibGUpIHsKICAgICAgICBMb2cuZSgiUHJvZmlsZUltYWdlcyIsICJTYW1wbGVkIGRlY29kZSBmYWlsZWQgZm9yIHBpY2tlZCBpbWFnZSIsIHQpCiAgICAgICAgbnVsbAogICAgfQp9CgovKioKICogUmVhZHMgW3VyaV0gKGZyb20gdGhlIEFuZHJvaWQgUGhvdG8gUGlja2VyIOKAlCBubyBzdG9yYWdlIHBlcm1pc3Npb24gaXMKICogaW52b2x2ZWQpLCBjZW50ZXItY3JvcHMgaXQgdG8gdGhlIHRhcmdldCBhc3BlY3QsIHJlc2l6ZXMgaXQgdG8gYXQgbW9zdAogKiBbdGFyZ2V0V2lkdGhdeFt0YXJnZXRIZWlnaHRdLCBhbmQgSlBFRy1lbmNvZGVzICsgQmFzZTY0LWVuY29kZXMgaXQuCiAqIFF1YWxpdHkgYW5kIHNjYWxlIHN0ZXAgZG93biB1bnRpbCB0aGUgZW5jb2RlZCBzdHJpbmcgZml0cyBbbWF4Q2hhcnNdLgogKiBDYWxsIG9uIGEgYmFja2dyb3VuZCBkaXNwYXRjaGVyOiB0aGlzIGRvZXMgcmVhbCBkZWNvZGUvZW5jb2RlIHdvcmsuCiAqLwpmdW4gZW5jb2RlR2FsbGVyeUltYWdlKAogICAgY29udGV4dDogQ29udGV4dCwKICAgIHVyaTogVXJpLAogICAgdGFyZ2V0V2lkdGg6IEludCwKICAgIHRhcmdldEhlaWdodDogSW50LAogICAgbWF4Q2hhcnM6IEludAopOiBHYWxsZXJ5RW5jb2RlUmVzdWx0IHsKICAgIHZhbCBzb3VyY2UgPSB0cnkgewogICAgICAgIGRlY29kZVBpY2tlZEJpdG1hcChjb250ZXh0LCB1cmksIHRhcmdldFdpZHRoLCB0YXJnZXRIZWlnaHQpCiAgICB9IGNhdGNoICh0OiBUaHJvd2FibGUpIHsKICAgICAgICBMb2cuZSgiUHJvZmlsZUltYWdlcyIsICJEZWNvZGUgZmFpbGVkIGZvciBwaWNrZWQgaW1hZ2UiLCB0KQogICAgICAgIG51bGwKICAgIH0gPzogcmV0dXJuIEdhbGxlcnlFbmNvZGVSZXN1bHQuRmFpbHVyZShHYWxsZXJ5RW5jb2RlUmVzdWx0LlJlYXNvbi5VTlJFQURBQkxFKQoKICAgIHRyeSB7CiAgICAgICAgLy8gQ2VudGVyLWNyb3AgdG8gdGhlIHRhcmdldCBhc3BlY3QgcmF0aW8uCiAgICAgICAgdmFsIHRhcmdldEFzcGVjdCA9IHRhcmdldFdpZHRoLnRvRmxvYXQoKSAvIHRhcmdldEhlaWdodC50b0Zsb2F0KCkKICAgICAgICB2YWwgc291cmNlQXNwZWN0ID0gc291cmNlLndpZHRoLnRvRmxvYXQoKSAvIHNvdXJjZS5oZWlnaHQudG9GbG9hdCgpCiAgICAgICAgdmFsIGNyb3BXaWR0aDogSW50CiAgICAgICAgdmFsIGNyb3BIZWlnaHQ6IEludAogICAgICAgIGlmIChzb3VyY2VBc3BlY3QgPiB0YXJnZXRBc3BlY3QpIHsKICAgICAgICAgICAgY3JvcEhlaWdodCA9IHNvdXJjZS5oZWlnaHQKICAgICAgICAgICAgY3JvcFdpZHRoID0gKGNyb3BIZWlnaHQgKiB0YXJnZXRBc3BlY3QpLnRvSW50KCkuY29lcmNlQXRMZWFzdCgxKQogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIGNyb3BXaWR0aCA9IHNvdXJjZS53aWR0aAogICAgICAgICAgICBjcm9wSGVpZ2h0ID0gKGNyb3BXaWR0aCAvIHRhcmdldEFzcGVjdCkudG9JbnQoKS5jb2VyY2VBdExlYXN0KDEpCiAgICAgICAgfQogICAgICAgIHZhbCBjcm9wWCA9IChzb3VyY2Uud2lkdGggLSBjcm9wV2lkdGgpIC8gMgogICAgICAgIHZhbCBjcm9wWSA9IChzb3VyY2UuaGVpZ2h0IC0gY3JvcEhlaWdodCkgLyAyCiAgICAgICAgdmFsIGNyb3BwZWQgPSB0cnkgewogICAgICAgICAgICBCaXRtYXAuY3JlYXRlQml0bWFwKHNvdXJjZSwgY3JvcFgsIGNyb3BZLCBjcm9wV2lkdGgsIGNyb3BIZWlnaHQpCiAgICAgICAgfSBjYXRjaCAodDogVGhyb3dhYmxlKSB7CiAgICAgICAgICAgIExvZy5lKCJQcm9maWxlSW1hZ2VzIiwgIkNyb3AgZmFpbGVkIGZvciBwaWNrZWQgaW1hZ2UiLCB0KQogICAgICAgICAgICBzb3VyY2UucmVjeWNsZSgpCiAgICAgICAgICAgIHJldHVybiBHYWxsZXJ5RW5jb2RlUmVzdWx0LkZhaWx1cmUoR2FsbGVyeUVuY29kZVJlc3VsdC5SZWFzb24uRkFJTEVEKQogICAgICAgIH0KICAgICAgICBpZiAoY3JvcHBlZCAhPT0gc291cmNlKSBzb3VyY2UucmVjeWNsZSgpCgogICAgICAgIC8vIE5ldmVyIHVwc2NhbGU6IHNjYWxlIGRvd24gdG8gdGhlIHRhcmdldCwga2VlcGluZyB0aGUgYXNwZWN0LgogICAgICAgIHZhbCBiYXNlU2NhbGUgPSBtaW4oCiAgICAgICAgICAgIDFmLAogICAgICAgICAgICBtaW4oCiAgICAgICAgICAgICAgICB0YXJnZXRXaWR0aC50b0Zsb2F0KCkgLyBjcm9wcGVkLndpZHRoLnRvRmxvYXQoKSwKICAgICAgICAgICAgICAgIHRhcmdldEhlaWdodC50b0Zsb2F0KCkgLyBjcm9wcGVkLmhlaWdodC50b0Zsb2F0KCkKICAgICAgICAgICAgKQogICAgICAgICkKCiAgICAgICAgLy8gU3RlcCBxdWFsaXR5LCB0aGVuIHNjYWxlLCB1bnRpbCB0aGUgQmFzZTY0IGZpdHMgdGhlIGJ1ZGdldC4KICAgICAgICB2YWwgc2NhbGVTdGVwcyA9IGZsb2F0QXJyYXlPZigxZiwgMC43NWYsIDAuNWYsIDAuMzVmKQogICAgICAgIHZhbCBxdWFsaXR5U3RlcHMgPSBpbnRBcnJheU9mKDgwLCA3MCwgNjAsIDUwLCA0MCkKICAgICAgICBmb3IgKHNjYWxlU3RlcCBpbiBzY2FsZVN0ZXBzKSB7CiAgICAgICAgICAgIHZhbCBvdXRXaWR0aCA9IChjcm9wcGVkLndpZHRoICogYmFzZVNjYWxlICogc2NhbGVTdGVwKS50b0ludCgpLmNvZXJjZUF0TGVhc3QoMSkKICAgICAgICAgICAgdmFsIG91dEhlaWdodCA9IChjcm9wcGVkLmhlaWdodCAqIGJhc2VTY2FsZSAqIHNjYWxlU3RlcCkudG9JbnQoKS5jb2VyY2VBdExlYXN0KDEpCiAgICAgICAgICAgIHZhbCBzY2FsZWQgPSBpZiAob3V0V2lkdGggPT0gY3JvcHBlZC53aWR0aCAmJiBvdXRIZWlnaHQgPT0gY3JvcHBlZC5oZWlnaHQpIHsKICAgICAgICAgICAgICAgIGNyb3BwZWQKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIHRyeSB7CiAgICAgICAgICAgICAgICAgICAgQml0bWFwLmNyZWF0ZVNjYWxlZEJpdG1hcChjcm9wcGVkLCBvdXRXaWR0aCwgb3V0SGVpZ2h0LCB0cnVlKQogICAgICAgICAgICAgICAgfSBjYXRjaCAodDogVGhyb3dhYmxlKSB7CiAgICAgICAgICAgICAgICAgICAgTG9nLmUoIlByb2ZpbGVJbWFnZXMiLCAiU2NhbGUgZmFpbGVkIGZvciBwaWNrZWQgaW1hZ2UiLCB0KQogICAgICAgICAgICAgICAgICAgIG51bGwKICAgICAgICAgICAgICAgIH0gPzogY29udGludWUKICAgICAgICAgICAgfQogICAgICAgICAgICBmb3IgKHF1YWxpdHkgaW4gcXVhbGl0eVN0ZXBzKSB7CiAgICAgICAgICAgICAgICB2YWwgYnl0ZXMgPSBCeXRlQXJyYXlPdXRwdXRTdHJlYW0oKQogICAgICAgICAgICAgICAgdmFsIG9rID0gdHJ5IHsKICAgICAgICAgICAgICAgICAgICBzY2FsZWQuY29tcHJlc3MoQml0bWFwLkNvbXByZXNzRm9ybWF0LkpQRUcsIHF1YWxpdHksIGJ5dGVzKQogICAgICAgICAgICAgICAgfSBjYXRjaCAodDogVGhyb3dhYmxlKSB7CiAgICAgICAgICAgICAgICAgICAgTG9nLmUoIlByb2ZpbGVJbWFnZXMiLCAiSlBFRyBjb21wcmVzcyBmYWlsZWQgZm9yIHBpY2tlZCBpbWFnZSIsIHQpCiAgICAgICAgICAgICAgICAgICAgZmFsc2UKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGlmIChvaykgewogICAgICAgICAgICAgICAgICAgIHZhbCBlbmNvZGVkID0gQmFzZTY0LmVuY29kZVRvU3RyaW5nKGJ5dGVzLnRvQnl0ZUFycmF5KCksIEJhc2U2NC5OT19XUkFQKQogICAgICAgICAgICAgICAgICAgIGlmIChlbmNvZGVkLmxlbmd0aCA8PSBtYXhDaGFycykgewogICAgICAgICAgICAgICAgICAgICAgICBpZiAoc2NhbGVkICE9PSBjcm9wcGVkKSBzY2FsZWQucmVjeWNsZSgpCiAgICAgICAgICAgICAgICAgICAgICAgIGNyb3BwZWQucmVjeWNsZSgpCiAgICAgICAgICAgICAgICAgICAgICAgIHJldHVybiBHYWxsZXJ5RW5jb2RlUmVzdWx0LlN1Y2Nlc3MoZW5jb2RlZCkKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaWYgKHNjYWxlZCAhPT0gY3JvcHBlZCkgc2NhbGVkLnJlY3ljbGUoKQogICAgICAgIH0KICAgICAgICBjcm9wcGVkLnJlY3ljbGUoKQogICAgICAgIHJldHVybiBHYWxsZXJ5RW5jb2RlUmVzdWx0LkZhaWx1cmUoR2FsbGVyeUVuY29kZVJlc3VsdC5SZWFzb24uVE9PX0xBUkdFKQogICAgfSBjYXRjaCAodDogVGhyb3dhYmxlKSB7CiAgICAgICAgLy8gSW5jbHVkZXMgT3V0T2ZNZW1vcnlFcnJvcjogcmVwb3J0IGl0LCBuZXZlciBjcmFzaCB0aGUgcGlja2VyIGZsb3cuCiAgICAgICAgTG9nLmUoIlByb2ZpbGVJbWFnZXMiLCAiRW5jb2RpbmcgcGlja2VkIGltYWdlIGZhaWxlZCIsIHQpCiAgICAgICAgcmV0dXJuIEdhbGxlcnlFbmNvZGVSZXN1bHQuRmFpbHVyZShHYWxsZXJ5RW5jb2RlUmVzdWx0LlJlYXNvbi5GQUlMRUQpCiAgICB9Cn0K
+package io.github.dipu69_star.kairox.ui.components
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
+import android.net.Uri
+import android.os.Build
+import android.util.Base64
+import android.util.Log
+import java.io.ByteArrayOutputStream
+import kotlin.math.min
+
+/**
+ * Gallery profile-image codec (1.4.4; decode hardened 1.7.4). There is
+ * no Firebase Storage in this project, so a gallery-picked avatar/banner
+ * is compressed to a small JPEG and stored Base64-encoded on the user's
+ * own profile doc (photoData / bannerData, rules v8+). Decoding a stored
+ * value is a plain Base64 decode; Coil then loads the ByteArray like any
+ * other image model.
+ */
+fun decodeProfileImage(data: String?): ByteArray? {
+    if (data.isNullOrBlank()) return null
+    return try {
+        Base64.decode(data, Base64.DEFAULT)
+    } catch (e: IllegalArgumentException) {
+        null
+    }
+}
+
+/**
+ * Outcome of [encodeGalleryImage]. Failures are typed so the UI can tell
+ * the user WHAT went wrong (1.7.4 — in 1.7.3 every failure collapsed
+ * into one null and one generic "could not use that photo" message,
+ * which made a real on-device failure impossible to diagnose).
+ */
+sealed interface GalleryEncodeResult {
+    data class Success(val encoded: String) : GalleryEncodeResult
+
+    data class Failure(val reason: Reason) : GalleryEncodeResult {
+        /** Short, specific, user-facing explanation of this failure. */
+        val message: String
+            get() = when (reason) {
+                Reason.UNREADABLE ->
+                    "Could not read that photo — please try a different one"
+                Reason.TOO_LARGE ->
+                    "That photo is too large to use — please try a different one"
+                Reason.FAILED ->
+                    "Could not use that photo — please try a different one"
+            }
+    }
+
+    enum class Reason {
+        /** The picked image could not be decoded at all (format/stream). */
+        UNREADABLE,
+
+        /** It decoded, but never compressed under the size budget. */
+        TOO_LARGE,
+
+        /** Anything else (including out-of-memory) while preparing it. */
+        FAILED
+    }
+}
+
+/** Largest power-of-two sample that keeps both dimensions >= [desired]. */
+private fun sampleSizeFor(width: Int, height: Int, desiredWidth: Int, desiredHeight: Int): Int {
+    var sample = 1
+    while (width / (sample * 2) >= desiredWidth && height / (sample * 2) >= desiredHeight) {
+        sample *= 2
+    }
+    return sample
+}
+
+/**
+ * Decodes the picked [uri] down to roughly the target size, never at
+ * full resolution. Two engines are tried, because neither covers every
+ * real-world file on every phone (1.7.4):
+ *
+ * 1. [ImageDecoder] (API 28+) — the platform codec path. It decodes
+ *    HEIC/HEIF and AVIF stills that [BitmapFactory] cannot open on some
+ *    OEM builds (the 1.7.3 failure on a Vivo: BitmapFactory-only decode
+ *    returned null for the picked photo), and it applies EXIF
+ *    orientation itself. The software allocator is forced so the result
+ *    can always be cropped/scaled afterwards.
+ * 2. Sampled [BitmapFactory] — the pre-1.7.4 path, kept as a fallback
+ *    for anything ImageDecoder rejects.
+ *
+ * Returns null only when BOTH engines fail.
+ */
+private fun decodePickedBitmap(
+    context: Context,
+    uri: Uri,
+    targetWidth: Int,
+    targetHeight: Int
+): Bitmap? {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        try {
+            val source = ImageDecoder.createSource(context.contentResolver, uri)
+            // Aim for ~2x the target: enough headroom for the center
+            // crop, bounded memory on huge camera photos.
+            val decoded = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                val sample = sampleSizeFor(
+                    info.size.width, info.size.height,
+                    targetWidth * 2, targetHeight * 2
+                )
+                if (sample > 1) decoder.setTargetSampleSize(sample)
+            }
+            if (decoded.width > 0 && decoded.height > 0) return decoded
+            decoded.recycle()
+        } catch (t: Throwable) {
+            Log.e("ProfileImages", "ImageDecoder failed for picked image", t)
+        }
+    }
+
+    // BitmapFactory fallback: bounds first, then a sampled decode, so a
+    // full-resolution photo is never loaded into memory.
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    try {
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            BitmapFactory.decodeStream(input, null, bounds)
+        } ?: return null
+    } catch (t: Throwable) {
+        Log.e("ProfileImages", "Bounds decode failed for picked image", t)
+        return null
+    }
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+        Log.e(
+            "ProfileImages",
+            "Bounds decode produced no size (mime=${bounds.outMimeType})"
+        )
+        return null
+    }
+    val decodeOpts = BitmapFactory.Options().apply {
+        inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight, targetWidth, targetHeight)
+    }
+    return try {
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            BitmapFactory.decodeStream(input, null, decodeOpts)
+        }
+    } catch (t: Throwable) {
+        Log.e("ProfileImages", "Sampled decode failed for picked image", t)
+        null
+    }
+}
+
+/**
+ * Reads [uri] (from the Android Photo Picker — no storage permission is
+ * involved), center-crops it to the target aspect, resizes it to at most
+ * [targetWidth]x[targetHeight], and JPEG-encodes + Base64-encodes it.
+ * Quality and scale step down until the encoded string fits [maxChars].
+ * Call on a background dispatcher: this does real decode/encode work.
+ */
+fun encodeGalleryImage(
+    context: Context,
+    uri: Uri,
+    targetWidth: Int,
+    targetHeight: Int,
+    maxChars: Int
+): GalleryEncodeResult {
+    val source = try {
+        decodePickedBitmap(context, uri, targetWidth, targetHeight)
+    } catch (t: Throwable) {
+        Log.e("ProfileImages", "Decode failed for picked image", t)
+        null
+    } ?: return GalleryEncodeResult.Failure(GalleryEncodeResult.Reason.UNREADABLE)
+
+    try {
+        // Center-crop to the target aspect ratio.
+        val targetAspect = targetWidth.toFloat() / targetHeight.toFloat()
+        val sourceAspect = source.width.toFloat() / source.height.toFloat()
+        val cropWidth: Int
+        val cropHeight: Int
+        if (sourceAspect > targetAspect) {
+            cropHeight = source.height
+            cropWidth = (cropHeight * targetAspect).toInt().coerceAtLeast(1)
+        } else {
+            cropWidth = source.width
+            cropHeight = (cropWidth / targetAspect).toInt().coerceAtLeast(1)
+        }
+        val cropX = (source.width - cropWidth) / 2
+        val cropY = (source.height - cropHeight) / 2
+        val cropped = try {
+            Bitmap.createBitmap(source, cropX, cropY, cropWidth, cropHeight)
+        } catch (t: Throwable) {
+            Log.e("ProfileImages", "Crop failed for picked image", t)
+            source.recycle()
+            return GalleryEncodeResult.Failure(GalleryEncodeResult.Reason.FAILED)
+        }
+        if (cropped !== source) source.recycle()
+
+        // Never upscale: scale down to the target, keeping the aspect.
+        val baseScale = min(
+            1f,
+            min(
+                targetWidth.toFloat() / cropped.width.toFloat(),
+                targetHeight.toFloat() / cropped.height.toFloat()
+            )
+        )
+
+        // Step quality, then scale, until the Base64 fits the budget.
+        val scaleSteps = floatArrayOf(1f, 0.75f, 0.5f, 0.35f)
+        val qualitySteps = intArrayOf(80, 70, 60, 50, 40)
+        for (scaleStep in scaleSteps) {
+            val outWidth = (cropped.width * baseScale * scaleStep).toInt().coerceAtLeast(1)
+            val outHeight = (cropped.height * baseScale * scaleStep).toInt().coerceAtLeast(1)
+            val scaled = if (outWidth == cropped.width && outHeight == cropped.height) {
+                cropped
+            } else {
+                try {
+                    Bitmap.createScaledBitmap(cropped, outWidth, outHeight, true)
+                } catch (t: Throwable) {
+                    Log.e("ProfileImages", "Scale failed for picked image", t)
+                    null
+                } ?: continue
+            }
+            for (quality in qualitySteps) {
+                val bytes = ByteArrayOutputStream()
+                val ok = try {
+                    scaled.compress(Bitmap.CompressFormat.JPEG, quality, bytes)
+                } catch (t: Throwable) {
+                    Log.e("ProfileImages", "JPEG compress failed for picked image", t)
+                    false
+                }
+                if (ok) {
+                    val encoded = Base64.encodeToString(bytes.toByteArray(), Base64.NO_WRAP)
+                    if (encoded.length <= maxChars) {
+                        if (scaled !== cropped) scaled.recycle()
+                        cropped.recycle()
+                        return GalleryEncodeResult.Success(encoded)
+                    }
+                }
+            }
+            if (scaled !== cropped) scaled.recycle()
+        }
+        cropped.recycle()
+        return GalleryEncodeResult.Failure(GalleryEncodeResult.Reason.TOO_LARGE)
+    } catch (t: Throwable) {
+        // Includes OutOfMemoryError: report it, never crash the picker flow.
+        Log.e("ProfileImages", "Encoding picked image failed", t)
+        return GalleryEncodeResult.Failure(GalleryEncodeResult.Reason.FAILED)
+    }
+}
