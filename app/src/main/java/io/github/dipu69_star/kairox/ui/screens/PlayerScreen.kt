@@ -155,6 +155,10 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
 
     var streamOverride by remember(episode.id) { mutableStateOf<String?>(null) }
     val streamUrl = streamOverride ?: playback.streamUrl
+    // Position captured at the moment the user switches quality/source, so
+    // the rebuilt player resumes THERE instead of jumping back to the
+    // position the episode was originally opened at (playback.resumeMs).
+    var pendingSeekMs by remember(episode.id) { mutableLongStateOf(-1L) }
 
     val player = remember(episode.id, streamUrl) {
         val mediaSourceFactory = DefaultMediaSourceFactory(DownloadUtil.getCacheDataSourceFactory(context))
@@ -187,7 +191,8 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
             }
             trackSelectionParameters = params.build()
             prepare()
-            if (playback.resumeMs > 0) seekTo(playback.resumeMs)
+            val startAtMs = if (pendingSeekMs >= 0L) pendingSeekMs else playback.resumeMs
+            if (startAtMs > 0) seekTo(startAtMs)
             playWhenReady = true
         }
     }
@@ -457,11 +462,16 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
                                         menu = null
                                     })
                                 }
-                                if (playback.assets.size > 1) {
+                                if (playback.assets.isNotEmpty()) {
                                     playback.assets.forEach { asset ->
                                         DropdownMenuItem(text = { Text("Source: ${asset.qualityLabel}") }, onClick = {
                                             quality = asset.qualityLabel
-                                            if (asset.bestUrl.isNotBlank()) streamOverride = asset.bestUrl
+                                            if (asset.bestUrl.isNotBlank()) {
+                                                // Capture the position BEFORE the
+                                                // stream change rebuilds the player.
+                                                pendingSeekMs = player.currentPosition
+                                                streamOverride = asset.bestUrl
+                                            }
                                             menu = null
                                         })
                                     }
