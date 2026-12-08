@@ -1,1 +1,14 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPgogICAgPCEtLSBUaGUgaW4tYXBwIHVwZGF0ZXIgZG93bmxvYWRzIHRoZSBuZXcgQVBLIGludG8gdGhlIGFwcCdzIGV4dGVybmFsCiAgICAgICAgIGZpbGVzIGRpciAoRG93bmxvYWRNYW5hZ2VyIGRlc3RpbmF0aW9uKSBhbmQgc2hhcmVzIGl0IGZyb20gdGhlcmUuIC0tPgogICAgPGV4dGVybmFsLWZpbGVzLXBhdGgKICAgICAgICBuYW1lPSJleHRlcm5hbF9maWxlcyIKICAgICAgICBwYXRoPSIuIiAvPgogICAgPGZpbGVzLXBhdGgKICAgICAgICBuYW1lPSJpbnRlcm5hbF9maWxlcyIKICAgICAgICBwYXRoPSIuIiAvPgogICAgPGNhY2hlLXBhdGgKICAgICAgICBuYW1lPSJjYWNoZSIKICAgICAgICBwYXRoPSIuIiAvPgo8L3BhdGhzPgo=
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- The in-app updater downloads the new APK into the app's external
+         files dir (DownloadManager destination) and shares it from there. -->
+    <external-files-path
+        name="external_files"
+        path="." />
+    <files-path
+        name="internal_files"
+        path="." />
+    <cache-path
+        name="cache"
+        path="." />
+</paths>
