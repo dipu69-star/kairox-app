@@ -1,1 +1,203 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnNjcmVlbnMKCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24uSW1hZ2UKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5iYWNrZ3JvdW5kCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LkFycmFuZ2VtZW50CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LkJveAppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLmxheW91dC5Db2x1bW4KaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5sYXlvdXQuUm93CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LlNwYWNlcgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLmxheW91dC5maWxsTWF4U2l6ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLmxheW91dC5maWxsTWF4V2lkdGgKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5sYXlvdXQuaGVpZ2h0CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmZvdW5kYXRpb24ubGF5b3V0LnBhZGRpbmcKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbi5sYXlvdXQuc2l6ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5mb3VuZGF0aW9uLnNoYXBlLlJvdW5kZWRDb3JuZXJTaGFwZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbC5pY29ucy5JY29ucwppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbC5pY29ucy5hdXRvbWlycm9yZWQuZmlsbGVkLkFycm93QmFjawppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbDMuQnV0dG9uCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsMy5DaXJjdWxhclByb2dyZXNzSW5kaWNhdG9yCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsMy5JY29uCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsMy5JY29uQnV0dG9uCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsMy5NYXRlcmlhbFRoZW1lCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLm1hdGVyaWFsMy5PdXRsaW5lZEJ1dHRvbgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5tYXRlcmlhbDMuT3V0bGluZWRUZXh0RmllbGQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLlRleHQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UubWF0ZXJpYWwzLlRleHRCdXR0b24KaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UucnVudGltZS5Db21wb3NhYmxlCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnJ1bnRpbWUuTGF1bmNoZWRFZmZlY3QKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UucnVudGltZS5nZXRWYWx1ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS5ydW50aW1lLm11dGFibGVTdGF0ZU9mCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnJ1bnRpbWUucmVtZW1iZXIKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UucnVudGltZS5zZXRWYWx1ZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS51aS5BbGlnbm1lbnQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkuTW9kaWZpZXIKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkuZHJhdy5jbGlwCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLmdyYXBoaWNzLkJydXNoCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLmdyYXBoaWNzLkNvbG9yCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLmxheW91dC5Db250ZW50U2NhbGUKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkucGxhdGZvcm0uTG9jYWxDb250ZXh0CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLnJlcy5wYWludGVyUmVzb3VyY2UKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudGV4dC5mb250LkZvbnRXZWlnaHQKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudGV4dC5pbnB1dC5QYXNzd29yZFZpc3VhbFRyYW5zZm9ybWF0aW9uCmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLnVuaXQuZHAKaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkudW5pdC5zcAppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC5SCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLkFwcFN0YXRlCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LnVpLnRoZW1lLlNreUJsdWUKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy5kZWxheQoKQENvbXBvc2FibGUKZnVuIExvZ29NYXJrKHNpemU6IEludCA9IDg0KSB7CiAgICBCb3goCiAgICAgICAgTW9kaWZpZXIuc2l6ZShzaXplLmRwKS5jbGlwKFJvdW5kZWRDb3JuZXJTaGFwZShzaXplIC8gNCkpCiAgICAgICAgICAgIC5iYWNrZ3JvdW5kKEJydXNoLmxpbmVhckdyYWRpZW50KGxpc3RPZihDb2xvcigweEZGMEExMTIwKSwgQ29sb3IoMHhGRjBDNEE2RSkpKSksCiAgICAgICAgY29udGVudEFsaWdubWVudCA9IEFsaWdubWVudC5DZW50ZXIKICAgICkgewogICAgICAgIEltYWdlKAogICAgICAgICAgICBwYWludGVyID0gcGFpbnRlclJlc291cmNlKFIuZHJhd2FibGUuaWNfYW5pZmFtX2xvZ28pLAogICAgICAgICAgICBjb250ZW50RGVzY3JpcHRpb24gPSAiS2FpUm94IiwKICAgICAgICAgICAgY29udGVudFNjYWxlID0gQ29udGVudFNjYWxlLkNyb3AsCiAgICAgICAgICAgIG1vZGlmaWVyID0gTW9kaWZpZXIuZmlsbE1heFNpemUoKS5jbGlwKFJvdW5kZWRDb3JuZXJTaGFwZShzaXplIC8gNCkpCiAgICAgICAgKQogICAgfQp9CgpAQ29tcG9zYWJsZQpmdW4gU3BsYXNoU2NyZWVuKG9uRG9uZTogKCkgLT4gVW5pdCkgewogICAgTGF1bmNoZWRFZmZlY3QoVW5pdCkgeyBkZWxheSgxNDAwKTsgb25Eb25lKCkgfQogICAgQm94KAogICAgICAgIE1vZGlmaWVyLmZpbGxNYXhTaXplKCkuYmFja2dyb3VuZChCcnVzaC52ZXJ0aWNhbEdyYWRpZW50KGxpc3RPZihDb2xvcigweEZGMEIxMTIwKSwgQ29sb3IoMHhGRjA4MkY0OSkpKSksCiAgICAgICAgY29udGVudEFsaWdubWVudCA9IEFsaWdubWVudC5DZW50ZXIKICAgICkgewogICAgICAgIENvbHVtbihob3Jpem9udGFsQWxpZ25tZW50ID0gQWxpZ25tZW50LkNlbnRlckhvcml6b250YWxseSkgewogICAgICAgICAgICBMb2dvTWFyayg5NikKICAgICAgICAgICAgU3BhY2VyKE1vZGlmaWVyLmhlaWdodCgxOC5kcCkpCiAgICAgICAgICAgIFRleHQoIkthaVJveCIsIGNvbG9yID0gQ29sb3IuV2hpdGUsIGZvbnRTaXplID0gMzQuc3AsIGZvbnRXZWlnaHQgPSBGb250V2VpZ2h0LkJsYWNrKQogICAgICAgICAgICBUZXh0KCJTdHJlYW0gQW5pbWUgV2l0aG91dCBMaW1pdHMiLCBjb2xvciA9IFNreUJsdWUsIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmxhYmVsTGFyZ2UpCiAgICAgICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMjguZHApKQogICAgICAgICAgICBDaXJjdWxhclByb2dyZXNzSW5kaWNhdG9yKGNvbG9yID0gU2t5Qmx1ZSwgbW9kaWZpZXIgPSBNb2RpZmllci5zaXplKDI2LmRwKSwgc3Ryb2tlV2lkdGggPSAzLmRwKQogICAgICAgIH0KICAgIH0KfQoKQENvbXBvc2FibGUKZnVuIFdlbGNvbWVTY3JlZW4ob25Mb2dpbjogKCkgLT4gVW5pdCwgb25SZWdpc3RlcjogKCkgLT4gVW5pdCwgb25HdWVzdDogKCkgLT4gVW5pdCkgewogICAgQ29sdW1uKAogICAgICAgIE1vZGlmaWVyLmZpbGxNYXhTaXplKCkucGFkZGluZygyNC5kcCksCiAgICAgICAgaG9yaXpvbnRhbEFsaWdubWVudCA9IEFsaWdubWVudC5DZW50ZXJIb3Jpem9udGFsbHksCiAgICAgICAgdmVydGljYWxBcnJhbmdlbWVudCA9IEFycmFuZ2VtZW50LkNlbnRlcgogICAgKSB7CiAgICAgICAgTG9nb01hcmsoMTA0KQogICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMjAuZHApKQogICAgICAgIFRleHQoIldlbGNvbWUgdG8gS2FpUm94Iiwgc3R5bGUgPSBNYXRlcmlhbFRoZW1lLnR5cG9ncmFwaHkuaGVhZGxpbmVNZWRpdW0sIGZvbnRXZWlnaHQgPSBGb250V2VpZ2h0LkJvbGQpCiAgICAgICAgU3BhY2VyKE1vZGlmaWVyLmhlaWdodCg4LmRwKSkKICAgICAgICBUZXh0KAogICAgICAgICAgICAiRGlzY292ZXIsIHN0cmVhbSBhbmQgc2hhcmUgYW5pbWUgd2l0aCBhIHdvcmxkd2lkZSBjb21tdW5pdHkuIEd1ZXN0cyBjYW4gZXhwbG9yZSBldmVyeXRoaW5nIOKAlCBzaWduIGluIHRvIHBvc3QsIGNoYXQgYW5kIGJ1aWxkIHlvdXIgbGlzdC4iLAogICAgICAgICAgICBzdHlsZSA9IE1hdGVyaWFsVGhlbWUudHlwb2dyYXBoeS5ib2R5TWVkaXVtLCBjb2xvciA9IE1hdGVyaWFsVGhlbWUuY29sb3JTY2hlbWUub25TdXJmYWNlVmFyaWFudAogICAgICAgICkKICAgICAgICBTcGFjZXIoTW9kaWZpZXIuaGVpZ2h0KDMyLmRwKSkKICAgICAgICBCdXR0b24ob25DbGljayA9IG9uTG9naW4sIG1vZGlmaWVyID0gTW9kaWZpZXIuZmlsbE1heFdpZHRoKCkuaGVpZ2h0KDUyLmRwKSwgc2hhcGUgPSBSb3VuZGVkQ29ybmVyU2hhcGUoMTQuZHApKSB7CiAgICAgICAgICAgIFRleHQoIkxvZyBJbiIsIGZvbnRXZWlnaHQgPSBGb250V2VpZ2h0LkJvbGQpCiAgICAgICAgfQogICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMTIuZHApKQogICAgICAgIE91dGxpbmVkQnV0dG9uKG9uQ2xpY2sgPSBvblJlZ2lzdGVyLCBtb2RpZmllciA9IE1vZGlmaWVyLmZpbGxNYXhXaWR0aCgpLmhlaWdodCg1Mi5kcCksIHNoYXBlID0gUm91bmRlZENvcm5lclNoYXBlKDE0LmRwKSkgewogICAgICAgICAgICBUZXh0KCJDcmVhdGUgQWNjb3VudCIpCiAgICAgICAgfQogICAgICAgIFRleHRCdXR0b24ob25DbGljayA9IG9uR3Vlc3QpIHsgVGV4dCgiQ29udGludWUgYXMgR3Vlc3QiKSB9CiAgICB9Cn0KCkBDb21wb3NhYmxlCmZ1biBMb2dpblNjcmVlbihzdGF0ZTogQXBwU3RhdGUsIG9uU3VjY2VzczogKCkgLT4gVW5pdCwgb25SZWdpc3RlcjogKCkgLT4gVW5pdCwgb25CYWNrOiAoKSAtPiBVbml0KSB7CiAgICB2YWwgY29udGV4dCA9IExvY2FsQ29udGV4dC5jdXJyZW50CiAgICB2YXIgZW1haWwgYnkgcmVtZW1iZXIgeyBtdXRhYmxlU3RhdGVPZigiIikgfQogICAgdmFyIHBhc3N3b3JkIGJ5IHJlbWVtYmVyIHsgbXV0YWJsZVN0YXRlT2YoIiIpIH0KICAgIHZhciBsb2NhbEVycm9yIGJ5IHJlbWVtYmVyIHsgbXV0YWJsZVN0YXRlT2Y8U3RyaW5nPz4obnVsbCkgfQogICAgdmFsIGVycm9yID0gbG9jYWxFcnJvciA/OiBzdGF0ZS5hdXRoRXJyb3IKICAgIENvbHVtbihNb2RpZmllci5maWxsTWF4U2l6ZSgpLnBhZGRpbmcoMjQuZHApKSB7CiAgICAgICAgSWNvbkJ1dHRvbihvbkNsaWNrID0gb25CYWNrKSB7IEljb24oSWNvbnMuQXV0b01pcnJvcmVkLkZpbGxlZC5BcnJvd0JhY2ssICJCYWNrIikgfQogICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMTIuZHApKQogICAgICAgIFRleHQoIkxvZyBJbiIsIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmhlYWRsaW5lTWVkaXVtLCBmb250V2VpZ2h0ID0gRm9udFdlaWdodC5Cb2xkKQogICAgICAgIFRleHQoIldlbGNvbWUgYmFjayB0byBLYWlSb3guIiwgY29sb3IgPSBNYXRlcmlhbFRoZW1lLmNvbG9yU2NoZW1lLm9uU3VyZmFjZVZhcmlhbnQsIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmJvZHlNZWRpdW0pCiAgICAgICAgU3BhY2VyKE1vZGlmaWVyLmhlaWdodCgyNC5kcCkpCiAgICAgICAgT3V0bGluZWRUZXh0RmllbGQoZW1haWwsIHsgZW1haWwgPSBpdDsgbG9jYWxFcnJvciA9IG51bGw7IHN0YXRlLmF1dGhFcnJvciA9IG51bGwgfSwgbGFiZWwgPSB7IFRleHQoIkVtYWlsIikgfSwgc2luZ2xlTGluZSA9IHRydWUsIG1vZGlmaWVyID0gTW9kaWZpZXIuZmlsbE1heFdpZHRoKCkpCiAgICAgICAgU3BhY2VyKE1vZGlmaWVyLmhlaWdodCgxMi5kcCkpCiAgICAgICAgT3V0bGluZWRUZXh0RmllbGQocGFzc3dvcmQsIHsgcGFzc3dvcmQgPSBpdDsgbG9jYWxFcnJvciA9IG51bGw7IHN0YXRlLmF1dGhFcnJvciA9IG51bGwgfSwgbGFiZWwgPSB7IFRleHQoIlBhc3N3b3JkIikgfSwgc2luZ2xlTGluZSA9IHRydWUsCiAgICAgICAgICAgIHZpc3VhbFRyYW5zZm9ybWF0aW9uID0gUGFzc3dvcmRWaXN1YWxUcmFuc2Zvcm1hdGlvbigpLCBtb2RpZmllciA9IE1vZGlmaWVyLmZpbGxNYXhXaWR0aCgpKQogICAgICAgIGlmIChlcnJvciAhPSBudWxsKSBUZXh0KGVycm9yLCBjb2xvciA9IE1hdGVyaWFsVGhlbWUuY29sb3JTY2hlbWUuZXJyb3IsIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmJvZHlNZWRpdW0sIG1vZGlmaWVyID0gTW9kaWZpZXIucGFkZGluZyh0b3AgPSA4LmRwKSkKICAgICAgICBpZiAoc3RhdGUuYXV0aE5vdGljZSAhPSBudWxsKSBUZXh0KHN0YXRlLmF1dGhOb3RpY2UhISwgY29sb3IgPSBNYXRlcmlhbFRoZW1lLmNvbG9yU2NoZW1lLnByaW1hcnksIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmJvZHlNZWRpdW0sIG1vZGlmaWVyID0gTW9kaWZpZXIucGFkZGluZyh0b3AgPSA4LmRwKSkKICAgICAgICBTcGFjZXIoTW9kaWZpZXIuaGVpZ2h0KDIwLmRwKSkKICAgICAgICBCdXR0b24oCiAgICAgICAgICAgIG9uQ2xpY2sgPSB7CiAgICAgICAgICAgICAgICBsb2NhbEVycm9yID0gd2hlbiB7CiAgICAgICAgICAgICAgICAgICAgIWVtYWlsLmNvbnRhaW5zKCJAIikgLT4gIkVudGVyIGEgdmFsaWQgZW1haWwgYWRkcmVzcy4iCiAgICAgICAgICAgICAgICAgICAgcGFzc3dvcmQubGVuZ3RoIDwgNiAtPiAiUGFzc3dvcmQgbXVzdCBiZSBhdCBsZWFzdCA2IGNoYXJhY3RlcnMuIgogICAgICAgICAgICAgICAgICAgIGVsc2UgLT4gbnVsbAogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgaWYgKGxvY2FsRXJyb3IgPT0gbnVsbCkgc3RhdGUuc2lnbkluRW1haWwoZW1haWwsIHBhc3N3b3JkLCBvblN1Y2Nlc3MpCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIGVuYWJsZWQgPSAhc3RhdGUuYXV0aEJ1c3ksCiAgICAgICAgICAgIG1vZGlmaWVyID0gTW9kaWZpZXIuZmlsbE1heFdpZHRoKCkuaGVpZ2h0KDUyLmRwKSwgc2hhcGUgPSBSb3VuZGVkQ29ybmVyU2hhcGUoMTQuZHApCiAgICAgICAgKSB7CiAgICAgICAgICAgIGlmIChzdGF0ZS5hdXRoQnVzeSkgQ2lyY3VsYXJQcm9ncmVzc0luZGljYXRvcihNb2RpZmllci5zaXplKDIwLmRwKSwgc3Ryb2tlV2lkdGggPSAyLmRwKQogICAgICAgICAgICBlbHNlIFRleHQoIkxvZyBJbiIsIGZvbnRXZWlnaHQgPSBGb250V2VpZ2h0LkJvbGQpCiAgICAgICAgfQogICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMTIuZHApKQogICAgICAgIE91dGxpbmVkQnV0dG9uKAogICAgICAgICAgICBvbkNsaWNrID0geyBzdGF0ZS5zaWduSW5Hb29nbGUoY29udGV4dCwgb25TdWNjZXNzKSB9LAogICAgICAgICAgICBlbmFibGVkID0gIXN0YXRlLmF1dGhCdXN5LAogICAgICAgICAgICBtb2RpZmllciA9IE1vZGlmaWVyLmZpbGxNYXhXaWR0aCgpLmhlaWdodCg1Mi5kcCksIHNoYXBlID0gUm91bmRlZENvcm5lclNoYXBlKDE0LmRwKQogICAgICAgICkgeyBUZXh0KCJDb250aW51ZSB3aXRoIEdvb2dsZSIsIGZvbnRXZWlnaHQgPSBGb250V2VpZ2h0LkJvbGQpIH0KICAgICAgICBSb3coTW9kaWZpZXIuZmlsbE1heFdpZHRoKCksIGhvcml6b250YWxBcnJhbmdlbWVudCA9IEFycmFuZ2VtZW50LlNwYWNlQmV0d2VlbikgewogICAgICAgICAgICBUZXh0QnV0dG9uKG9uQ2xpY2sgPSB7IHN0YXRlLnJlc2V0UGFzc3dvcmQoZW1haWwpIH0pIHsgVGV4dCgiRm9yZ290IHBhc3N3b3JkPyIpIH0KICAgICAgICAgICAgVGV4dEJ1dHRvbihvbkNsaWNrID0gb25SZWdpc3RlcikgeyBUZXh0KCJDcmVhdGUgYWNjb3VudCIpIH0KICAgICAgICB9CiAgICB9Cn0KCkBDb21wb3NhYmxlCmZ1biBSZWdpc3RlclNjcmVlbihzdGF0ZTogQXBwU3RhdGUsIG9uU3VjY2VzczogKCkgLT4gVW5pdCwgb25Mb2dpbjogKCkgLT4gVW5pdCwgb25CYWNrOiAoKSAtPiBVbml0KSB7CiAgICB2YXIgdXNlcm5hbWUgYnkgcmVtZW1iZXIgeyBtdXRhYmxlU3RhdGVPZigiIikgfQogICAgdmFyIGVtYWlsIGJ5IHJlbWVtYmVyIHsgbXV0YWJsZVN0YXRlT2YoIiIpIH0KICAgIHZhciBwYXNzd29yZCBieSByZW1lbWJlciB7IG11dGFibGVTdGF0ZU9mKCIiKSB9CiAgICB2YXIgY29uZmlybSBieSByZW1lbWJlciB7IG11dGFibGVTdGF0ZU9mKCIiKSB9CiAgICB2YXIgbG9jYWxFcnJvciBieSByZW1lbWJlciB7IG11dGFibGVTdGF0ZU9mPFN0cmluZz8+KG51bGwpIH0KICAgIHZhbCBlcnJvciA9IGxvY2FsRXJyb3IgPzogc3RhdGUuYXV0aEVycm9yCiAgICBDb2x1bW4oTW9kaWZpZXIuZmlsbE1heFNpemUoKS5wYWRkaW5nKDI0LmRwKSkgewogICAgICAgIEljb25CdXR0b24ob25DbGljayA9IG9uQmFjaykgeyBJY29uKEljb25zLkF1dG9NaXJyb3JlZC5GaWxsZWQuQXJyb3dCYWNrLCAiQmFjayIpIH0KICAgICAgICBTcGFjZXIoTW9kaWZpZXIuaGVpZ2h0KDEyLmRwKSkKICAgICAgICBUZXh0KCJDcmVhdGUgQWNjb3VudCIsIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmhlYWRsaW5lTWVkaXVtLCBmb250V2VpZ2h0ID0gRm9udFdlaWdodC5Cb2xkKQogICAgICAgIFRleHQoIllvdXIgZGlzcGxheSBuYW1lIGlzIGhvdyB0aGUgY29tbXVuaXR5IHNlZXMgeW91IOKAlCB5b3UgY2FuIGNoYW5nZSBpdCBsYXRlciBpbiBFZGl0IFByb2ZpbGUuIiwgY29sb3IgPSBNYXRlcmlhbFRoZW1lLmNvbG9yU2NoZW1lLm9uU3VyZmFjZVZhcmlhbnQsIHN0eWxlID0gTWF0ZXJpYWxUaGVtZS50eXBvZ3JhcGh5LmJvZHlNZWRpdW0pCiAgICAgICAgU3BhY2VyKE1vZGlmaWVyLmhlaWdodCgyNC5kcCkpCiAgICAgICAgT3V0bGluZWRUZXh0RmllbGQodXNlcm5hbWUsIHsgdXNlcm5hbWUgPSBpdDsgbG9jYWxFcnJvciA9IG51bGw7IHN0YXRlLmF1dGhFcnJvciA9IG51bGwgfSwgbGFiZWwgPSB7IFRleHQoIkRpc3BsYXkgbmFtZSIpIH0sIHNpbmdsZUxpbmUgPSB0cnVlLCBtb2RpZmllciA9IE1vZGlmaWVyLmZpbGxNYXhXaWR0aCgpKQogICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMTIuZHApKQogICAgICAgIE91dGxpbmVkVGV4dEZpZWxkKGVtYWlsLCB7IGVtYWlsID0gaXQ7IGxvY2FsRXJyb3IgPSBudWxsOyBzdGF0ZS5hdXRoRXJyb3IgPSBudWxsIH0sIGxhYmVsID0geyBUZXh0KCJFbWFpbCIpIH0sIHNpbmdsZUxpbmUgPSB0cnVlLCBtb2RpZmllciA9IE1vZGlmaWVyLmZpbGxNYXhXaWR0aCgpKQogICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMTIuZHApKQogICAgICAgIE91dGxpbmVkVGV4dEZpZWxkKHBhc3N3b3JkLCB7IHBhc3N3b3JkID0gaXQ7IGxvY2FsRXJyb3IgPSBudWxsOyBzdGF0ZS5hdXRoRXJyb3IgPSBudWxsIH0sIGxhYmVsID0geyBUZXh0KCJQYXNzd29yZCIpIH0sIHNpbmdsZUxpbmUgPSB0cnVlLAogICAgICAgICAgICB2aXN1YWxUcmFuc2Zvcm1hdGlvbiA9IFBhc3N3b3JkVmlzdWFsVHJhbnNmb3JtYXRpb24oKSwgbW9kaWZpZXIgPSBNb2RpZmllci5maWxsTWF4V2lkdGgoKSkKICAgICAgICBTcGFjZXIoTW9kaWZpZXIuaGVpZ2h0KDEyLmRwKSkKICAgICAgICBPdXRsaW5lZFRleHRGaWVsZChjb25maXJtLCB7IGNvbmZpcm0gPSBpdDsgbG9jYWxFcnJvciA9IG51bGw7IHN0YXRlLmF1dGhFcnJvciA9IG51bGwgfSwgbGFiZWwgPSB7IFRleHQoIkNvbmZpcm0gcGFzc3dvcmQiKSB9LCBzaW5nbGVMaW5lID0gdHJ1ZSwKICAgICAgICAgICAgdmlzdWFsVHJhbnNmb3JtYXRpb24gPSBQYXNzd29yZFZpc3VhbFRyYW5zZm9ybWF0aW9uKCksIG1vZGlmaWVyID0gTW9kaWZpZXIuZmlsbE1heFdpZHRoKCkpCiAgICAgICAgaWYgKGVycm9yICE9IG51bGwpIFRleHQoZXJyb3IsIGNvbG9yID0gTWF0ZXJpYWxUaGVtZS5jb2xvclNjaGVtZS5lcnJvciwgc3R5bGUgPSBNYXRlcmlhbFRoZW1lLnR5cG9ncmFwaHkuYm9keU1lZGl1bSwgbW9kaWZpZXIgPSBNb2RpZmllci5wYWRkaW5nKHRvcCA9IDguZHApKQogICAgICAgIFNwYWNlcihNb2RpZmllci5oZWlnaHQoMjAuZHApKQogICAgICAgIEJ1dHRvbigKICAgICAgICAgICAgb25DbGljayA9IHsKICAgICAgICAgICAgICAgIGxvY2FsRXJyb3IgPSB3aGVuIHsKICAgICAgICAgICAgICAgICAgICB1c2VybmFtZS50cmltKCkubGVuZ3RoIDwgMyAtPiAiRGlzcGxheSBuYW1lIG11c3QgYmUgYXQgbGVhc3QgMyBjaGFyYWN0ZXJzLiIKICAgICAgICAgICAgICAgICAgICAhZW1haWwuY29udGFpbnMoIkAiKSAtPiAiRW50ZXIgYSB2YWxpZCBlbWFpbCBhZGRyZXNzLiIKICAgICAgICAgICAgICAgICAgICBwYXNzd29yZC5sZW5ndGggPCA2IC0+ICJQYXNzd29yZCBtdXN0IGJlIGF0IGxlYXN0IDYgY2hhcmFjdGVycy4iCiAgICAgICAgICAgICAgICAgICAgcGFzc3dvcmQgIT0gY29uZmlybSAtPiAiUGFzc3dvcmRzIGRvIG5vdCBtYXRjaC4iCiAgICAgICAgICAgICAgICAgICAgZWxzZSAtPiBudWxsCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBpZiAobG9jYWxFcnJvciA9PSBudWxsKSBzdGF0ZS5yZWdpc3Rlcih1c2VybmFtZSwgZW1haWwsIHBhc3N3b3JkLCBvblN1Y2Nlc3MpCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIGVuYWJsZWQgPSAhc3RhdGUuYXV0aEJ1c3ksCiAgICAgICAgICAgIG1vZGlmaWVyID0gTW9kaWZpZXIuZmlsbE1heFdpZHRoKCkuaGVpZ2h0KDUyLmRwKSwgc2hhcGUgPSBSb3VuZGVkQ29ybmVyU2hhcGUoMTQuZHApCiAgICAgICAgKSB7CiAgICAgICAgICAgIGlmIChzdGF0ZS5hdXRoQnVzeSkgQ2lyY3VsYXJQcm9ncmVzc0luZGljYXRvcihNb2RpZmllci5zaXplKDIwLmRwKSwgc3Ryb2tlV2lkdGggPSAyLmRwKQogICAgICAgICAgICBlbHNlIFRleHQoIkNyZWF0ZSBBY2NvdW50IiwgZm9udFdlaWdodCA9IEZvbnRXZWlnaHQuQm9sZCkKICAgICAgICB9CiAgICAgICAgVGV4dEJ1dHRvbihvbkNsaWNrID0gb25Mb2dpbikgeyBUZXh0KCJBbHJlYWR5IGhhdmUgYW4gYWNjb3VudD8gTG9nIGluIikgfQogICAgfQp9Cg==
+package io.github.dipu69_star.kairox.ui.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.dipu69_star.kairox.R
+import io.github.dipu69_star.kairox.ui.AppState
+import io.github.dipu69_star.kairox.ui.theme.SkyBlue
+import kotlinx.coroutines.delay
+
+@Composable
+fun LogoMark(size: Int = 84) {
+    Box(
+        Modifier.size(size.dp).clip(RoundedCornerShape(size / 4))
+            .background(Brush.linearGradient(listOf(Color(0xFF0A1120), Color(0xFF0C4A6E)))),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(R.drawable.ic_anifam_logo),
+            contentDescription = "KaiRox",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(size / 4))
+        )
+    }
+}
+
+@Composable
+fun SplashScreen(onDone: () -> Unit) {
+    LaunchedEffect(Unit) { delay(1400); onDone() }
+    Box(
+        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0B1120), Color(0xFF082F49)))),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            LogoMark(96)
+            Spacer(Modifier.height(18.dp))
+            Text("KaiRox", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Black)
+            Text("Stream Anime Without Limits", color = SkyBlue, style = MaterialTheme.typography.labelLarge)
+            Spacer(Modifier.height(28.dp))
+            CircularProgressIndicator(color = SkyBlue, modifier = Modifier.size(26.dp), strokeWidth = 3.dp)
+        }
+    }
+}
+
+@Composable
+fun WelcomeScreen(onLogin: () -> Unit, onRegister: () -> Unit, onGuest: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        LogoMark(104)
+        Spacer(Modifier.height(20.dp))
+        Text("Welcome to KaiRox", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Discover, stream and share anime with a worldwide community. Guests can explore everything — sign in to post, chat and build your list.",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(32.dp))
+        Button(onClick = onLogin, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)) {
+            Text("Log In", fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(12.dp))
+        OutlinedButton(onClick = onRegister, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)) {
+            Text("Create Account")
+        }
+        TextButton(onClick = onGuest) { Text("Continue as Guest") }
+    }
+}
+
+@Composable
+fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, onBack: () -> Unit) {
+    val context = LocalContext.current
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var localError by remember { mutableStateOf<String?>(null) }
+    val error = localError ?: state.authError
+    Column(Modifier.fillMaxSize().padding(24.dp)) {
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+        Spacer(Modifier.height(12.dp))
+        Text("Log In", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text("Welcome back to KaiRox.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(24.dp))
+        OutlinedTextField(email, { email = it; localError = null; state.authError = null }, label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(password, { password = it; localError = null; state.authError = null }, label = { Text("Password") }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
+        if (error != null) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        if (state.authNotice != null) Text(state.authNotice!!, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        Spacer(Modifier.height(20.dp))
+        Button(
+            onClick = {
+                localError = when {
+                    !email.contains("@") -> "Enter a valid email address."
+                    password.length < 6 -> "Password must be at least 6 characters."
+                    else -> null
+                }
+                if (localError == null) state.signInEmail(email, password, onSuccess)
+            },
+            enabled = !state.authBusy,
+            modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)
+        ) {
+            if (state.authBusy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            else Text("Log In", fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(12.dp))
+        OutlinedButton(
+            onClick = { state.signInGoogle(context, onSuccess) },
+            enabled = !state.authBusy,
+            modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)
+        ) { Text("Continue with Google", fontWeight = FontWeight.Bold) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            TextButton(onClick = { state.resetPassword(email) }) { Text("Forgot password?") }
+            TextButton(onClick = onRegister) { Text("Create account") }
+        }
+    }
+}
+
+@Composable
+fun RegisterScreen(state: AppState, onSuccess: () -> Unit, onLogin: () -> Unit, onBack: () -> Unit) {
+    var username by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var confirm by remember { mutableStateOf("") }
+    var localError by remember { mutableStateOf<String?>(null) }
+    val error = localError ?: state.authError
+    Column(Modifier.fillMaxSize().padding(24.dp)) {
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+        Spacer(Modifier.height(12.dp))
+        Text("Create Account", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text("Your display name is how the community sees you — you can change it later in Edit Profile.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(24.dp))
+        OutlinedTextField(username, { username = it; localError = null; state.authError = null }, label = { Text("Display name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(email, { email = it; localError = null; state.authError = null }, label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(password, { password = it; localError = null; state.authError = null }, label = { Text("Password") }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(confirm, { confirm = it; localError = null; state.authError = null }, label = { Text("Confirm password") }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
+        if (error != null) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        Spacer(Modifier.height(20.dp))
+        Button(
+            onClick = {
+                localError = when {
+                    username.trim().length < 3 -> "Display name must be at least 3 characters."
+                    !email.contains("@") -> "Enter a valid email address."
+                    password.length < 6 -> "Password must be at least 6 characters."
+                    password != confirm -> "Passwords do not match."
+                    else -> null
+                }
+                if (localError == null) state.register(username, email, password, onSuccess)
+            },
+            enabled = !state.authBusy,
+            modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)
+        ) {
+            if (state.authBusy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            else Text("Create Account", fontWeight = FontWeight.Bold)
+        }
+        TextButton(onClick = onLogin) { Text("Already have an account? Log in") }
+    }
+}
