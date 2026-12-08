@@ -1,1 +1,308 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEucmVtb3RlCgppbXBvcnQgaW8uZ2l0aHViLmRpcHU2OV9zdGFyLmthaXJveC5kYXRhLm1vZGVsLlN1cHBvcnRNZXNzYWdlCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEubW9kZWwuU3VwcG9ydFNlbmRlcnMKaW1wb3J0IGlvLmdpdGh1Yi5kaXB1Njlfc3Rhci5rYWlyb3guZGF0YS5tb2RlbC5TdXBwb3J0VGlja2V0CmltcG9ydCBjb20uZ29vZ2xlLmZpcmViYXNlLlRpbWVzdGFtcAppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5maXJlc3RvcmUuRG9jdW1lbnRTbmFwc2hvdAppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5maXJlc3RvcmUuRmllbGRWYWx1ZQppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5maXJlc3RvcmUuRmlyZWJhc2VGaXJlc3RvcmUKaW1wb3J0IGNvbS5nb29nbGUuZmlyZWJhc2UuZmlyZXN0b3JlLlNvdXJjZQppbXBvcnQgY29tLmdvb2dsZS5maXJlYmFzZS5maXJlc3RvcmUuc25hcHNob3RzCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuQ2FuY2VsbGF0aW9uRXhjZXB0aW9uCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuZmxvdy5GbG93CmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuZmxvdy5jYXRjaAppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLmZsb3cuY29tYmluZQppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLmZsb3cuZW1pdEFsbAppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLmZsb3cuZmxvdwppbXBvcnQga290bGlueC5jb3JvdXRpbmVzLmZsb3cuZmxvd09mCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuZmxvdy5tYXAKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy50YXNrcy5hd2FpdAppbXBvcnQgamF2YS51dGlsLkRhdGUKCi8qKiBPbmUgY2hhdCBsaW5lIGhhbmRlZCB0byBbU3VwcG9ydFJlcG9zaXRvcnkuY3JlYXRlVGlja2V0XSBhcyB0aGUgdHJhbnNjcmlwdC4gKi8KZGF0YSBjbGFzcyBTdXBwb3J0VHJhbnNjcmlwdExpbmUoCiAgICB2YWwgc2VuZGVyOiBTdHJpbmcsCiAgICB2YWwgdGV4dDogU3RyaW5nLAogICAgdmFsIGF1dGhvck5hbWU6IFN0cmluZyA9ICIiCikKCi8qKgogKiBIdW1hbi1zdXBwb3J0IHRpY2tldHMgKHJ1bGVzIHYxMyk6IHN1cHBvcnRUaWNrZXRzL3tpZH0gcGx1cyBpdHMKICogbWVzc2FnZXMgc3ViY29sbGVjdGlvbi4gV3JpdHRlbiBieSB0aGUgaW4tYXBwICJOZWVkIEhlbHAiIGFzc2lzdGFudAogKiB3aGVuIHRoZSBib3QgY2Fubm90IHNvbHZlIGEgcHJvYmxlbTsgc3RhZmYgYW5zd2VyIGZyb20gdGhlIGFkbWluCiAqIHBhbmVsJ3MgU3VwcG9ydCB0YWIuCiAqCiAqIElkZW50aXR5IG1vZGVsIChtaXJyb3JzIHRoZSBydWxlcyk6IGEgc2lnbmVkLWluIHVzZXIncyB0aWNrZXRzIGNhcnJ5CiAqIHRoZWlyIHVpZCBhbmQgYXJlIGxpc3RlZCB3aXRoIGEgdXNlcklkIHF1ZXJ5LiBHdWVzdHMgaGF2ZSBubyBhdXRoLCBzbwogKiB0aGVpciB0aWNrZXRzIGNhcnJ5IHVzZXJJZCAiZ3Vlc3QiICsgYSBkZXZpY2UtZ2VuZXJhdGVkIGd1ZXN0VG9rZW47CiAqIHRoZSBhcHAgc3RvcmVzIHRoZSBjcmVhdGVkIHRpY2tldCBpZHMgaW4gRGF0YVN0b3JlIGFuZCByZWFkcyBlYWNoCiAqIHRpY2tldCBiYWNrIGJ5IGRpcmVjdCBkb2N1bWVudCBnZXQg4oCUIHRoZSBydWxlcyBkZWxpYmVyYXRlbHkgYWxsb3cKICogZ2V0IChuZXZlciBsaXN0KSBmb3IgZ3Vlc3QgdGlja2V0cyBzbyB0aGV5IGNhbm5vdCBiZSBlbnVtZXJhdGVkLgogKgogKiBPcHRpb25hbCBmaWVsZHMgYXJlIE9NSVRURUQgd2hlbiBibGFuaywgbmV2ZXIgd3JpdHRlbiBlbXB0eTogdGhlCiAqIHJ1bGVzIHZhbGlkYXRvcnMgcmVqZWN0IGEgcHJlc2VudC1idXQtaW52YWxpZCBndWVzdE5hbWUvZ3Vlc3RUb2tlbiwKICogdGhlIHNhbWUgY29udHJhY3QgY3JlYXRlUG9zdCBmb2xsb3dzIGZvciBhdHRhY2hlZC1hbmltZSBmaWVsZHMuCiAqLwpjbGFzcyBTdXBwb3J0UmVwb3NpdG9yeSgKICAgIHByaXZhdGUgdmFsIGRiOiBGaXJlYmFzZUZpcmVzdG9yZQopIHsKCiAgICBwcml2YXRlIGZ1biB0aWNrZXRzKCkgPSBkYi5jb2xsZWN0aW9uKCJzdXBwb3J0VGlja2V0cyIpCgogICAgcHJpdmF0ZSBmdW4gbWVzc2FnZXModGlja2V0SWQ6IFN0cmluZykgPQogICAgICAgIHRpY2tldHMoKS5kb2N1bWVudCh0aWNrZXRJZCkuY29sbGVjdGlvbigibWVzc2FnZXMiKQoKICAgIC8vIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSByZWFkaW5nCgogICAgLyoqIEEgc2lnbmVkLWluIHVzZXIncyB0aWNrZXRzLCBuZXdlc3QgYWN0aXZpdHkgZmlyc3QgKG1heCA1MCkuICovCiAgICBmdW4gb2JzZXJ2ZVVzZXJUaWNrZXRzKHVpZDogU3RyaW5nKTogRmxvdzxMaXN0PFN1cHBvcnRUaWNrZXQ+PiA9IGZsb3cgewogICAgICAgIGlmICh1aWQuaXNCbGFuaygpKSB7CiAgICAgICAgICAgIGVtaXQoZW1wdHlMaXN0KCkpCiAgICAgICAgICAgIHJldHVybkBmbG93CiAgICAgICAgfQogICAgICAgIGVtaXRBbGwoCiAgICAgICAgICAgIHRpY2tldHMoKQogICAgICAgICAgICAgICAgLndoZXJlRXF1YWxUbygidXNlcklkIiwgdWlkKQogICAgICAgICAgICAgICAgLnNuYXBzaG90cygpCiAgICAgICAgICAgICAgICAubWFwIHsgc25hcHNob3QgLT4KICAgICAgICAgICAgICAgICAgICBzbmFwc2hvdC50b09iamVjdHMoCiAgICAgICAgICAgICAgICAgICAgICAgIFN1cHBvcnRUaWNrZXQ6OmNsYXNzLmphdmEsCiAgICAgICAgICAgICAgICAgICAgICAgIERvY3VtZW50U25hcHNob3QuU2VydmVyVGltZXN0YW1wQmVoYXZpb3IuRVNUSU1BVEUKICAgICAgICAgICAgICAgICAgICApLnNvcnRlZEJ5RGVzY2VuZGluZyB7IHRpY2tldFNvcnRLZXkoaXQpIH0udGFrZSg1MCkKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIC5jYXRjaCB7IGVycm9yIC0+CiAgICAgICAgICAgICAgICAgICAgaWYgKGVycm9yIGlzIENhbmNlbGxhdGlvbkV4Y2VwdGlvbikgdGhyb3cgZXJyb3IKICAgICAgICAgICAgICAgICAgICBlbWl0KGVtcHR5TGlzdCgpKQogICAgICAgICAgICAgICAgfQogICAgICAgICkKICAgIH0KCiAgICAvKiogT25lIGd1ZXN0IHRpY2tldCBieSBkaXJlY3QgZ2V0IChsaXZlKS4gRW1pdHMgbnVsbCBvbmNlL2lmIGl0IHZhbmlzaGVzLiAqLwogICAgZnVuIG9ic2VydmVHdWVzdFRpY2tldCh0aWNrZXRJZDogU3RyaW5nKTogRmxvdzxTdXBwb3J0VGlja2V0Pz4gPSBmbG93IHsKICAgICAgICBpZiAodGlja2V0SWQuaXNCbGFuaygpKSB7CiAgICAgICAgICAgIGVtaXQobnVsbCkKICAgICAgICAgICAgcmV0dXJuQGZsb3cKICAgICAgICB9CiAgICAgICAgZW1pdEFsbCgKICAgICAgICAgICAgdGlja2V0cygpLmRvY3VtZW50KHRpY2tldElkKQogICAgICAgICAgICAgICAgLnNuYXBzaG90cygpCiAgICAgICAgICAgICAgICAubWFwIHsgc25hcHNob3QgLT4KICAgICAgICAgICAgICAgICAgICBzbmFwc2hvdC50b09iamVjdCgKICAgICAgICAgICAgICAgICAgICAgICAgU3VwcG9ydFRpY2tldDo6Y2xhc3MuamF2YSwKICAgICAgICAgICAgICAgICAgICAgICAgRG9jdW1lbnRTbmFwc2hvdC5TZXJ2ZXJUaW1lc3RhbXBCZWhhdmlvci5FU1RJTUFURQogICAgICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIC5jYXRjaCB7IGVycm9yIC0+CiAgICAgICAgICAgICAgICAgICAgaWYgKGVycm9yIGlzIENhbmNlbGxhdGlvbkV4Y2VwdGlvbikgdGhyb3cgZXJyb3IKICAgICAgICAgICAgICAgICAgICBlbWl0KG51bGwpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgKQogICAgfQoKICAgIC8qKiBBbGwgb2YgYSBndWVzdCdzIGxvY2FsbHkta25vd24gdGlja2V0cywgbmV3ZXN0IGFjdGl2aXR5IGZpcnN0LiAqLwogICAgZnVuIG9ic2VydmVHdWVzdFRpY2tldHModGlja2V0SWRzOiBMaXN0PFN0cmluZz4pOiBGbG93PExpc3Q8U3VwcG9ydFRpY2tldD4+IHsKICAgICAgICB2YWwgaWRzID0gdGlja2V0SWRzLmZpbHRlciB7IGl0LmlzTm90QmxhbmsoKSB9LmRpc3RpbmN0KCkKICAgICAgICBpZiAoaWRzLmlzRW1wdHkoKSkgcmV0dXJuIGZsb3dPZihlbXB0eUxpc3QoKSkKICAgICAgICByZXR1cm4gY29tYmluZShpZHMubWFwIHsgb2JzZXJ2ZUd1ZXN0VGlja2V0KGl0KSB9KSB7IHNuYXBzaG90cyAtPgogICAgICAgICAgICBzbmFwc2hvdHMuZmlsdGVyTm90TnVsbCgpCiAgICAgICAgICAgICAgICAuc29ydGVkQnlEZXNjZW5kaW5nIHsgdGlja2V0U29ydEtleShpdCkgfQogICAgICAgICAgICAgICAgLnRha2UoNTApCiAgICAgICAgfQogICAgfQoKICAgIC8qKiBUaGUgZnVsbCB0aHJlYWQgb2Ygb25lIHRpY2tldCwgb2xkZXN0IGZpcnN0LiAqLwogICAgZnVuIG9ic2VydmVNZXNzYWdlcyh0aWNrZXRJZDogU3RyaW5nKTogRmxvdzxMaXN0PFN1cHBvcnRNZXNzYWdlPj4gPSBmbG93IHsKICAgICAgICBpZiAodGlja2V0SWQuaXNCbGFuaygpKSB7CiAgICAgICAgICAgIGVtaXQoZW1wdHlMaXN0KCkpCiAgICAgICAgICAgIHJldHVybkBmbG93CiAgICAgICAgfQogICAgICAgIGVtaXRBbGwoCiAgICAgICAgICAgIG1lc3NhZ2VzKHRpY2tldElkKQogICAgICAgICAgICAgICAgLnNuYXBzaG90cygpCiAgICAgICAgICAgICAgICAubWFwIHsgc25hcHNob3QgLT4KICAgICAgICAgICAgICAgICAgICBzbmFwc2hvdC50b09iamVjdHMoCiAgICAgICAgICAgICAgICAgICAgICAgIFN1cHBvcnRNZXNzYWdlOjpjbGFzcy5qYXZhLAogICAgICAgICAgICAgICAgICAgICAgICBEb2N1bWVudFNuYXBzaG90LlNlcnZlclRpbWVzdGFtcEJlaGF2aW9yLkVTVElNQVRFCiAgICAgICAgICAgICAgICAgICAgKS5zb3J0ZWRXaXRoKAogICAgICAgICAgICAgICAgICAgICAgICBjb21wYXJlQnkoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICB7IGl0LmNyZWF0ZWRBdD8uc2Vjb25kcyA/OiAwTCB9LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgeyBpdC5jcmVhdGVkQXQ/Lm5hbm9zZWNvbmRzID86IDAgfQogICAgICAgICAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICAgICAgKQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgLmNhdGNoIHsgZXJyb3IgLT4KICAgICAgICAgICAgICAgICAgICBpZiAoZXJyb3IgaXMgQ2FuY2VsbGF0aW9uRXhjZXB0aW9uKSB0aHJvdyBlcnJvcgogICAgICAgICAgICAgICAgICAgIGVtaXQoZW1wdHlMaXN0KCkpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHRpY2tldFNvcnRLZXkodGlja2V0OiBTdXBwb3J0VGlja2V0KTogTG9uZyA9CiAgICAgICAgKHRpY2tldC5sYXN0TWVzc2FnZUF0ID86IHRpY2tldC5jcmVhdGVkQXQpPy5zZWNvbmRzID86IDBMCgogICAgLy8gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHdyaXRpbmcKCiAgICAvKioKICAgICAqIENyZWF0ZXMgYSB0aWNrZXQgYW5kIHNlZWRzIGl0cyB0aHJlYWQgd2l0aCB0aGUgYm90IGNvbnZlcnNhdGlvbgogICAgICogW3RyYW5zY3JpcHRdLiBUaGUgdGlja2V0IGRvY3VtZW50IGlzIHdyaXR0ZW4gZmlyc3QgKGF3YWl0ZWQpIHNvCiAgICAgKiB0aGUgbWVzc2FnZXMnIHJ1bGVzIHBhcmVudC1nZXQgYWx3YXlzIHNlZXMgaXQ7IHRoZSB0cmFuc2NyaXB0CiAgICAgKiBsaW5lcyBhcmUgdGhlbiBiYXRjaC13cml0dGVuIHdpdGggY2xpZW50IHRpbWVzdGFtcHMgc3RhZ2dlcmVkIGEKICAgICAqIHNlY29uZCBhcGFydCBpbnRvIHRoZSByZWNlbnQgcGFzdCwgd2hpY2gga2VlcHMgdGhlaXIgb3JkZXIgc3RhYmxlCiAgICAgKiB1bmRlciB0aGUgY2xpZW50LXNpZGUgY3JlYXRlZEF0IHNvcnQgd2hpbGUgc3RheWluZyA8PSByZXF1ZXN0LnRpbWUKICAgICAqIGFzIHRoZSBydWxlcyByZXF1aXJlLiBSZXR1cm5zIHRoZSBuZXcgdGlja2V0IGlkLgogICAgICovCiAgICBzdXNwZW5kIGZ1biBjcmVhdGVUaWNrZXQoCiAgICAgICAgdXNlcklkOiBTdHJpbmcsCiAgICAgICAgdXNlckVtYWlsOiBTdHJpbmcsCiAgICAgICAgZGlzcGxheU5hbWU6IFN0cmluZywKICAgICAgICBndWVzdE5hbWU6IFN0cmluZywKICAgICAgICBndWVzdFRva2VuOiBTdHJpbmcsCiAgICAgICAgc3VtbWFyeTogU3RyaW5nLAogICAgICAgIGRldGFpbHM6IFN0cmluZywKICAgICAgICBkaWFnbm9zdGljczogTWFwPFN0cmluZywgU3RyaW5nPiwKICAgICAgICB0cmFuc2NyaXB0OiBMaXN0PFN1cHBvcnRUcmFuc2NyaXB0TGluZT4KICAgICk6IFJlc3VsdDxTdHJpbmc+IHsKICAgICAgICByZXR1cm4gdHJ5IHsKICAgICAgICAgICAgdmFsIHRpY2tldFJlZiA9IHRpY2tldHMoKS5kb2N1bWVudCgpCiAgICAgICAgICAgIHZhbCBkYXRhID0gaGFzaE1hcE9mPFN0cmluZywgQW55PigKICAgICAgICAgICAgICAgICJ1c2VySWQiIHRvIHVzZXJJZCwKICAgICAgICAgICAgICAgICJzdW1tYXJ5IiB0byBzdW1tYXJ5LnRyaW0oKS50YWtlKDIwMCksCiAgICAgICAgICAgICAgICAiZGV0YWlscyIgdG8gZGV0YWlscy50cmltKCkudGFrZSg0MDAwKSwKICAgICAgICAgICAgICAgICJkaWFnbm9zdGljcyIgdG8gZGlhZ25vc3RpY3MsCiAgICAgICAgICAgICAgICAic3RhdHVzIiB0byAib3BlbiIsCiAgICAgICAgICAgICAgICAiY3JlYXRlZEF0IiB0byBGaWVsZFZhbHVlLnNlcnZlclRpbWVzdGFtcCgpLAogICAgICAgICAgICAgICAgInVwZGF0ZWRBdCIgdG8gRmllbGRWYWx1ZS5zZXJ2ZXJUaW1lc3RhbXAoKSwKICAgICAgICAgICAgICAgICJsYXN0TWVzc2FnZUF0IiB0byBGaWVsZFZhbHVlLnNlcnZlclRpbWVzdGFtcCgpCiAgICAgICAgICAgICkKICAgICAgICAgICAgaWYgKHVzZXJFbWFpbC5pc05vdEJsYW5rKCkpIGRhdGFbInVzZXJFbWFpbCJdID0gdXNlckVtYWlsLnRyaW0oKS50YWtlKDIwMCkKICAgICAgICAgICAgaWYgKGRpc3BsYXlOYW1lLmlzTm90QmxhbmsoKSkgZGF0YVsiZGlzcGxheU5hbWUiXSA9IGRpc3BsYXlOYW1lLnRyaW0oKS50YWtlKDgwKQogICAgICAgICAgICBpZiAoZ3Vlc3ROYW1lLmlzTm90QmxhbmsoKSkgZGF0YVsiZ3Vlc3ROYW1lIl0gPSBndWVzdE5hbWUudHJpbSgpLnRha2UoODApCiAgICAgICAgICAgIGlmIChndWVzdFRva2VuLmlzTm90QmxhbmsoKSkgZGF0YVsiZ3Vlc3RUb2tlbiJdID0gZ3Vlc3RUb2tlbi50cmltKCkKICAgICAgICAgICAgdGlja2V0UmVmLnNldChkYXRhKS5hd2FpdCgpCgogICAgICAgICAgICB2YWwgbGluZXMgPSB0cmFuc2NyaXB0LmZpbHRlciB7IGl0LnRleHQuaXNOb3RCbGFuaygpIH0KICAgICAgICAgICAgaWYgKGxpbmVzLmlzTm90RW1wdHkoKSkgewogICAgICAgICAgICAgICAgdmFsIGJhdGNoID0gZGIuYmF0Y2goKQogICAgICAgICAgICAgICAgdmFsIG5vd01zID0gU3lzdGVtLmN1cnJlbnRUaW1lTWlsbGlzKCkKICAgICAgICAgICAgICAgIGxpbmVzLmZvckVhY2hJbmRleGVkIHsgaW5kZXgsIGxpbmUgLT4KICAgICAgICAgICAgICAgICAgICB2YWwgbXNnUmVmID0gbWVzc2FnZXModGlja2V0UmVmLmlkKS5kb2N1bWVudCgpCiAgICAgICAgICAgICAgICAgICAgdmFsIG1zZ0RhdGEgPSBoYXNoTWFwT2Y8U3RyaW5nLCBBbnk+KAogICAgICAgICAgICAgICAgICAgICAgICAic2VuZGVyIiB0byBsaW5lLnNlbmRlciwKICAgICAgICAgICAgICAgICAgICAgICAgInRleHQiIHRvIGxpbmUudGV4dC50cmltKCkudGFrZSg0MDAwKSwKICAgICAgICAgICAgICAgICAgICAgICAgImNyZWF0ZWRBdCIgdG8gVGltZXN0YW1wKAogICAgICAgICAgICAgICAgICAgICAgICAgICAgRGF0ZShub3dNcyAtIChsaW5lcy5zaXplIC0gaW5kZXgpICogMTAwMEwpCiAgICAgICAgICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICAgICAgaWYgKGxpbmUuYXV0aG9yTmFtZS5pc05vdEJsYW5rKCkpIHsKICAgICAgICAgICAgICAgICAgICAgICAgbXNnRGF0YVsiYXV0aG9yTmFtZSJdID0gbGluZS5hdXRob3JOYW1lLnRyaW0oKS50YWtlKDgwKQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICBiYXRjaC5zZXQobXNnUmVmLCBtc2dEYXRhKQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgYmF0Y2guY29tbWl0KCkuYXdhaXQoKQogICAgICAgICAgICB9CiAgICAgICAgICAgIFJlc3VsdC5zdWNjZXNzKHRpY2tldFJlZi5pZCkKICAgICAgICB9IGNhdGNoIChlOiBDYW5jZWxsYXRpb25FeGNlcHRpb24pIHsKICAgICAgICAgICAgdGhyb3cgZQogICAgICAgIH0gY2F0Y2ggKGU6IEV4Y2VwdGlvbikgewogICAgICAgICAgICBoYW5kbGVGaXJlc3RvcmVFcnJvcihlLCBPcGVyYXRpb25UeXBlLkNSRUFURSwgInN1cHBvcnRUaWNrZXRzIikKICAgICAgICAgICAgUmVzdWx0LmZhaWx1cmUoZSkKICAgICAgICB9CiAgICB9CgogICAgLyoqCiAgICAgKiBBcHBlbmRzIG9uZSBtZXNzYWdlIHRvIGEgdGlja2V0IHRocmVhZCBhbmQgYnVtcHMgdGhlIHRpY2tldCdzCiAgICAgKiBsYXN0TWVzc2FnZUF0L3VwZGF0ZWRBdCAodGhlIG9ubHkgZmllbGRzIHRoZSBvd25lciB1cGRhdGUgcnVsZQogICAgICogYWxsb3dzIGEgbm9uLXN0YWZmIHdyaXRlciB0byB0b3VjaCkuCiAgICAgKi8KICAgIHN1c3BlbmQgZnVuIHBvc3RNZXNzYWdlKAogICAgICAgIHRpY2tldElkOiBTdHJpbmcsCiAgICAgICAgc2VuZGVyOiBTdHJpbmcsCiAgICAgICAgdGV4dDogU3RyaW5nLAogICAgICAgIGF1dGhvck5hbWU6IFN0cmluZwogICAgKTogUmVzdWx0PFVuaXQ+IHsKICAgICAgICB2YWwgY2xlYW4gPSB0ZXh0LnRyaW0oKQogICAgICAgIGlmICh0aWNrZXRJZC5pc0JsYW5rKCkgfHwgY2xlYW4uaXNCbGFuaygpKSB7CiAgICAgICAgICAgIHJldHVybiBSZXN1bHQuZmFpbHVyZShJbGxlZ2FsQXJndW1lbnRFeGNlcHRpb24oIkVtcHR5IHN1cHBvcnQgbWVzc2FnZSIpKQogICAgICAgIH0KICAgICAgICByZXR1cm4gdHJ5IHsKICAgICAgICAgICAgdmFsIGJhdGNoID0gZGIuYmF0Y2goKQogICAgICAgICAgICB2YWwgbXNnUmVmID0gbWVzc2FnZXModGlja2V0SWQpLmRvY3VtZW50KCkKICAgICAgICAgICAgdmFsIG1zZ0RhdGEgPSBoYXNoTWFwT2Y8U3RyaW5nLCBBbnk+KAogICAgICAgICAgICAgICAgInNlbmRlciIgdG8gc2VuZGVyLAogICAgICAgICAgICAgICAgInRleHQiIHRvIGNsZWFuLnRha2UoNDAwMCksCiAgICAgICAgICAgICAgICAiY3JlYXRlZEF0IiB0byBGaWVsZFZhbHVlLnNlcnZlclRpbWVzdGFtcCgpCiAgICAgICAgICAgICkKICAgICAgICAgICAgaWYgKGF1dGhvck5hbWUuaXNOb3RCbGFuaygpKSB7CiAgICAgICAgICAgICAgICBtc2dEYXRhWyJhdXRob3JOYW1lIl0gPSBhdXRob3JOYW1lLnRyaW0oKS50YWtlKDgwKQogICAgICAgICAgICB9CiAgICAgICAgICAgIGJhdGNoLnNldChtc2dSZWYsIG1zZ0RhdGEpCiAgICAgICAgICAgIGJhdGNoLnVwZGF0ZSgKICAgICAgICAgICAgICAgIHRpY2tldHMoKS5kb2N1bWVudCh0aWNrZXRJZCksCiAgICAgICAgICAgICAgICBtYXBPZigKICAgICAgICAgICAgICAgICAgICAibGFzdE1lc3NhZ2VBdCIgdG8gRmllbGRWYWx1ZS5zZXJ2ZXJUaW1lc3RhbXAoKSwKICAgICAgICAgICAgICAgICAgICAidXBkYXRlZEF0IiB0byBGaWVsZFZhbHVlLnNlcnZlclRpbWVzdGFtcCgpCiAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICkKICAgICAgICAgICAgYmF0Y2guY29tbWl0KCkuYXdhaXQoKQogICAgICAgICAgICBSZXN1bHQuc3VjY2VzcyhVbml0KQogICAgICAgIH0gY2F0Y2ggKGU6IENhbmNlbGxhdGlvbkV4Y2VwdGlvbikgewogICAgICAgICAgICB0aHJvdyBlCiAgICAgICAgfSBjYXRjaCAoZTogRXhjZXB0aW9uKSB7CiAgICAgICAgICAgIGhhbmRsZUZpcmVzdG9yZUVycm9yKGUsIE9wZXJhdGlvblR5cGUuQ1JFQVRFLCAic3VwcG9ydFRpY2tldHMvJHRpY2tldElkL21lc3NhZ2VzIikKICAgICAgICAgICAgUmVzdWx0LmZhaWx1cmUoZSkKICAgICAgICB9CiAgICB9CgogICAgLyoqCiAgICAgKiBMaWdodHdlaWdodCBsaXZlIGNvbm5lY3Rpdml0eSBwcm9iZSBmb3IgdGhlIGJvdCdzICJUZXN0IGNvbm5lY3Rpb24iCiAgICAgKiBhY3Rpb246IGZvcmNlcyBhIFNFUlZFUiByZWFkIG9mIHRoZSBndWVzdC1yZWFkYWJsZQogICAgICogYXBwU2V0dGluZ3MvbW9iaWxlIGRvYyAoU291cmNlLlNFUlZFUiBieXBhc3NlcyB0aGUgbG9jYWwgY2FjaGUsIHNvCiAgICAgKiBhIHN1Y2Nlc3MgcmVhbGx5IG1lYW5zIEZpcmVzdG9yZSB3YXMgcmVhY2hlZCkuIFJldHVybnMgdGhlCiAgICAgKiByb3VuZC10cmlwIHRpbWUgaW4gbWlsbGlzZWNvbmRzLgogICAgICovCiAgICBzdXNwZW5kIGZ1biB0ZXN0Q29ubmVjdGlvbigpOiBSZXN1bHQ8TG9uZz4gewogICAgICAgIHJldHVybiB0cnkgewogICAgICAgICAgICB2YWwgc3RhcnRlZCA9IFN5c3RlbS5uYW5vVGltZSgpCiAgICAgICAgICAgIGRiLmNvbGxlY3Rpb24oImFwcFNldHRpbmdzIikuZG9jdW1lbnQoIm1vYmlsZSIpLmdldChTb3VyY2UuU0VSVkVSKS5hd2FpdCgpCiAgICAgICAgICAgIHZhbCBlbGFwc2VkTXMgPSAoU3lzdGVtLm5hbm9UaW1lKCkgLSBzdGFydGVkKSAvIDFfMDAwXzAwMEwKICAgICAgICAgICAgUmVzdWx0LnN1Y2Nlc3MoZWxhcHNlZE1zKQogICAgICAgIH0gY2F0Y2ggKGU6IENhbmNlbGxhdGlvbkV4Y2VwdGlvbikgewogICAgICAgICAgICB0aHJvdyBlCiAgICAgICAgfSBjYXRjaCAoZTogRXhjZXB0aW9uKSB7CiAgICAgICAgICAgIGhhbmRsZUZpcmVzdG9yZUVycm9yKGUsIE9wZXJhdGlvblR5cGUuR0VULCAiYXBwU2V0dGluZ3MvbW9iaWxlIikKICAgICAgICAgICAgUmVzdWx0LmZhaWx1cmUoZSkKICAgICAgICB9CiAgICB9CgogICAgLyoqCiAgICAgKiBSZWFkcyB0aGUgQUkgYnJhaW4ncyBydW50aW1lIGNvbmZpZyBmcm9tIGFwcFNldHRpbmdzL3N1cHBvcnRDb25maWcKICAgICAqICh7IGFpRW5hYmxlZCwgZ2VtaW5pQXBpS2V5LCBnZW1pbmlNb2RlbCB9KS4gUmV0dXJucyBudWxsIHdoZW4gdGhlCiAgICAgKiBkb2MgaXMgbWlzc2luZyBvciB0aGUgcmVhZCBmYWlscyDigJQgdGhlIGNhbGxlciB0cmVhdHMgZXZlcnkgbnVsbCAvCiAgICAgKiBkaXNhYmxlZCAvIGtleWxlc3MgcmVzdWx0IHRoZSBzYW1lIHdheTogcHJlcGFyZWQgYW5zd2VycyBvbmx5LAogICAgICogc2lsZW50bHkuCiAgICAgKi8KICAgIHN1c3BlbmQgZnVuIGdldFN1cHBvcnRBaUNvbmZpZygpOiBTdXBwb3J0QWlDb25maWc/IHsKICAgICAgICByZXR1cm4gdHJ5IHsKICAgICAgICAgICAgdmFsIHNuYXAgPSBkYi5jb2xsZWN0aW9uKCJhcHBTZXR0aW5ncyIpLmRvY3VtZW50KCJzdXBwb3J0Q29uZmlnIikuZ2V0KCkuYXdhaXQoKQogICAgICAgICAgICBpZiAoIXNuYXAuZXhpc3RzKCkpIHJldHVybiBudWxsCiAgICAgICAgICAgIFN1cHBvcnRBaUNvbmZpZygKICAgICAgICAgICAgICAgIGVuYWJsZWQgPSBzbmFwLmdldEJvb2xlYW4oImFpRW5hYmxlZCIpID86IGZhbHNlLAogICAgICAgICAgICAgICAgYXBpS2V5ID0gc25hcC5nZXRTdHJpbmcoImdlbWluaUFwaUtleSIpPy50cmltKCkub3JFbXB0eSgpLAogICAgICAgICAgICAgICAgbW9kZWwgPSBzbmFwLmdldFN0cmluZygiZ2VtaW5pTW9kZWwiKT8udHJpbSgpCiAgICAgICAgICAgICAgICAgICAgPy50YWtlSWYgeyBpdC5pc05vdEJsYW5rKCkgfQogICAgICAgICAgICAgICAgICAgID86IEdlbWluaVN1cHBvcnRCcmFpbi5ERUZBVUxUX01PREVMCiAgICAgICAgICAgICkKICAgICAgICB9IGNhdGNoIChlOiBDYW5jZWxsYXRpb25FeGNlcHRpb24pIHsKICAgICAgICAgICAgdGhyb3cgZQogICAgICAgIH0gY2F0Y2ggKGU6IEV4Y2VwdGlvbikgewogICAgICAgICAgICBoYW5kbGVGaXJlc3RvcmVFcnJvcihlLCBPcGVyYXRpb25UeXBlLkdFVCwgImFwcFNldHRpbmdzL3N1cHBvcnRDb25maWciKQogICAgICAgICAgICBudWxsCiAgICAgICAgfQogICAgfQoKICAgIGNvbXBhbmlvbiBvYmplY3QgewogICAgICAgIC8qKiBTZW5kZXIgZ3VhcmQga2VwdCBuZXh0IHRvIHRoZSB3cml0ZXMgdGhhdCB1c2UgaXQuICovCiAgICAgICAgdmFsIFdSSVRBQkxFX1NFTkRFUlMgPSBzZXRPZihTdXBwb3J0U2VuZGVycy5VU0VSLCBTdXBwb3J0U2VuZGVycy5CT1QpCiAgICB9Cn0K
+package io.github.dipu69_star.kairox.data.remote
+
+import io.github.dipu69_star.kairox.data.model.SupportMessage
+import io.github.dipu69_star.kairox.data.model.SupportSenders
+import io.github.dipu69_star.kairox.data.model.SupportTicket
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Source
+import com.google.firebase.firestore.snapshots
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.tasks.await
+import java.util.Date
+
+/** One chat line handed to [SupportRepository.createTicket] as the transcript. */
+data class SupportTranscriptLine(
+    val sender: String,
+    val text: String,
+    val authorName: String = ""
+)
+
+/**
+ * Human-support tickets (rules v13): supportTickets/{id} plus its
+ * messages subcollection. Written by the in-app "Need Help" assistant
+ * when the bot cannot solve a problem; staff answer from the admin
+ * panel's Support tab.
+ *
+ * Identity model (mirrors the rules): a signed-in user's tickets carry
+ * their uid and are listed with a userId query. Guests have no auth, so
+ * their tickets carry userId "guest" + a device-generated guestToken;
+ * the app stores the created ticket ids in DataStore and reads each
+ * ticket back by direct document get — the rules deliberately allow
+ * get (never list) for guest tickets so they cannot be enumerated.
+ *
+ * Optional fields are OMITTED when blank, never written empty: the
+ * rules validators reject a present-but-invalid guestName/guestToken,
+ * the same contract createPost follows for attached-anime fields.
+ */
+class SupportRepository(
+    private val db: FirebaseFirestore
+) {
+
+    private fun tickets() = db.collection("supportTickets")
+
+    private fun messages(ticketId: String) =
+        tickets().document(ticketId).collection("messages")
+
+    // ------------------------------------------------------------ reading
+
+    /** A signed-in user's tickets, newest activity first (max 50). */
+    fun observeUserTickets(uid: String): Flow<List<SupportTicket>> = flow {
+        if (uid.isBlank()) {
+            emit(emptyList())
+            return@flow
+        }
+        emitAll(
+            tickets()
+                .whereEqualTo("userId", uid)
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        SupportTicket::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedByDescending { ticketSortKey(it) }.take(50)
+                }
+                .catch { error ->
+                    if (error is CancellationException) throw error
+                    emit(emptyList())
+                }
+        )
+    }
+
+    /** One guest ticket by direct get (live). Emits null once/if it vanishes. */
+    fun observeGuestTicket(ticketId: String): Flow<SupportTicket?> = flow {
+        if (ticketId.isBlank()) {
+            emit(null)
+            return@flow
+        }
+        emitAll(
+            tickets().document(ticketId)
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObject(
+                        SupportTicket::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    )
+                }
+                .catch { error ->
+                    if (error is CancellationException) throw error
+                    emit(null)
+                }
+        )
+    }
+
+    /** All of a guest's locally-known tickets, newest activity first. */
+    fun observeGuestTickets(ticketIds: List<String>): Flow<List<SupportTicket>> {
+        val ids = ticketIds.filter { it.isNotBlank() }.distinct()
+        if (ids.isEmpty()) return flowOf(emptyList())
+        return combine(ids.map { observeGuestTicket(it) }) { snapshots ->
+            snapshots.filterNotNull()
+                .sortedByDescending { ticketSortKey(it) }
+                .take(50)
+        }
+    }
+
+    /** The full thread of one ticket, oldest first. */
+    fun observeMessages(ticketId: String): Flow<List<SupportMessage>> = flow {
+        if (ticketId.isBlank()) {
+            emit(emptyList())
+            return@flow
+        }
+        emitAll(
+            messages(ticketId)
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        SupportMessage::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedWith(
+                        compareBy(
+                            { it.createdAt?.seconds ?: 0L },
+                            { it.createdAt?.nanoseconds ?: 0 }
+                        )
+                    )
+                }
+                .catch { error ->
+                    if (error is CancellationException) throw error
+                    emit(emptyList())
+                }
+        )
+    }
+
+    private fun ticketSortKey(ticket: SupportTicket): Long =
+        (ticket.lastMessageAt ?: ticket.createdAt)?.seconds ?: 0L
+
+    // ------------------------------------------------------------ writing
+
+    /**
+     * Creates a ticket and seeds its thread with the bot conversation
+     * [transcript]. The ticket document is written first (awaited) so
+     * the messages' rules parent-get always sees it; the transcript
+     * lines are then batch-written with client timestamps staggered a
+     * second apart into the recent past, which keeps their order stable
+     * under the client-side createdAt sort while staying <= request.time
+     * as the rules require. Returns the new ticket id.
+     */
+    suspend fun createTicket(
+        userId: String,
+        userEmail: String,
+        displayName: String,
+        guestName: String,
+        guestToken: String,
+        summary: String,
+        details: String,
+        diagnostics: Map<String, String>,
+        transcript: List<SupportTranscriptLine>
+    ): Result<String> {
+        return try {
+            val ticketRef = tickets().document()
+            val data = hashMapOf<String, Any>(
+                "userId" to userId,
+                "summary" to summary.trim().take(200),
+                "details" to details.trim().take(4000),
+                "diagnostics" to diagnostics,
+                "status" to "open",
+                "createdAt" to FieldValue.serverTimestamp(),
+                "updatedAt" to FieldValue.serverTimestamp(),
+                "lastMessageAt" to FieldValue.serverTimestamp()
+            )
+            if (userEmail.isNotBlank()) data["userEmail"] = userEmail.trim().take(200)
+            if (displayName.isNotBlank()) data["displayName"] = displayName.trim().take(80)
+            if (guestName.isNotBlank()) data["guestName"] = guestName.trim().take(80)
+            if (guestToken.isNotBlank()) data["guestToken"] = guestToken.trim()
+            ticketRef.set(data).await()
+
+            val lines = transcript.filter { it.text.isNotBlank() }
+            if (lines.isNotEmpty()) {
+                val batch = db.batch()
+                val nowMs = System.currentTimeMillis()
+                lines.forEachIndexed { index, line ->
+                    val msgRef = messages(ticketRef.id).document()
+                    val msgData = hashMapOf<String, Any>(
+                        "sender" to line.sender,
+                        "text" to line.text.trim().take(4000),
+                        "createdAt" to Timestamp(
+                            Date(nowMs - (lines.size - index) * 1000L)
+                        )
+                    )
+                    if (line.authorName.isNotBlank()) {
+                        msgData["authorName"] = line.authorName.trim().take(80)
+                    }
+                    batch.set(msgRef, msgData)
+                }
+                batch.commit().await()
+            }
+            Result.success(ticketRef.id)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, "supportTickets")
+            Result.failure(e)
+        }
+    }
+
+    /**
+     * Appends one message to a ticket thread and bumps the ticket's
+     * lastMessageAt/updatedAt (the only fields the owner update rule
+     * allows a non-staff writer to touch).
+     */
+    suspend fun postMessage(
+        ticketId: String,
+        sender: String,
+        text: String,
+        authorName: String
+    ): Result<Unit> {
+        val clean = text.trim()
+        if (ticketId.isBlank() || clean.isBlank()) {
+            return Result.failure(IllegalArgumentException("Empty support message"))
+        }
+        return try {
+            val batch = db.batch()
+            val msgRef = messages(ticketId).document()
+            val msgData = hashMapOf<String, Any>(
+                "sender" to sender,
+                "text" to clean.take(4000),
+                "createdAt" to FieldValue.serverTimestamp()
+            )
+            if (authorName.isNotBlank()) {
+                msgData["authorName"] = authorName.trim().take(80)
+            }
+            batch.set(msgRef, msgData)
+            batch.update(
+                tickets().document(ticketId),
+                mapOf(
+                    "lastMessageAt" to FieldValue.serverTimestamp(),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            )
+            batch.commit().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, "supportTickets/$ticketId/messages")
+            Result.failure(e)
+        }
+    }
+
+    /**
+     * Lightweight live connectivity probe for the bot's "Test connection"
+     * action: forces a SERVER read of the guest-readable
+     * appSettings/mobile doc (Source.SERVER bypasses the local cache, so
+     * a success really means Firestore was reached). Returns the
+     * round-trip time in milliseconds.
+     */
+    suspend fun testConnection(): Result<Long> {
+        return try {
+            val started = System.nanoTime()
+            db.collection("appSettings").document("mobile").get(Source.SERVER).await()
+            val elapsedMs = (System.nanoTime() - started) / 1_000_000L
+            Result.success(elapsedMs)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.GET, "appSettings/mobile")
+            Result.failure(e)
+        }
+    }
+
+    /**
+     * Reads the AI brain's runtime config from appSettings/supportConfig
+     * ({ aiEnabled, geminiApiKey, geminiModel }). Returns null when the
+     * doc is missing or the read fails — the caller treats every null /
+     * disabled / keyless result the same way: prepared answers only,
+     * silently.
+     */
+    suspend fun getSupportAiConfig(): SupportAiConfig? {
+        return try {
+            val snap = db.collection("appSettings").document("supportConfig").get().await()
+            if (!snap.exists()) return null
+            SupportAiConfig(
+                enabled = snap.getBoolean("aiEnabled") ?: false,
+                apiKey = snap.getString("geminiApiKey")?.trim().orEmpty(),
+                model = snap.getString("geminiModel")?.trim()
+                    ?.takeIf { it.isNotBlank() }
+                    ?: GeminiSupportBrain.DEFAULT_MODEL
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.GET, "appSettings/supportConfig")
+            null
+        }
+    }
+
+    companion object {
+        /** Sender guard kept next to the writes that use it. */
+        val WRITABLE_SENDERS = setOf(SupportSenders.USER, SupportSenders.BOT)
+    }
+}
