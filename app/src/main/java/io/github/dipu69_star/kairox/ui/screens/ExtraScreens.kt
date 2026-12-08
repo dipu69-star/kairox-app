@@ -222,10 +222,8 @@ fun EditProfileScreen(state: AppState, nav: Navigator) {
     var name by remember(profile?.userId) { mutableStateOf(profile?.displayName ?: "") }
     var bio by remember(profile?.userId) { mutableStateOf(profile?.bio ?: "") }
     var photoUrl by remember(profile?.userId) { mutableStateOf(profile?.photoUrl ?: "") }
-    var bannerUrl by remember(profile?.userId) { mutableStateOf(profile?.bannerUrl ?: "") }
     var accentKey by remember(profile?.userId) { mutableStateOf(profile?.accentKey ?: "") }
     var photoData by remember(profile?.userId) { mutableStateOf(profile?.photoData ?: "") }
-    var bannerData by remember(profile?.userId) { mutableStateOf(profile?.bannerData ?: "") }
     var message by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
 
@@ -234,14 +232,6 @@ fun EditProfileScreen(state: AppState, nav: Navigator) {
             when (val r = withContext(Dispatchers.IO) { encodeGalleryImage(context, uri, 512, 512, 160_000) }) {
                 is GalleryEncodeResult.Success -> { photoData = r.encoded; photoUrl = ""; message = "Photo ready — tap Save." }
                 is GalleryEncodeResult.Failure -> message = "Photo could not be used (${r.reason})."
-            }
-        }
-    }
-    val bannerPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) scope.launch {
-            when (val r = withContext(Dispatchers.IO) { encodeGalleryImage(context, uri, 1280, 720, 400_000) }) {
-                is GalleryEncodeResult.Success -> { bannerData = r.encoded; bannerUrl = ""; message = "Banner ready — tap Save." }
-                is GalleryEncodeResult.Failure -> message = "Banner could not be used (${r.reason})."
             }
         }
     }
@@ -268,25 +258,12 @@ fun EditProfileScreen(state: AppState, nav: Navigator) {
                             OutlinedButton(onClick = { photoData = ""; photoUrl = "" }) { Text("Remove") }
                         }
                     }
-                    Spacer(Modifier.height(12.dp))
-                    Text("Profile banner", style = MaterialTheme.typography.labelLarge)
-                    Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = {
-                            bannerPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        }) { Text("Pick from gallery") }
-                        if (bannerData.isNotBlank() || bannerUrl.isNotBlank()) {
-                            OutlinedButton(onClick = { bannerData = ""; bannerUrl = "" }) { Text("Remove") }
-                        }
-                    }
                     Spacer(Modifier.height(14.dp))
                     OutlinedTextField(name, { name = it }, label = { Text("Display name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(bio, { bio = it }, label = { Text("Bio") }, modifier = Modifier.fillMaxWidth().height(96.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(photoUrl, { photoUrl = it }, label = { Text("Photo URL (optional)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    Spacer(Modifier.height(10.dp))
-                    OutlinedTextField(bannerUrl, { bannerUrl = it }, label = { Text("Banner URL (optional)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(12.dp))
                     Text("Profile accent", style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
@@ -310,9 +287,14 @@ fun EditProfileScreen(state: AppState, nav: Navigator) {
                     Spacer(Modifier.height(16.dp))
                     Button(
                         onClick = {
-                            if (name.isBlank()) { message = "Display name cannot be empty."; return@Button }
+                            // Same validation (and wording) as the Register
+                            // screen: a too-short name gets a clear inline
+                            // message instead of a silent save failure.
+                            if (name.trim().length < 3) { message = "Display name must be at least 3 characters."; return@Button }
                             saving = true
-                            state.saveProfileDetails(name, bio, photoUrl, bannerUrl, accentKey, photoData, bannerData) { ok ->
+                            // No banner anymore: empty strings clear any
+                            // banner left over from older versions.
+                            state.saveProfileDetails(name, bio, photoUrl, "", accentKey, photoData, "") { ok ->
                                 saving = false
                                 if (ok) nav.pop() else message = "Could not save. Check your connection and try again."
                             }
