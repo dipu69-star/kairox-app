@@ -1,1 +1,51 @@
-cGFja2FnZSBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LmRhdGEub2ZmbGluZQoKaW1wb3J0IGFuZHJvaWQuYXBwLk5vdGlmaWNhdGlvbgppbXBvcnQgYW5kcm9pZHguYW5ub3RhdGlvbi5PcHRJbgppbXBvcnQgYW5kcm9pZHgubWVkaWEzLmNvbW1vbi51dGlsLlVuc3RhYmxlQXBpCmltcG9ydCBhbmRyb2lkeC5tZWRpYTMuZXhvcGxheWVyLm9mZmxpbmUuRG93bmxvYWQKaW1wb3J0IGFuZHJvaWR4Lm1lZGlhMy5leG9wbGF5ZXIub2ZmbGluZS5Eb3dubG9hZE1hbmFnZXIKaW1wb3J0IGFuZHJvaWR4Lm1lZGlhMy5leG9wbGF5ZXIub2ZmbGluZS5Eb3dubG9hZE5vdGlmaWNhdGlvbkhlbHBlcgppbXBvcnQgYW5kcm9pZHgubWVkaWEzLmV4b3BsYXllci5vZmZsaW5lLkRvd25sb2FkU2VydmljZQppbXBvcnQgYW5kcm9pZHgubWVkaWEzLmV4b3BsYXllci5zY2hlZHVsZXIuU2NoZWR1bGVyCmltcG9ydCBpby5naXRodWIuZGlwdTY5X3N0YXIua2Fpcm94LlIKCi8qKgogKiBGb3JlZ3JvdW5kIHNlcnZpY2UgdGhhdCBydW5zIE1lZGlhMyBlcGlzb2RlIGRvd25sb2FkcyB3aGlsZSB0aGUgYXBwIGlzIGluCiAqIHRoZSBiYWNrZ3JvdW5kLiBBbGwgc3RhdGUgbGl2ZXMgaW4gdGhlIHNoYXJlZCBbRG93bmxvYWRVdGlsXSBzaW5nbGV0b25zLCBzbwogKiB0aGUgVUkgYW5kIHRoaXMgc2VydmljZSBhbHdheXMgb2JzZXJ2ZSB0aGUgc2FtZSBEb3dubG9hZE1hbmFnZXIgYW5kIGNhY2hlLgogKi8KQE9wdEluKFVuc3RhYmxlQXBpOjpjbGFzcykKY2xhc3MgS2Fpcm94RG93bmxvYWRTZXJ2aWNlIDogRG93bmxvYWRTZXJ2aWNlKAogICAgRk9SRUdST1VORF9OT1RJRklDQVRJT05fSUQsCiAgICBERUZBVUxUX0ZPUkVHUk9VTkRfTk9USUZJQ0FUSU9OX1VQREFURV9JTlRFUlZBTCwKICAgIENIQU5ORUxfSUQsCiAgICBSLnN0cmluZy5kb3dubG9hZF9jaGFubmVsX25hbWUsCiAgICAwCikgewoKICAgIG92ZXJyaWRlIGZ1biBnZXREb3dubG9hZE1hbmFnZXIoKTogRG93bmxvYWRNYW5hZ2VyID0KICAgICAgICBEb3dubG9hZFV0aWwuZ2V0RG93bmxvYWRNYW5hZ2VyKHRoaXMpCgogICAgb3ZlcnJpZGUgZnVuIGdldFNjaGVkdWxlcigpOiBTY2hlZHVsZXI/ID0gbnVsbAoKICAgIG92ZXJyaWRlIGZ1biBnZXRGb3JlZ3JvdW5kTm90aWZpY2F0aW9uKAogICAgICAgIGRvd25sb2FkczogTXV0YWJsZUxpc3Q8RG93bmxvYWQ+LAogICAgICAgIG5vdE1ldFJlcXVpcmVtZW50czogSW50CiAgICApOiBOb3RpZmljYXRpb24gewogICAgICAgIHJldHVybiBEb3dubG9hZE5vdGlmaWNhdGlvbkhlbHBlcih0aGlzLCBDSEFOTkVMX0lEKQogICAgICAgICAgICAuYnVpbGRQcm9ncmVzc05vdGlmaWNhdGlvbigKICAgICAgICAgICAgICAgIHRoaXMsCiAgICAgICAgICAgICAgICBSLmRyYXdhYmxlLmljX25vdGlmaWNhdGlvbiwKICAgICAgICAgICAgICAgIG51bGwsCiAgICAgICAgICAgICAgICBnZXRTdHJpbmcoUi5zdHJpbmcuZG93bmxvYWRfY2hhbm5lbF9uYW1lKSwKICAgICAgICAgICAgICAgIGRvd25sb2FkcywKICAgICAgICAgICAgICAgIG5vdE1ldFJlcXVpcmVtZW50cwogICAgICAgICAgICApCiAgICB9CgogICAgY29tcGFuaW9uIG9iamVjdCB7CiAgICAgICAgY29uc3QgdmFsIENIQU5ORUxfSUQgPSAia2Fpcm94X2Rvd25sb2FkcyIKICAgICAgICBwcml2YXRlIGNvbnN0IHZhbCBGT1JFR1JPVU5EX05PVElGSUNBVElPTl9JRCA9IDEwMDEKICAgIH0KfQo=
+package io.github.dipu69_star.kairox.data.offline
+
+import android.app.Notification
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.offline.Download
+import androidx.media3.exoplayer.offline.DownloadManager
+import androidx.media3.exoplayer.offline.DownloadNotificationHelper
+import androidx.media3.exoplayer.offline.DownloadService
+import androidx.media3.exoplayer.scheduler.Scheduler
+import io.github.dipu69_star.kairox.R
+
+/**
+ * Foreground service that runs Media3 episode downloads while the app is in
+ * the background. All state lives in the shared [DownloadUtil] singletons, so
+ * the UI and this service always observe the same DownloadManager and cache.
+ */
+@OptIn(UnstableApi::class)
+class KairoxDownloadService : DownloadService(
+    FOREGROUND_NOTIFICATION_ID,
+    DEFAULT_FOREGROUND_NOTIFICATION_UPDATE_INTERVAL,
+    CHANNEL_ID,
+    R.string.download_channel_name,
+    0
+) {
+
+    override fun getDownloadManager(): DownloadManager =
+        DownloadUtil.getDownloadManager(this)
+
+    override fun getScheduler(): Scheduler? = null
+
+    override fun getForegroundNotification(
+        downloads: MutableList<Download>,
+        notMetRequirements: Int
+    ): Notification {
+        return DownloadNotificationHelper(this, CHANNEL_ID)
+            .buildProgressNotification(
+                this,
+                R.drawable.ic_notification,
+                null,
+                getString(R.string.download_channel_name),
+                downloads,
+                notMetRequirements
+            )
+    }
+
+    companion object {
+        const val CHANNEL_ID = "kairox_downloads"
+        private const val FOREGROUND_NOTIFICATION_ID = 1001
+    }
+}
