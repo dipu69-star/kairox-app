@@ -968,7 +968,11 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
             }
         }
         scope.launch {
-            catalogRepo.observePublishedAnime(600).catch { emit(emptyList()) }.collect { docs ->
+            // Full catalog, no cap: Search (and Home/Library) work off this
+            // in-memory list, so a capped load makes the rest of the catalog
+            // unfindable. One snapshot subscription per session; filtering
+            // per keystroke stays local and costs no extra reads.
+            catalogRepo.observePublishedAnime(null).catch { emit(emptyList()) }.collect { docs ->
                 catalogDocs = docs
                 catalog = docs.map { it.toUiAnime() }
                 catalogLoaded = true
