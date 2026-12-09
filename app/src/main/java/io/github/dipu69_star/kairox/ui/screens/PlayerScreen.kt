@@ -71,6 +71,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -78,9 +79,12 @@ import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
@@ -101,6 +105,36 @@ private fun fmt(ms: Long): String {
     if (ms <= 0) return "0:00"
     val s = ms / 1000
     return "%d:%02d".format(s / 60, s % 60)
+}
+
+/** Network-family errors (all ERROR_CODE_IO_* live in the 2xxx range). */
+private fun isNetworkPlaybackError(errorCode: Int): Boolean = errorCode / 1000 == 2
+
+/** Plain-words reason for a playback failure — never a stack trace. */
+private fun playbackErrorMessage(errorCode: Int): String = when (errorCode) {
+    PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
+    PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
+    PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
+    PlaybackException.ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE,
+    PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
+    PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND,
+    PlaybackException.ERROR_CODE_IO_NO_PERMISSION,
+    PlaybackException.ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED,
+    PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE ->
+        "Network problem — the stream couldn't be loaded. Check your connection and try again."
+    PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+    PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED,
+    PlaybackException.ERROR_CODE_DECODING_FAILED,
+    PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
+    PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED,
+    PlaybackException.ERROR_CODE_DECODING_RESOURCES_RECLAIMED ->
+        "This phone couldn't decode this video."
+    PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED,
+    PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED,
+    PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED,
+    PlaybackException.ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED ->
+        "This video's format isn't supported."
+    else -> "Something went wrong while playing this video."
 }
 
 private fun trackLanguageLabel(format: Format, fallback: String): String {
@@ -163,10 +197,26 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
     // the rebuilt player resumes THERE instead of jumping back to the
     // position the episode was originally opened at (playback.resumeMs).
     var pendingSeekMs by remember(episode.id) { mutableLongStateOf(-1L) }
+    // Incremented by the error overlay's Retry button; part of the player
+    // remember keys so a retry rebuilds the player from scratch.
+    var retryCount by remember(episode.id) { mutableIntStateOf(0) }
+    // User-visible playback failure (plain words) and buffering state,
+    // driven by the Player.Listener below.
+    var playerError by remember(episode.id) { mutableStateOf<String?>(null) }
+    var isBuffering by remember { mutableStateOf(true) }
 
-    val player = remember(episode.id, streamUrl) {
+    val player = remember(episode.id, streamUrl, retryCount) {
         val mediaSourceFactory = DefaultMediaSourceFactory(DownloadUtil.getCacheDataSourceFactory(context))
-        ExoPlayer.Builder(context).setMediaSourceFactory(mediaSourceFactory).build().apply {
+        // Decoder fallback: if the hardware decoder fails on a file (common
+        // with HEVC/MKV on low-end phones), retry with another decoder
+        // instead of killing playback outright.
+        val renderersFactory = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
+        // Light buffers: fast start, bounded memory for weak phones.
+        val loadControl = DefaultLoadControl.Builder()
+            .setBufferDurationsMs(10_000, 30_000, 1_500, 3_000)
+            .build()
+        ExoPlayer.Builder(context, renderersFactory).setMediaSourceFactory(mediaSourceFactory)
+            .setLoadControl(loadControl).build().apply {
             val itemBuilder = MediaItem.Builder().setUri(Uri.parse(streamUrl))
             if (playback.subtitles.isNotEmpty()) {
                 val subs = playback.subtitles.filter { it.url.isNotBlank() }.map { sub ->
@@ -192,6 +242,10 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
             val qualityHeight = playback.preferredQuality.filter { it.isDigit() }.toIntOrNull()
             if (qualityHeight != null) {
                 params = params.setMaxVideoSize(Int.MAX_VALUE, qualityHeight)
+            } else {
+                // "Auto" (or blank): cap at 720p so multi-variant streams
+                // don't hand a weak phone a heavier variant than it needs.
+                params = params.setMaxVideoSize(Int.MAX_VALUE, 720)
             }
             trackSelectionParameters = params.build()
             prepare()
@@ -218,9 +272,23 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
     var introSkipped by remember(episode.id) { mutableStateOf(false) }
 
     DisposableEffect(player) {
+        // One silent auto-retry per player instance for network hiccups
+        // (archive.org drops connections often); a second failure surfaces
+        // the error overlay instead of looping.
+        var autoRetried = false
         val listener = object : Player.Listener {
             override fun onPlaybackStateChanged(s: Int) {
                 if (s == Player.STATE_ENDED) ended = true
+                isBuffering = s == Player.STATE_BUFFERING
+                if (s == Player.STATE_READY) playerError = null
+            }
+            override fun onPlayerError(error: PlaybackException) {
+                if (isNetworkPlaybackError(error.errorCode) && !autoRetried) {
+                    autoRetried = true
+                    player.prepare()
+                } else {
+                    playerError = playbackErrorMessage(error.errorCode)
+                }
             }
             override fun onIsPlayingChanged(p: Boolean) { isPlaying = p }
             override fun onTracksChanged(tracks: Tracks) {
@@ -244,6 +312,7 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
             }
         }
         player.addListener(listener)
+        isBuffering = player.playbackState == Player.STATE_BUFFERING || player.playbackState == Player.STATE_IDLE
         onDispose {
             state.savePlaybackProgress(player.currentPosition, player.duration)
             player.removeListener(listener)
@@ -553,6 +622,32 @@ private fun PlayerContent(state: AppState, nav: Navigator, playback: PlaybackDat
                                 TextButton(onClick = { nav.pop() }) { Text("Back", color = Color.White) }
                             }
                         }
+                    }
+                }
+            }
+            // Buffering spinner: initial load and rebuffering, but never
+            // over the error overlay or the end screen.
+            if (isBuffering && playerError == null && !ended) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = Color.White)
+                }
+            }
+            // Playback failure: plain-words reason + Retry (rebuilds the
+            // player, resuming at the position where it failed).
+            if (playerError != null) {
+                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(24.dp)) {
+                        Text("Couldn't play this video.", color = Color.White,
+                            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(6.dp))
+                        Text(playerError!!, color = Color.White.copy(alpha = 0.8f),
+                            style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                        Spacer(Modifier.height(14.dp))
+                        Button(onClick = {
+                            pendingSeekMs = player.currentPosition
+                            playerError = null
+                            retryCount++
+                        }) { Text("Retry") }
                     }
                 }
             }
