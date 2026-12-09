@@ -23,6 +23,8 @@ val COMMUNITY_POST_TYPES: List<Pair<String, String>> = listOf(
 /** Post types whose content is built by a dedicated composer mode (not free text + one attachment). */
 val COMMUNITY_BUILDER_TYPES: Set<String> = setOf("poll", "matchup", "tier_list")
 
+/** Body length cap for comments — mirrors isValidComment in the rules (body 1..1000 chars). */
+const val COMMENT_BODY_MAX_CHARS = 1000
 /** One row of a tier-list post: parallel arrays (ids / titles / posters in the same order). */
 @Keep
 @IgnoreExtraProperties
