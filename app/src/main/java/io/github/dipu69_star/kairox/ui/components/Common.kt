@@ -234,6 +234,27 @@ fun AvatarCircle(name: String, size: Int = 40, online: Boolean? = null) {
     }
 }
 
+/**
+ * Author avatar for community content: the author's real profile photo
+ * when the stored authorPhotoUrl is an http(s) URL (Google sign-in photo
+ * or a profile photoUrl), otherwise the gradient-initial [AvatarCircle]
+ * every author row in the app already falls back to.
+ */
+@Composable
+fun AuthorAvatar(name: String, photoUrl: String, size: Int = 40) {
+    if (photoUrl.startsWith("http")) {
+        AsyncImage(
+            model = photoUrl,
+            contentDescription = name,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(size.dp).clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+        )
+    } else {
+        AvatarCircle(name, size)
+    }
+}
+
 @Composable
 fun SkeletonRow() {
     val transition = rememberInfiniteTransition(label = "sk")
