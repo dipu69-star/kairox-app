@@ -59,11 +59,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import io.github.dipu69_star.kairox.data.model.LEVEL_BADGES
 import io.github.dipu69_star.kairox.ui.AppState
 import io.github.dipu69_star.kairox.ui.components.AnimeRail
 import io.github.dipu69_star.kairox.ui.components.AvatarCircle
+import io.github.dipu69_star.kairox.ui.components.CappedAsyncImage
 import io.github.dipu69_star.kairox.ui.components.SectionHeader
 import io.github.dipu69_star.kairox.ui.components.decodeProfileImage
 import io.github.dipu69_star.kairox.ui.components.encodeGalleryImage
@@ -90,8 +90,9 @@ fun ProfileAvatar(state: AppState, size: Int, modifier: Modifier = Modifier) {
         when {
             bitmap != null -> Image(bitmap, state.userName, contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize().clip(CircleShape))
-            state.userPhotoUrl.isNotBlank() -> AsyncImage(state.userPhotoUrl, state.userName,
-                contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().clip(CircleShape))
+            state.userPhotoUrl.isNotBlank() -> CappedAsyncImage(state.userPhotoUrl, state.userName,
+                maxWidthPx = 256, maxHeightPx = 256,
+                modifier = Modifier.fillMaxSize().clip(CircleShape))
             else -> AvatarCircle(state.userName, size)
         }
     }
@@ -194,26 +195,31 @@ fun ProfileScreen(state: AppState, nav: Navigator) {
             Spacer(Modifier.height(14.dp))
             AnimeRail("Favourites", state.favourites.mapNotNull { state.animeById(it) }) { nav.push(Route.Detail(it.id)) }
         }
-        item {
-            SectionHeader("My Posts")
-            val myPosts = if (state.isSignedIn) state.posts.filter { it.authorId == state.uid } else emptyList()
-            if (myPosts.isEmpty()) {
+        // My Posts are real lazy items, not a forEach inside one item:
+        // the old shape composed EVERY post card at once the moment the
+        // section scrolled into view (one giant LazyColumn item), which
+        // janked — and on weak phones could OOM — Profile entry for
+        // anyone with a long post history.
+        item { SectionHeader("My Posts") }
+        val myPosts = if (state.isSignedIn) state.posts.filter { it.authorId == state.uid } else emptyList()
+        if (myPosts.isEmpty()) {
+            item {
                 Text(
                     if (state.isSignedIn) "You have not posted yet." else "Sign in to post in the community.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp)
                 )
             }
-            myPosts.forEach { p ->
-                Column(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
-                        .clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp)
-                        .clickable { nav.push(Route.Comments(p.id)) }
-                ) {
-                    Text(p.text, style = MaterialTheme.typography.bodyLarge)
-                    Text("▲ ${p.likes} · ${p.comments} comments · ${p.time}", style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+        }
+        items(myPosts, key = { it.id }) { p ->
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                    .clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp)
+                    .clickable { nav.push(Route.Comments(p.id)) }
+            ) {
+                Text(p.text, style = MaterialTheme.typography.bodyLarge)
+                Text("▲ ${p.likes} · ${p.comments} comments · ${p.time}", style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
