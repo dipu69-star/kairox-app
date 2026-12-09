@@ -125,6 +125,14 @@ fun DetailScreen(state: AppState, nav: Navigator, animeId: String) {
     // button must say so plainly instead of sitting greyed and silent.
     val noEpisodes = !episodesLoading && firstEpisode == null && continueEntry == null &&
         (if (allEpisodes.isNotEmpty()) allEpisodes.size else anime.episodes) == 0
+    // Remembered like the Home rails: full-catalog filters, recomputed
+    // only when the catalog or this title changes — not per recomposition.
+    val relatedRail = remember(state.catalog, animeId, anime.genres) {
+        state.catalog.filter { it.id != animeId && it.genres.any { g -> g in anime.genres } }.take(8)
+    }
+    val recommendedRail = remember(state.catalog, animeId) {
+        state.catalog.filter { it.id != animeId && it.rating >= 8.0 }.take(8)
+    }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
@@ -335,12 +343,12 @@ fun DetailScreen(state: AppState, nav: Navigator, animeId: String) {
         }
         item {
             Spacer(Modifier.height(16.dp))
-            AnimeRail("Related Anime", state.catalog.filter { it.id != animeId && it.genres.any { g -> g in anime.genres } }.take(8)) {
+            AnimeRail("Related Anime", relatedRail) {
                 nav.push(Route.Detail(it.id))
             }
         }
         item {
-            AnimeRail("Recommended", state.catalog.filter { it.id != animeId && it.rating >= 8.0 }.take(8)) {
+            AnimeRail("Recommended", recommendedRail) {
                 nav.push(Route.Detail(it.id))
             }
         }
