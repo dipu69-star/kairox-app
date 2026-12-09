@@ -28,14 +28,25 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Comment
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Feedback
+import androidx.compose.material.icons.filled.Feed
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Gif
 import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.filled.Leaderboard
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Poll
+import androidx.compose.material.icons.filled.Recommend
+import androidx.compose.material.icons.filled.SportsMma
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
@@ -59,17 +70,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import io.github.dipu69_star.kairox.data.Post
+import io.github.dipu69_star.kairox.data.relTime
 import io.github.dipu69_star.kairox.data.model.COMMUNITY_BUILDER_TYPES
+import io.github.dipu69_star.kairox.data.model.COMMENT_BODY_MAX_CHARS
 import io.github.dipu69_star.kairox.data.model.COMMUNITY_POST_TYPES
 import io.github.dipu69_star.kairox.data.model.TierRow
 import io.github.dipu69_star.kairox.data.model.communityPostTypeLabel
 import io.github.dipu69_star.kairox.ui.AppState
+import io.github.dipu69_star.kairox.ui.components.AuthorAvatar
 import io.github.dipu69_star.kairox.ui.components.AvatarCircle
 import io.github.dipu69_star.kairox.ui.components.PosterArt
 import io.github.dipu69_star.kairox.ui.navigation.Navigator
@@ -134,6 +149,60 @@ fun CommunityScreen(state: AppState, nav: Navigator) {
     }
 }
 
+/**
+ * Per-type visual identity for post cards: one accent colour and one
+ * glyph per post type (the exact type strings from COMMUNITY_POST_TYPES).
+ * The accent is used as a tinted badge — sky blue stays the app's
+ * primary; these only flavour the badge so a question reads differently
+ * from a poll at a glance, in feed and detail alike.
+ */
+fun postTypeAccent(type: String): Color = when (type) {
+    "question" -> Color(0xFF8B5CF6)
+    "discussion" -> Color(0xFF14B8A6)
+    "suggestion" -> Color(0xFFF59E0B)
+    "feedback" -> Color(0xFFF43F5E)
+    "seasonal" -> Color(0xFFF97316)
+    "recommend" -> Color(0xFF22C55E)
+    "poll" -> Color(0xFF6366F1)
+    "matchup" -> Color(0xFFEF4444)
+    "tier_list" -> Color(0xFFA855F7)
+    else -> Color(0xFF38BDF8) // general — the theme's sky blue
+}
+
+fun postTypeIcon(type: String): ImageVector = when (type) {
+    "question" -> Icons.Filled.HelpOutline
+    "discussion" -> Icons.Filled.Forum
+    "suggestion" -> Icons.Filled.Lightbulb
+    "feedback" -> Icons.Filled.Feedback
+    "seasonal" -> Icons.Filled.WbSunny
+    "recommend" -> Icons.Filled.Recommend
+    "poll" -> Icons.Filled.Poll
+    "matchup" -> Icons.Filled.SportsMma
+    "tier_list" -> Icons.Filled.Leaderboard
+    else -> Icons.Filled.Feed // general
+}
+
+/** The pill badge that carries a post's type identity. */
+@Composable
+fun TypeBadge(type: String) {
+    val accent = postTypeAccent(type)
+    Row(
+        Modifier.clip(RoundedCornerShape(10.dp))
+            .background(accent.copy(alpha = 0.16f))
+            .padding(horizontal = 7.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(postTypeIcon(type), null, tint = accent, modifier = Modifier.size(13.dp))
+        Spacer(Modifier.width(4.dp))
+        Text(
+            communityPostTypeLabel(type),
+            style = MaterialTheme.typography.labelSmall,
+            color = accent,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
 @Composable
 private fun PostCard(state: AppState, nav: Navigator, post: Post) {
     var menu by remember { mutableStateOf(false) }
@@ -148,16 +217,21 @@ private fun PostCard(state: AppState, nav: Navigator, post: Post) {
             .padding(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AvatarCircle(post.author, 38)
+            AuthorAvatar(post.author, post.authorPhotoUrl, 38)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(post.author, style = MaterialTheme.typography.labelLarge)
-                Text(
-                    post.time +
-                        (if (post.type != "general") " · " + communityPostTypeLabel(post.type) else "") +
-                        (if (post.pinned) " · 📌 Pinned" else ""),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TypeBadge(post.type)
+                    if (post.time.isNotBlank()) {
+                        Text("  ·  ${post.time}", style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (post.pinned) {
+                        Text("  ·  📌 Pinned", style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
             }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "More") }
@@ -302,7 +376,51 @@ fun CommentsScreen(state: AppState, nav: Navigator, postId: String) {
     val post = state.posts.firstOrNull { it.id == postId }
     var draft by remember { mutableStateOf("") }
     var replyTo by remember { mutableStateOf<io.github.dipu69_star.kairox.data.model.PostComment?>(null) }
-    val topLevel = state.postComments.filter { it.parentId.isBlank() }
+    var sort by remember { mutableStateOf("Newest") }
+    val all = state.postComments
+    // One level of threading. A comment renders as a top-level row when
+    // it has no parent OR its parent is gone (deleted comments no longer
+    // cascade, so their replies survive and surface here instead of
+    // vanishing). Replies always sit under their top-level parent in
+    // chronological order; the sort only reorders the top level.
+    val flattened = remember(all, sort) {
+        val byId = all.associateBy { it.id }
+        val tops = all.filter { it.parentId.isBlank() || it.parentId !in byId }
+        val claimed = mutableSetOf<String>()
+        val threads = tops.map { top ->
+            val replies = all.filter { it.parentId == top.id }
+                .sortedWith(compareBy({ it.createdAt?.seconds ?: 0L }, { it.createdAt?.nanoseconds ?: 0 }))
+            claimed.addAll(replies.map { it.id })
+            top to replies
+        }
+        // Legacy rows whose parentId points at a reply (written by the
+        // old reply-to-reply bug) are claimed by nobody — surface them
+        // as top-level rows too rather than dropping them.
+        val topIds = tops.map { it.id }.toSet()
+        val strays = all.filter { it.id !in claimed && it.id !in topIds }
+        val orderedTops = (threads.map { it.first } + strays).let { list ->
+            when (sort) {
+                "Oldest" -> list.sortedWith(
+                    compareBy({ it.createdAt?.seconds ?: 0L }, { it.createdAt?.nanoseconds ?: 0 })
+                )
+                "Top" -> list.sortedWith(
+                    compareByDescending<io.github.dipu69_star.kairox.data.model.PostComment> { it.likeCount }
+                        .thenByDescending { it.createdAt?.seconds ?: 0L }
+                )
+                else -> list.sortedWith(
+                    compareByDescending<io.github.dipu69_star.kairox.data.model.PostComment> { it.createdAt?.seconds ?: 0L }
+                        .thenByDescending { it.createdAt?.nanoseconds ?: 0 }
+                )
+            }
+        }
+        val repliesByTop = threads.toMap()
+        orderedTops.flatMap { top ->
+            listOf(top to 0) + (repliesByTop[top].orEmpty()).map { it to 1 }
+        }
+    }
+    val replyCounts = remember(all) {
+        all.filter { it.parentId.isNotBlank() }.groupingBy { it.parentId }.eachCount()
+    }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { nav.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
@@ -310,22 +428,68 @@ fun CommentsScreen(state: AppState, nav: Navigator, postId: String) {
         }
         if (post != null) {
             Column(Modifier.padding(horizontal = 16.dp)) {
-                Text(post.author, style = MaterialTheme.typography.labelLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    AuthorAvatar(post.author, post.authorPhotoUrl, 38)
+                    Spacer(Modifier.width(10.dp))
+                    Column {
+                        Text(post.author, style = MaterialTheme.typography.labelLarge)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            TypeBadge(post.type)
+                            if (post.time.isNotBlank()) {
+                                Text("  ·  ${post.time}", style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
                 Text(post.text, style = MaterialTheme.typography.bodyLarge)
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(10.dp))
         }
-        val flattened = remember(state.postComments) {
-            topLevel.flatMap { top ->
-                listOf(top to 0) + state.postComments.filter { it.parentId == top.id }.map { it to 1 }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("${all.size} ${if (all.size == 1) "comment" else "comments"}",
+                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f))
+            listOf("Newest", "Oldest", "Top").forEach { s ->
+                Box(
+                    Modifier.padding(start = 6.dp).clip(RoundedCornerShape(16.dp))
+                        .background(if (sort == s) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                        .clickable { sort = s }.padding(horizontal = 11.dp, vertical = 5.dp)
+                ) {
+                    Text(s, color = if (sort == s) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.labelMedium)
+                }
             }
         }
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp)) {
-            items(flattened, key = { it.first.id }) { (comment, depth) ->
-                CommentRow(state, comment, depth = depth, onReply = { replyTo = comment })
+            if (state.postCommentsLoading) {
+                item {
+                    Column(
+                        Modifier.fillMaxWidth().padding(vertical = 32.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        CircularProgressIndicator(Modifier.size(28.dp))
+                        Spacer(Modifier.height(10.dp))
+                        Text("Loading comments…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            } else if (flattened.isEmpty()) {
+                item {
+                    Text("No comments yet — be the first to start the conversation.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 12.dp))
+                }
             }
-            if (topLevel.isEmpty()) {
-                item { Text("No comments yet.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            items(flattened, key = { it.first.id }) { (comment, depth) ->
+                CommentRow(
+                    state, comment, depth = depth,
+                    replyCount = if (depth == 0) replyCounts[comment.id] ?: 0 else 0,
+                    onReply = { replyTo = comment }
+                )
             }
         }
         if (!state.isSignedIn) {
@@ -342,14 +506,27 @@ fun CommentsScreen(state: AppState, nav: Navigator, postId: String) {
                 Modifier.fillMaxWidth().padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedTextField(draft, { draft = it }, placeholder = { Text("Add a comment…") },
-                    modifier = Modifier.weight(1f), singleLine = true)
-                IconButton(onClick = {
-                    if (draft.isNotBlank()) {
-                        state.addComment(draft, replyTo?.id)
-                        draft = ""; replyTo = null
-                    }
-                }) {
+                OutlinedTextField(
+                    draft, { draft = it.take(COMMENT_BODY_MAX_CHARS) },
+                    placeholder = { Text(if (replyTo != null) "Write a reply…" else "Add a comment…") },
+                    modifier = Modifier.weight(1f), maxLines = 4,
+                    supportingText = if (draft.length >= COMMENT_BODY_MAX_CHARS - 100) {
+                        { Text("${draft.length}/$COMMENT_BODY_MAX_CHARS") }
+                    } else null
+                )
+                IconButton(
+                    onClick = {
+                        if (draft.isNotBlank()) {
+                            // Replies always attach to the TOP-LEVEL
+                            // comment (one level only): replying to a
+                            // reply reuses that reply's parentId.
+                            val target = replyTo
+                            state.addComment(draft, target?.let { it.parentId.ifBlank { it.id } })
+                            draft = ""; replyTo = null
+                        }
+                    },
+                    enabled = draft.isNotBlank()
+                ) {
                     Icon(Icons.AutoMirrored.Filled.Send, "Send comment")
                 }
             }
@@ -362,14 +539,22 @@ private fun CommentRow(
     state: AppState,
     comment: io.github.dipu69_star.kairox.data.model.PostComment,
     depth: Int,
+    replyCount: Int = 0,
     onReply: () -> Unit,
 ) {
     val liked = state.likedCommentIds.contains(comment.id)
     Row(Modifier.fillMaxWidth().padding(start = (depth * 28).dp, top = 6.dp, bottom = 6.dp)) {
-        AvatarCircle(comment.authorName.ifBlank { "Fan" }, 32)
+        AuthorAvatar(comment.authorName.ifBlank { "Fan" }, comment.authorPhotoUrl, 32)
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(comment.authorName.ifBlank { "Anime Fan" }, style = MaterialTheme.typography.labelLarge)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(comment.authorName.ifBlank { "Anime Fan" }, style = MaterialTheme.typography.labelLarge)
+                val time = relTime(comment.createdAt)
+                if (time.isNotBlank()) {
+                    Text("  ·  $time", style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             Text(comment.body, style = MaterialTheme.typography.bodyLarge)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { state.toggleCommentLike(comment) }, modifier = Modifier.size(28.dp)) {
@@ -379,6 +564,11 @@ private fun CommentRow(
                 }
                 Text("${comment.likeCount}", style = MaterialTheme.typography.labelSmall)
                 TextButton(onClick = onReply) { Text("Reply") }
+                if (replyCount > 0) {
+                    Text("${replyCount} ${if (replyCount == 1) "reply" else "replies"}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 if (state.isSignedIn && (comment.authorId == state.uid || state.isAdmin)) {
                     IconButton(onClick = { state.deleteComment(comment) }, modifier = Modifier.size(28.dp)) {
                         Icon(Icons.Filled.Delete, "Delete", modifier = Modifier.size(15.dp))
