@@ -617,6 +617,8 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
     // Post comments (Comments screen)
     var postComments by mutableStateOf<List<PostComment>>(emptyList())
         private set
+    var postCommentsLoading by mutableStateOf(false)
+        private set
     var likedCommentIds by mutableStateOf<Set<String>>(emptySet())
         private set
     private var commentsJob: Job? = null
@@ -627,8 +629,10 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
         currentPostId = postId
         commentsJob?.cancel(); likedJob?.cancel()
         postComments = emptyList(); likedCommentIds = emptySet()
+        postCommentsLoading = true
         commentsJob = scope.launch {
-            communityRepo.observeComments(postId).catch { emit(emptyList()) }.collect { postComments = it }
+            communityRepo.observeComments(postId).catch { emit(emptyList()) }
+                .collect { postComments = it; postCommentsLoading = false }
         }
         likedJob = scope.launch {
             @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -665,15 +669,35 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
 
     fun toggleCommentLike(comment: PostComment) {
         val userId = uid; if (userId.isBlank() || currentPostId.isBlank()) return
+        val postId = currentPostId
         val wasLiked = likedCommentIds.contains(comment.id)
+        // Optimistic, mirroring votePost: the heart and the count move on
+        // the tap itself; the snapshot listener then confirms with the
+        // server's count (and other people's likes arrive the same way).
+        // A failed write reverts both.
+        likedCommentIds = if (wasLiked) likedCommentIds - comment.id
+            else likedCommentIds + comment.id
+        postComments = postComments.map {
+            if (it.id == comment.id) {
+                it.copy(likeCount = (it.likeCount + if (wasLiked) -1L else 1L).coerceAtLeast(0L))
+            } else it
+        }
         scope.launch {
-            val nowLiked = communityRepo.toggleCommentLike(currentPostId, comment.id, userId, wasLiked)
-                .getOrNull() ?: return@launch
-            likedCommentIds = if (nowLiked) likedCommentIds + comment.id
-                else likedCommentIds - comment.id
+            val nowLiked = communityRepo.toggleCommentLike(postId, comment.id, userId, wasLiked)
+                .getOrNull()
+            if (nowLiked == null) {
+                likedCommentIds = if (wasLiked) likedCommentIds + comment.id
+                    else likedCommentIds - comment.id
+                postComments = postComments.map {
+                    if (it.id == comment.id) {
+                        it.copy(likeCount = (it.likeCount + if (wasLiked) 1L else -1L).coerceAtLeast(0L))
+                    } else it
+                }
+                return@launch
+            }
             if (nowLiked) {
                 notifRepo.createNotification(comment.authorId, userId, userName, "comment_like",
-                    currentPostId, commentId = comment.id, preview = comment.body.take(80))
+                    postId, commentId = comment.id, preview = comment.body.take(80))
             }
         }
     }
@@ -686,6 +710,8 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
     // Episode comments (Player screen)
     var episodeComments by mutableStateOf<List<EpisodeComment>>(emptyList())
         private set
+    var episodeCommentsLoading by mutableStateOf(false)
+        private set
     var likedEpisodeCommentIds by mutableStateOf<Set<String>>(emptySet())
         private set
     private var epCommentsJob: Job? = null
@@ -697,9 +723,10 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
         currentEpisodeId = episodeId
         epCommentsJob?.cancel(); epLikedJob?.cancel()
         episodeComments = emptyList(); likedEpisodeCommentIds = emptySet()
+        episodeCommentsLoading = true
         epCommentsJob = scope.launch {
             communityRepo.observeEpisodeComments(episodeId).catch { emit(emptyList()) }
-                .collect { episodeComments = it }
+                .collect { episodeComments = it; episodeCommentsLoading = false }
         }
         epLikedJob = scope.launch {
             @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -711,20 +738,37 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
         }
     }
 
-    fun addEpisodeComment(body: String) {
+    fun addEpisodeComment(body: String, parentId: String? = null) {
         val userId = uid; if (userId.isBlank() || currentEpisodeId.isBlank()) return
-        scope.launch { communityRepo.addEpisodeComment(currentEpisodeId, userId, body) }
+        scope.launch { communityRepo.addEpisodeComment(currentEpisodeId, userId, body, parentId) }
     }
 
     fun toggleEpisodeCommentLike(comment: EpisodeComment) {
         val userId = uid; if (userId.isBlank() || currentEpisodeId.isBlank()) return
+        val episodeId = currentEpisodeId
         val wasLiked = likedEpisodeCommentIds.contains(comment.id)
+        // Optimistic like toggleCommentLike: heart + count move on tap,
+        // the snapshot confirms, a failed write reverts.
+        likedEpisodeCommentIds = if (wasLiked) likedEpisodeCommentIds - comment.id
+            else likedEpisodeCommentIds + comment.id
+        episodeComments = episodeComments.map {
+            if (it.id == comment.id) {
+                it.copy(likeCount = (it.likeCount + if (wasLiked) -1L else 1L).coerceAtLeast(0L))
+            } else it
+        }
         scope.launch {
             val nowLiked = communityRepo.toggleEpisodeCommentLike(
-                currentEpisodeId, comment.id, userId, wasLiked
-            ).getOrNull() ?: return@launch
-            likedEpisodeCommentIds = if (nowLiked) likedEpisodeCommentIds + comment.id
-                else likedEpisodeCommentIds - comment.id
+                episodeId, comment.id, userId, wasLiked
+            ).getOrNull()
+            if (nowLiked == null) {
+                likedEpisodeCommentIds = if (wasLiked) likedEpisodeCommentIds + comment.id
+                    else likedEpisodeCommentIds - comment.id
+                episodeComments = episodeComments.map {
+                    if (it.id == comment.id) {
+                        it.copy(likeCount = (it.likeCount + if (wasLiked) 1L else -1L).coerceAtLeast(0L))
+                    } else it
+                }
+            }
         }
     }
 
