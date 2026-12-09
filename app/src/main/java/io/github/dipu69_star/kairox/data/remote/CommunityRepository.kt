@@ -438,62 +438,76 @@ class CommunityRepository(
 
     /**
      * Poll / matchup voting. Tapping the current choice again removes the
-     * vote; tapping another choice moves it. The pollVotes doc and the post's
-     * counter fields (see CommunityPost.builderFieldMap) move in one
-     * transaction.
+     * vote; tapping another choice moves it.
+     *
+     * READ-FREE BY NECESSITY (2.0.3): this used to run a transaction that
+     * first READ the pollVotes doc — but the rules' `allow get` on the
+     * vote collections checks `existing().userId == request.auth.uid`,
+     * and for a vote doc that does not exist yet `existing()` is null, so
+     * the read is PERMISSION_DENIED (verified live via REST: an owner's
+     * GET of their own missing vote doc returns 403 in postVotes,
+     * pollVotes and commentVotes alike). The transaction therefore
+     * failed for every first-time voter and NO poll/matchup vote ever
+     * landed. The current choice is now supplied by the caller from the
+     * per-doc snapshot listeners ([observeUserPollVotes] — the only read
+     * path the rules leave open) and the vote is applied as one atomic
+     * batch of writes, each of which the rules evaluate on its own doc:
+     * create/update/delete of the caller's own vote doc plus the post's
+     * counter-only ±1 update branch. If the caller's state is stale the
+     * batch is denied atomically (counters never drift) and the next
+     * listener refresh resyncs the caller.
      */
     suspend fun castBuilderVote(
         postId: String,
         uid: String,
         choice: String,
-        fieldForChoice: Map<String, String>
+        fieldForChoice: Map<String, String>,
+        currentChoice: String?
     ): Result<BuilderVoteChange> {
         return try {
             val voteRef = db.collection("pollVotes").document("${postId}_$uid")
             val postRef = db.collection("posts").document(postId)
-            val change = db.runTransaction { txn ->
-                val current = txn.get(voteRef)
-                    .takeIf { it.exists() }
-                    ?.getString("choice")
-                    ?.takeIf { it.isNotBlank() }
-                val target = if (current == choice) null else choice
-                if (current != null) {
-                    fieldForChoice[current]?.let { field ->
-                        txn.update(postRef, field, FieldValue.increment(-1L))
-                    }
+            val target = if (currentChoice == choice) null else choice
+            val targetField = target?.let {
+                fieldForChoice[it]
+                    ?: throw IllegalArgumentException("Unknown builder vote choice: $it")
+            }
+            val batch = db.batch()
+            if (currentChoice != null) {
+                fieldForChoice[currentChoice]?.let { field ->
+                    batch.update(postRef, field, FieldValue.increment(-1L))
                 }
-                if (target != null) {
-                    val field = fieldForChoice[target]
-                        ?: throw IllegalArgumentException("Unknown builder vote choice: $target")
-                    txn.update(postRef, field, FieldValue.increment(1L))
-                    if (current == null) {
-                        txn.set(
-                            voteRef,
-                            PollVote(postId = postId, userId = uid, choice = target)
-                        )
-                        BuilderVoteChange.CREATED
-                    } else {
-                        // AUDIT FIX (1.4.4): switching a choice used to
-                        // txn.set() a fresh PollVote whose @ServerTimestamp
-                        // createdAt resolved to NOW — the rules' update
-                        // branch requires createdAt == existing and
-                        // affectedKeys ⊆ {choice, updatedAt}, so every
-                        // choice switch was denied and the counters rolled
-                        // back with it. Update only the allowed fields.
-                        txn.update(
-                            voteRef,
-                            mapOf(
-                                "choice" to target,
-                                "updatedAt" to FieldValue.serverTimestamp()
-                            )
-                        )
-                        BuilderVoteChange.CHANGED
-                    }
-                } else {
-                    txn.delete(voteRef)
+            }
+            if (targetField != null) {
+                batch.update(postRef, targetField, FieldValue.increment(1L))
+            }
+            val change = when {
+                target == null -> {
+                    batch.delete(voteRef)
                     BuilderVoteChange.REMOVED
                 }
-            }.await()
+                currentChoice == null -> {
+                    batch.set(
+                        voteRef,
+                        PollVote(postId = postId, userId = uid, choice = target)
+                    )
+                    BuilderVoteChange.CREATED
+                }
+                else -> {
+                    // Rules update branch: only {choice, updatedAt} may
+                    // change and createdAt must stay — a fresh set()
+                    // would move createdAt and be denied.
+                    batch.update(
+                        voteRef,
+                        mapOf(
+                            "choice" to target,
+                            "updatedAt" to FieldValue.serverTimestamp()
+                        )
+                    )
+                    BuilderVoteChange.CHANGED
+                }
+            }
+            batch.commit().await()
             Result.success(change)
         } catch (e: CancellationException) {
             throw e
@@ -505,46 +519,55 @@ class CommunityRepository(
 
     /**
      * Tapping an arrow: same direction again removes the vote, the opposite
-     * direction switches it. Counts move in the same transaction.
+     * direction switches it. Counts move in the same atomic batch.
+     *
+     * READ-FREE BY NECESSITY (2.0.3): like [castBuilderVote], this used to
+     * open a transaction by reading the postVotes doc — and the rules deny
+     * GET of a not-yet-existing vote doc (their get rule reads
+     * `existing().userId` on a null resource; verified live: 403 for the
+     * owner's own missing doc). Every first vote therefore failed and no
+     * post ever accumulated a single up/down vote. [currentValue] is the
+     * caller's listener-known vote (see [observeUserVotes]); the batch
+     * writes only docs whose rules evaluate standalone — the caller's own
+     * vote doc and the post's counter-only ±1 branch — so a stale
+     * [currentValue] can only get the batch denied atomically, never
+     * corrupt the counters.
      */
-    suspend fun castVote(postId: String, uid: String, direction: Int): Result<PostVoteChange> {
+    suspend fun castVote(
+        postId: String,
+        uid: String,
+        direction: Int,
+        currentValue: Int
+    ): Result<PostVoteChange> {
         return try {
             val voteRef = db.collection("postVotes").document("${postId}_$uid")
             val postRef = db.collection("posts").document(postId)
-            val change = db.runTransaction { txn ->
-                val current = txn.get(voteRef)
-                    .takeIf { it.exists() }
-                    ?.getLong("value")
-                    ?.toInt() ?: 0
-                val target = if (current == direction) 0 else direction
-                var upDelta = 0L
-                var downDelta = 0L
-                if (current == 1) upDelta -= 1
-                if (current == -1) downDelta -= 1
-                if (target == 1) upDelta += 1
-                if (target == -1) downDelta += 1
-                if (upDelta != 0L) {
-                    txn.update(postRef, "upCount", FieldValue.increment(upDelta))
-                }
-                if (downDelta != 0L) {
-                    txn.update(postRef, "downCount", FieldValue.increment(downDelta))
-                }
-                if (target == 0) {
-                    txn.delete(voteRef)
-                } else if (current == 0) {
-                    txn.set(
-                        voteRef,
-                        PostVote(postId = postId, userId = uid, value = target.toLong())
-                    )
-                } else {
-                    // AUDIT FIX (1.4.4): switching sides used to txn.set()
-                    // a fresh PostVote whose @ServerTimestamp createdAt
-                    // resolved to NOW — the rules' update branch requires
-                    // createdAt == existing and affectedKeys ⊆
-                    // {value, updatedAt}, so every up<->down switch was
-                    // denied (and the counter moves rolled back with it).
-                    // Update only the allowed fields instead.
-                    txn.update(
+            val current = currentValue
+            val target = if (current == direction) 0 else direction
+            var upDelta = 0L
+            var downDelta = 0L
+            if (current == 1) upDelta -= 1
+            if (current == -1) downDelta -= 1
+            if (target == 1) upDelta += 1
+            if (target == -1) downDelta += 1
+            val batch = db.batch()
+            if (upDelta != 0L) {
+                batch.update(postRef, "upCount", FieldValue.increment(upDelta))
+            }
+            if (downDelta != 0L) {
+                batch.update(postRef, "downCount", FieldValue.increment(downDelta))
+            }
+            when {
+                target == 0 -> batch.delete(voteRef)
+                current == 0 -> batch.set(
+                    voteRef,
+                    PostVote(postId = postId, userId = uid, value = target.toLong())
+                )
+                else -> {
+                    // Rules update branch: only {value, updatedAt} may
+                    // change and createdAt must stay — a fresh set()
+                    // would move createdAt and be denied.
+                    batch.update(
                         voteRef,
                         mapOf(
                             "value" to target.toLong(),
@@ -552,12 +575,13 @@ class CommunityRepository(
                         )
                     )
                 }
-                when {
-                    target == 1 && current == 0 -> PostVoteChange.ADDED_UP
-                    target == 1 && current == -1 -> PostVoteChange.SWITCHED_TO_UP
-                    else -> PostVoteChange.OTHER
-                }
-            }.await()
+            }
+            batch.commit().await()
+            val change = when {
+                target == 1 && current == 0 -> PostVoteChange.ADDED_UP
+                target == 1 && current == -1 -> PostVoteChange.SWITCHED_TO_UP
+                else -> PostVoteChange.OTHER
+            }
             Result.success(change)
         } catch (e: CancellationException) {
             throw e
@@ -652,38 +676,46 @@ class CommunityRepository(
     /**
      * Comment like toggle (rules v6): liking creates the
      * commentVotes/{postId}_{commentId}_{uid} doc (value 1) and increments
-     * the comment's likeCount in the same transaction; unliking deletes
+     * the comment's likeCount in the same atomic batch; unliking deletes
      * the doc and decrements. The counter-only ±1 comment update branch is
-     * exactly what this transaction performs.
+     * exactly what this batch performs.
+     *
+     * READ-FREE BY NECESSITY (2.0.3): the old transaction first read the
+     * commentVotes doc, and the rules deny GET of a not-yet-existing vote
+     * doc (see [castVote]) — so no comment could ever be liked.
+     * [currentlyLiked] comes from the caller's per-doc listeners
+     * ([observeLikedComments]).
      */
     /** Returns true when the comment is now liked, false when unliked. */
-    suspend fun toggleCommentLike(postId: String, commentId: String, uid: String): Result<Boolean> {
+    suspend fun toggleCommentLike(
+        postId: String,
+        commentId: String,
+        uid: String,
+        currentlyLiked: Boolean
+    ): Result<Boolean> {
         return try {
             val voteRef = db.collection("commentVotes")
                 .document("${postId}_${commentId}_$uid")
             val commentRef = db.collection("posts").document(postId)
                 .collection("comments").document(commentId)
-            val nowLiked = db.runTransaction { txn ->
-                val existing = txn.get(voteRef)
-                if (existing.exists()) {
-                    txn.delete(voteRef)
-                    txn.update(commentRef, "likeCount", FieldValue.increment(-1L))
-                    false
-                } else {
-                    txn.set(
-                        voteRef,
-                        CommentVote(
-                            postId = postId,
-                            commentId = commentId,
-                            userId = uid,
-                            value = 1L
-                        )
+            val batch = db.batch()
+            if (currentlyLiked) {
+                batch.delete(voteRef)
+                batch.update(commentRef, "likeCount", FieldValue.increment(-1L))
+            } else {
+                batch.set(
+                    voteRef,
+                    CommentVote(
+                        postId = postId,
+                        commentId = commentId,
+                        userId = uid,
+                        value = 1L
                     )
-                    txn.update(commentRef, "likeCount", FieldValue.increment(1L))
-                    true
-                }
-            }.await()
-            Result.success(nowLiked)
+                )
+                batch.update(commentRef, "likeCount", FieldValue.increment(1L))
+            }
+            batch.commit().await()
+            Result.success(!currentlyLiked)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -817,43 +849,44 @@ class CommunityRepository(
     }
 
     /**
-     * Episode-comment like toggle: the same transaction as
+     * Episode-comment like toggle: the same read-free batch as
      * [toggleCommentLike] — the vote doc is created/deleted and the
-     * comment's likeCount moves ±1 in the same transaction. The vote
-     * doc's postId field carries the episode id here.
+     * comment's likeCount moves ±1 in the same atomic batch. The vote
+     * doc's postId field carries the episode id here. [currentlyLiked]
+     * comes from the caller's per-doc listeners
+     * ([observeLikedEpisodeComments]); reading the vote doc first would
+     * be denied for a first-time liker (see [castVote]).
      */
     /** Returns true when the comment is now liked, false when unliked. */
     suspend fun toggleEpisodeCommentLike(
         episodeId: String,
         commentId: String,
-        uid: String
+        uid: String,
+        currentlyLiked: Boolean
     ): Result<Boolean> {
         return try {
             val voteRef = db.collection("commentVotes")
                 .document("${episodeId}_${commentId}_$uid")
             val commentRef = db.collection("episodes").document(episodeId)
                 .collection("comments").document(commentId)
-            val nowLiked = db.runTransaction { txn ->
-                val existing = txn.get(voteRef)
-                if (existing.exists()) {
-                    txn.delete(voteRef)
-                    txn.update(commentRef, "likeCount", FieldValue.increment(-1L))
-                    false
-                } else {
-                    txn.set(
-                        voteRef,
-                        CommentVote(
-                            postId = episodeId,
-                            commentId = commentId,
-                            userId = uid,
-                            value = 1L
-                        )
+            val batch = db.batch()
+            if (currentlyLiked) {
+                batch.delete(voteRef)
+                batch.update(commentRef, "likeCount", FieldValue.increment(-1L))
+            } else {
+                batch.set(
+                    voteRef,
+                    CommentVote(
+                        postId = episodeId,
+                        commentId = commentId,
+                        userId = uid,
+                        value = 1L
                     )
-                    txn.update(commentRef, "likeCount", FieldValue.increment(1L))
-                    true
-                }
-            }.await()
-            Result.success(nowLiked)
+                )
+                batch.update(commentRef, "likeCount", FieldValue.increment(1L))
+            }
+            batch.commit().await()
+            Result.success(!currentlyLiked)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -912,22 +945,24 @@ class CommunityRepository(
         }
     }
 
-    /** Deletes the post together with its comments and vote docs. */
+    /**
+     * Deletes the post together with its comments.
+     *
+     * FIX (2.0.3): this used to also query postVotes/pollVotes by postId
+     * to delete the vote docs — but the rules set `allow list: if false`
+     * on both collections with no exceptions, so those queries were
+     * PERMISSION_DENIED and the whole delete failed: authors and admins
+     * could not delete any post at all. Vote docs are now left orphaned
+     * (they are keyed by the deleted post's id, are only ever read back
+     * per-doc for posts that exist, and can never collide with a future
+     * post's auto-id). Removing them would need a rules change or an
+     * admin-side cleanup job.
+     */
     suspend fun deletePost(postId: String): Result<Unit> {
         return try {
             val postRef = db.collection("posts").document(postId)
             val comments = postRef.collection("comments").get().await()
-            val votes = db.collection("postVotes")
-                .whereEqualTo("postId", postId)
-                .get()
-                .await()
-            val builderVotes = db.collection("pollVotes")
-                .whereEqualTo("postId", postId)
-                .get()
-                .await()
-            val refs = comments.documents.map { it.reference } +
-                votes.documents.map { it.reference } +
-                builderVotes.documents.map { it.reference }
+            val refs = comments.documents.map { it.reference }
             refs.chunked(400).forEach { chunk ->
                 val batch = db.batch()
                 chunk.forEach { batch.delete(it) }
