@@ -41,6 +41,7 @@ import io.github.dipu69_star.kairox.data.model.WatchRoom
 import io.github.dipu69_star.kairox.data.offline.DownloadMeta
 import io.github.dipu69_star.kairox.data.offline.DownloadUtil
 import io.github.dipu69_star.kairox.data.remote.BlockCheck
+import io.github.dipu69_star.kairox.data.remote.BuilderVoteChange
 import io.github.dipu69_star.kairox.data.remote.CatalogRepository
 import io.github.dipu69_star.kairox.data.remote.CommunityRepository
 import io.github.dipu69_star.kairox.data.remote.InstallHeartbeat
@@ -65,6 +66,7 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -498,14 +500,22 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
 
     fun votePost(post: Post, direction: Int) {
         val userId = uid; if (userId.isBlank()) return
-        val current = userVotes[post.id] ?: 0L
-        val dir = if (current == direction.toLong()) 0 else direction
+        // The repository cannot read the vote doc back (the rules deny GET
+        // of a not-yet-existing vote doc), so the toggle is computed from
+        // this listener-maintained map and applied optimistically on
+        // success — the tap highlights instantly instead of waiting for a
+        // snapshot round trip.
+        val current = (userVotes[post.id] ?: 0L).toInt()
         scope.launch {
-            // The notification is driven by what the vote transaction
-            // ACTUALLY did, not by the locally cached vote map: a stale
-            // cache could otherwise send an "upvote" notification for a
-            // tap that really removed the vote (or for a failed write).
-            val change = communityRepo.castVote(post.id, userId, dir).getOrNull()
+            // The notification is driven by what the vote write ACTUALLY
+            // did, not by the locally cached vote map: a stale cache could
+            // otherwise send an "upvote" notification for a tap that really
+            // removed the vote (or for a failed write).
+            val change = communityRepo.castVote(post.id, userId, direction, current).getOrNull()
+                ?: return@launch
+            val target = if (current == direction) 0 else direction
+            userVotes = if (target == 0) userVotes - post.id
+                else userVotes + (post.id to target.toLong())
             if (change == PostVoteChange.ADDED_UP || change == PostVoteChange.SWITCHED_TO_UP) {
                 notifRepo.createNotification(post.authorId, userId, userName, "post_upvote", post.id,
                     preview = post.title.ifBlank { post.text.take(80) })
@@ -515,25 +525,40 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
 
     fun votePoll(post: Post, optionIndex: Int) {
         val userId = uid; if (userId.isBlank()) return
+        val choice = optionIndex.toString()
+        val current = userPollVotes[post.id]
         scope.launch {
-            communityRepo.castBuilderVote(
-                post.id, userId, optionIndex.toString(),
-                (0..3).associate { it.toString() to "pollCount$it" }
-            )
-            notifRepo.createNotification(post.authorId, userId, userName, "poll_vote", post.id,
-                preview = post.title.ifBlank { post.text.take(80) })
+            val change = communityRepo.castBuilderVote(
+                post.id, userId, choice,
+                (0..3).associate { it.toString() to "pollCount$it" },
+                current
+            ).getOrNull() ?: return@launch
+            userPollVotes = if (current == choice) userPollVotes - post.id
+                else userPollVotes + (post.id to choice)
+            // Notify only on a genuinely new vote — the old code notified
+            // on every tap, including removals and failed writes.
+            if (change == BuilderVoteChange.CREATED) {
+                notifRepo.createNotification(post.authorId, userId, userName, "poll_vote", post.id,
+                    preview = post.title.ifBlank { post.text.take(80) })
+            }
         }
     }
 
     fun voteMatchup(post: Post, choice: String) {
         val userId = uid; if (userId.isBlank()) return
+        val current = userPollVotes[post.id]
         scope.launch {
-            communityRepo.castBuilderVote(
+            val change = communityRepo.castBuilderVote(
                 post.id, userId, choice,
-                mapOf("a" to "votesA", "b" to "votesB")
-            )
-            notifRepo.createNotification(post.authorId, userId, userName, "poll_vote", post.id,
-                preview = post.title.ifBlank { post.text.take(80) })
+                mapOf("a" to "votesA", "b" to "votesB"),
+                current
+            ).getOrNull() ?: return@launch
+            userPollVotes = if (current == choice) userPollVotes - post.id
+                else userPollVotes + (post.id to choice)
+            if (change == BuilderVoteChange.CREATED) {
+                notifRepo.createNotification(post.authorId, userId, userName, "poll_vote", post.id,
+                    preview = post.title.ifBlank { post.text.take(80) })
+            }
         }
     }
 
@@ -566,16 +591,25 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
 
     fun reportPost(post: Post) {
         val userId = uid
+        if (userId.isBlank()) return
         scope.launch {
             runCatching {
-                db.collection("reports").add(
+                // The rules' reports contract: the doc id must be
+                // {reporterUid}_{targetId} and the doc must carry
+                // reporterId/targetType/targetId/reason/status='pending'.
+                // The old code used add() with only postId/reporterId/
+                // reason, so every report was denied and silently lost.
+                db.collection("reports").document("${userId}_${post.id}").set(
                     mapOf(
-                        "postId" to post.id,
                         "reporterId" to userId,
+                        "targetType" to "post",
+                        "targetId" to post.id,
+                        "postId" to post.id,
                         "reason" to "Reported from the app",
+                        "status" to "pending",
                         "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
                     )
-                )
+                ).await()
             }
         }
     }
@@ -631,9 +665,13 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
 
     fun toggleCommentLike(comment: PostComment) {
         val userId = uid; if (userId.isBlank() || currentPostId.isBlank()) return
+        val wasLiked = likedCommentIds.contains(comment.id)
         scope.launch {
-            val liked = communityRepo.toggleCommentLike(currentPostId, comment.id, userId)
-            if (liked.getOrDefault(false)) {
+            val nowLiked = communityRepo.toggleCommentLike(currentPostId, comment.id, userId, wasLiked)
+                .getOrNull() ?: return@launch
+            likedCommentIds = if (nowLiked) likedCommentIds + comment.id
+                else likedCommentIds - comment.id
+            if (nowLiked) {
                 notifRepo.createNotification(comment.authorId, userId, userName, "comment_like",
                     currentPostId, commentId = comment.id, preview = comment.body.take(80))
             }
@@ -680,7 +718,14 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
 
     fun toggleEpisodeCommentLike(comment: EpisodeComment) {
         val userId = uid; if (userId.isBlank() || currentEpisodeId.isBlank()) return
-        scope.launch { communityRepo.toggleEpisodeCommentLike(currentEpisodeId, comment.id, userId) }
+        val wasLiked = likedEpisodeCommentIds.contains(comment.id)
+        scope.launch {
+            val nowLiked = communityRepo.toggleEpisodeCommentLike(
+                currentEpisodeId, comment.id, userId, wasLiked
+            ).getOrNull() ?: return@launch
+            likedEpisodeCommentIds = if (nowLiked) likedEpisodeCommentIds + comment.id
+                else likedEpisodeCommentIds - comment.id
+        }
     }
 
     fun deleteEpisodeComment(comment: EpisodeComment) {
