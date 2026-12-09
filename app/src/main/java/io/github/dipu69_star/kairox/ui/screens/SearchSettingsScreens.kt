@@ -46,6 +46,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.dipu69_star.kairox.BuildConfig
+import io.github.dipu69_star.kairox.data.SearchMatcher
 import io.github.dipu69_star.kairox.ui.AppState
 import io.github.dipu69_star.kairox.ui.components.AnimeCard
 import io.github.dipu69_star.kairox.ui.navigation.Navigator
@@ -69,7 +70,7 @@ fun SearchScreen(state: AppState, nav: Navigator) {
         catalog.map { it.year }.filter { it > 0 }.distinct().sortedDescending().take(10).map { it.toString() }
     }
     val results = catalog.filter { a ->
-        (query.isBlank() || a.title.contains(query, ignoreCase = true) || a.jpTitle.contains(query, ignoreCase = true)) &&
+        (query.isBlank() || SearchMatcher.matches(query, a.title, a.jpTitle)) &&
             (genre == null || genre in a.genres) &&
             (yearF == null || a.year.toString() == yearF) &&
             (statusF == null || a.status == statusF) &&
@@ -83,7 +84,7 @@ fun SearchScreen(state: AppState, nav: Navigator) {
         }
     }
     val suggestions = if (query.isBlank()) catalog.sortedByDescending { it.rating }.take(5)
-        else catalog.filter { it.title.contains(query, ignoreCase = true) }.take(5)
+        else catalog.filter { SearchMatcher.matches(query, it.title, it.jpTitle) }.take(5)
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
