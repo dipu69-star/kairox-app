@@ -71,11 +71,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import io.github.dipu69_star.kairox.data.Post
 import io.github.dipu69_star.kairox.data.relTime
 import io.github.dipu69_star.kairox.data.model.COMMUNITY_BUILDER_TYPES
@@ -86,6 +84,7 @@ import io.github.dipu69_star.kairox.data.model.communityPostTypeLabel
 import io.github.dipu69_star.kairox.ui.AppState
 import io.github.dipu69_star.kairox.ui.components.AuthorAvatar
 import io.github.dipu69_star.kairox.ui.components.AvatarCircle
+import io.github.dipu69_star.kairox.ui.components.CappedAsyncImage
 import io.github.dipu69_star.kairox.ui.components.PosterArt
 import io.github.dipu69_star.kairox.ui.navigation.Navigator
 import io.github.dipu69_star.kairox.ui.navigation.Route
@@ -257,8 +256,7 @@ private fun PostCard(state: AppState, nav: Navigator, post: Post) {
             Box(Modifier.fillMaxWidth().aspectRatio(16f / 8f).clip(RoundedCornerShape(12.dp))
                 .clickable { nav.push(Route.Detail(post.animeId)) }) {
                 if (post.posterUrl.isNotBlank()) {
-                    AsyncImage(model = post.posterUrl, contentDescription = post.animeTitle,
-                        contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    CappedAsyncImage(post.posterUrl, post.animeTitle, 1080, 540, Modifier.fillMaxSize())
                 } else if (anime != null) {
                     PosterArt(anime, Modifier.fillMaxSize(), showTitle = false)
                 }
@@ -324,7 +322,7 @@ private fun PostCard(state: AppState, nav: Navigator, post: Post) {
                             val title = row.titles[i]
                             Box(Modifier.size(44.dp).clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
                                 if (poster.isNotBlank()) {
-                                    AsyncImage(model = poster, contentDescription = title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                                    CappedAsyncImage(poster, title, 192, 192, Modifier.fillMaxSize())
                                 } else {
                                     Text(title.take(1), modifier = Modifier.align(Alignment.Center), fontWeight = FontWeight.Bold)
                                 }
@@ -360,8 +358,8 @@ private fun MatchupSideCard(title: String, posterUrl: String, votes: Int, total:
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (posterUrl.isNotBlank()) {
-            AsyncImage(model = posterUrl, contentDescription = title, contentScale = ContentScale.Crop,
-                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)))
+            CappedAsyncImage(posterUrl, title, 256, 256,
+                Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)))
             Spacer(Modifier.height(6.dp))
         }
         Text(title, style = MaterialTheme.typography.labelLarge, maxLines = 2)
@@ -1004,8 +1002,7 @@ fun RoomsScreen(state: AppState, nav: Navigator) {
             ) {
                 Box(Modifier.width(96.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(8.dp))) {
                     if (room.posterUrl.isNotBlank()) {
-                        AsyncImage(model = room.posterUrl, contentDescription = room.animeTitle,
-                            contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                        CappedAsyncImage(room.posterUrl, room.animeTitle, 480, 270, Modifier.fillMaxSize())
                     } else if (anime != null) {
                         PosterArt(anime, Modifier.fillMaxSize(), showTitle = false)
                     }
@@ -1056,8 +1053,7 @@ fun RoomDetailScreen(state: AppState, nav: Navigator, roomId: String) {
             if (epId.isNotBlank()) nav.push(Route.Player(room.animeId, epId))
         }) {
             if (room.posterUrl.isNotBlank()) {
-                AsyncImage(model = room.posterUrl, contentDescription = room.animeTitle,
-                    contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                CappedAsyncImage(room.posterUrl, room.animeTitle, 1280, 720, Modifier.fillMaxSize())
             } else if (anime != null) {
                 PosterArt(anime, Modifier.fillMaxSize(), showTitle = false)
             }
