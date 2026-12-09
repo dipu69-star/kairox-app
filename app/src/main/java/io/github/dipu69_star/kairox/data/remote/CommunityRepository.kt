@@ -634,36 +634,27 @@ class CommunityRepository(
     }
 
     /**
-     * Deletes a comment. Deleting a TOP-LEVEL comment also deletes its
-     * replies (they would otherwise be orphaned — replies are one level,
-     * so a single parentId query finds them all).
+     * Deletes a comment — the comment doc ONLY (a standalone delete,
+     * which is exactly what the rules' delete branch allows the author
+     * or staff to do). Its replies are NOT deleted with it: they keep
+     * rendering under the thread (the UI treats a reply whose parent is
+     * gone as a top-level row), so one delete can't wipe out other
+     * people's words.
      *
-     * AUDIT FIX (1.4.4): this batch used to also decrement the post's
-     * commentCount — but the rules' counter-update branch only allows a
-     * commentCount delta of 0..+1 (decreases are denied) and the author
-     * branch freezes counters, so the whole atomic batch was denied for
-     * non-admins and the comment was never deleted at all. The batch now
-     * only deletes; the post's commentCount can drift high after deletes
+     * The post's commentCount is deliberately NOT decremented: the
+     * rules' counter-update branch only allows a commentCount delta of
+     * 0..+1 and the author branch freezes counters, so bundling a
+     * decrement here would get the whole delete denied (that is how the
+     * pre-1.4.4 batch failed). commentCount can drift high after deletes
      * until the rules allow a negative delta (rules-side constraint,
      * flagged to the project owner). The detail screen counts the real
      * comments list, so its header stays exact.
      */
     suspend fun deleteComment(postId: String, commentId: String): Result<Unit> {
         return try {
-            val postRef = db.collection("posts").document(postId)
-            val commentsRef = postRef.collection("comments")
-            val target = commentsRef.document(commentId).get().await()
-            val isTopLevel = target.exists() &&
-                target.getString("parentId").isNullOrBlank()
-            val replies = if (isTopLevel) {
-                commentsRef.whereEqualTo("parentId", commentId).get().await().documents
-            } else {
-                emptyList()
-            }
-            val batch = db.batch()
-            batch.delete(commentsRef.document(commentId))
-            replies.forEach { batch.delete(it.reference) }
-            batch.commit().await()
+            db.collection("posts").document(postId)
+                .collection("comments").document(commentId)
+                .delete().await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
@@ -820,25 +811,15 @@ class CommunityRepository(
     }
 
     /**
-     * Deletes an episode comment. Deleting a TOP-LEVEL comment also
-     * deletes its replies — the same cascade as [deleteComment].
+     * Deletes an episode comment — standalone delete only, the same
+     * contract as [deleteComment]: replies to it stay and render as
+     * top-level rows in the player.
      */
     suspend fun deleteEpisodeComment(episodeId: String, commentId: String): Result<Unit> {
         return try {
-            val commentsRef = db.collection("episodes").document(episodeId)
-                .collection("comments")
-            val target = commentsRef.document(commentId).get().await()
-            val isTopLevel = target.exists() &&
-                target.getString("parentId").isNullOrBlank()
-            val replies = if (isTopLevel) {
-                commentsRef.whereEqualTo("parentId", commentId).get().await().documents
-            } else {
-                emptyList()
-            }
-            val batch = db.batch()
-            batch.delete(commentsRef.document(commentId))
-            replies.forEach { batch.delete(it.reference) }
-            batch.commit().await()
+            db.collection("episodes").document(episodeId)
+                .collection("comments").document(commentId)
+                .delete().await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
