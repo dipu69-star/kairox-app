@@ -30,19 +30,51 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import io.github.dipu69_star.kairox.data.Anime
 import kotlin.math.abs
+
+/**
+ * AsyncImage with a hard decode-size cap. Every image call site used to
+ * hand Coil a bare URL string, so the request size came from the layout
+ * constraints — and whenever a card is first measured with an unbounded
+ * constraint (lazy lists/grids do this), Coil falls back to decoding at
+ * the poster's ORIGINAL size. Catalog posters run to thousands of
+ * pixels; a handful of those decodes exhausts the heap of a 4 GB phone
+ * and the process dies while entering an image-heavy screen. An
+ * explicit size on the request always wins over the layout size, so
+ * the decode stays bounded however the card is measured. The caps are
+ * ~3–4x the largest on-screen size of each slot: nothing looks softer,
+ * the bitmaps are just no longer allowed to be enormous.
+ */
+@Composable
+fun CappedAsyncImage(
+    url: String,
+    contentDescription: String?,
+    maxWidthPx: Int,
+    maxHeightPx: Int,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Crop,
+) {
+    val context = LocalContext.current
+    val request = remember(url, maxWidthPx, maxHeightPx) {
+        ImageRequest.Builder(context).data(url).size(maxWidthPx, maxHeightPx).build()
+    }
+    AsyncImage(model = request, contentDescription = contentDescription, contentScale = contentScale, modifier = modifier)
+}
 
 /**
  * Poster art: the title's real catalog poster (Coil) over its two-tone
@@ -57,10 +89,10 @@ fun PosterArt(anime: Anime, modifier: Modifier = Modifier, showTitle: Boolean = 
             .background(Brush.linearGradient(listOf(a, b)))
     ) {
         if (anime.posterUrl.isNotBlank()) {
-            AsyncImage(
-                model = anime.posterUrl,
+            CappedAsyncImage(
+                url = anime.posterUrl,
                 contentDescription = anime.title,
-                contentScale = ContentScale.Crop,
+                maxWidthPx = 720, maxHeightPx = 1080,
                 modifier = Modifier.fillMaxSize()
             )
         } else {
@@ -103,10 +135,10 @@ fun PosterBanner(anime: Anime, modifier: Modifier = Modifier) {
     val a = Color(anime.hueA); val b = Color(anime.hueB)
     Box(modifier = modifier.background(Brush.linearGradient(listOf(a, b)))) {
         if (url.isNotBlank()) {
-            AsyncImage(
-                model = url,
+            CappedAsyncImage(
+                url = url,
                 contentDescription = anime.title,
-                contentScale = ContentScale.Crop,
+                maxWidthPx = 1280, maxHeightPx = 720,
                 modifier = Modifier.fillMaxSize()
             )
         } else {
@@ -126,10 +158,10 @@ fun PosterBanner(anime: Anime, modifier: Modifier = Modifier) {
 fun EpisodeThumb(anime: Anime?, thumbnailUrl: String, modifier: Modifier = Modifier) {
     Box(modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         if (thumbnailUrl.isNotBlank()) {
-            AsyncImage(
-                model = thumbnailUrl,
+            CappedAsyncImage(
+                url = thumbnailUrl,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
+                maxWidthPx = 640, maxHeightPx = 360,
                 modifier = Modifier.fillMaxSize()
             )
         } else if (anime != null) {
@@ -248,10 +280,10 @@ fun AvatarCircle(name: String, size: Int = 40, online: Boolean? = null) {
 @Composable
 fun AuthorAvatar(name: String, photoUrl: String, size: Int = 40) {
     if (photoUrl.startsWith("http")) {
-        AsyncImage(
-            model = photoUrl,
+        CappedAsyncImage(
+            url = photoUrl,
             contentDescription = name,
-            contentScale = ContentScale.Crop,
+            maxWidthPx = 160, maxHeightPx = 160,
             modifier = Modifier.size(size.dp).clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceVariant)
         )
