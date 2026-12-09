@@ -121,6 +121,10 @@ fun DetailScreen(state: AppState, nav: Navigator, animeId: String) {
     val continueEntry = (if (state.isSignedIn) state.continueWatching else state.guestContinueWatching)
         .firstOrNull { it.animeId == animeId }
     val firstEpisode = allEpisodes.firstOrNull()
+    // Catalog says this title has no episodes and none loaded: the Watch
+    // button must say so plainly instead of sitting greyed and silent.
+    val noEpisodes = !episodesLoading && firstEpisode == null && continueEntry == null &&
+        (if (allEpisodes.isNotEmpty()) allEpisodes.size else anime.episodes) == 0
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
@@ -171,7 +175,14 @@ fun DetailScreen(state: AppState, nav: Navigator, animeId: String) {
                     modifier = Modifier.weight(1f).height(48.dp), shape = RoundedCornerShape(12.dp)
                 ) {
                     Icon(Icons.Filled.PlayArrow, null)
-                    Text(if (continueEntry != null) " Continue" else " Watch Now", fontWeight = FontWeight.Bold)
+                    Text(
+                        when {
+                            continueEntry != null -> " Continue"
+                            noEpisodes -> " No episodes yet"
+                            else -> " Watch Now"
+                        },
+                        fontWeight = FontWeight.Bold
+                    )
                 }
                 Box {
                     OutlinedButton(
