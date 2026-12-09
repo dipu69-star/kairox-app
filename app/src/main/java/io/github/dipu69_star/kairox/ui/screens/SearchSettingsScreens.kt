@@ -69,22 +69,31 @@ fun SearchScreen(state: AppState, nav: Navigator) {
     val yearOptions = remember(catalog) {
         catalog.map { it.year }.filter { it > 0 }.distinct().sortedDescending().take(10).map { it.toString() }
     }
-    val results = catalog.filter { a ->
-        (query.isBlank() || SearchMatcher.matches(query, a.title, a.jpTitle)) &&
-            (genre == null || genre in a.genres) &&
-            (yearF == null || a.year.toString() == yearF) &&
-            (statusF == null || a.status == statusF) &&
-            (typeF == null || a.type.equals(typeF, ignoreCase = true))
-    }.let { list ->
-        when (sort) {
-            "Rating" -> list.sortedByDescending { it.rating }
-            "Newest" -> list.sortedByDescending { it.year }
-            "A–Z" -> list.sortedBy { it.title }
-            else -> list
+    // Remembered on their actual inputs: the filter + sort used to run
+    // again on EVERY recomposition of this screen — each keystroke, but
+    // also every unrelated state change (search-history writes, catalog
+    // emissions) — over the full 1,600+ title catalog. Same matcher,
+    // same ordering, computed once per input change.
+    val results = remember(catalog, query, genre, yearF, statusF, typeF, sort) {
+        catalog.filter { a ->
+            (query.isBlank() || SearchMatcher.matches(query, a.title, a.jpTitle)) &&
+                (genre == null || genre in a.genres) &&
+                (yearF == null || a.year.toString() == yearF) &&
+                (statusF == null || a.status == statusF) &&
+                (typeF == null || a.type.equals(typeF, ignoreCase = true))
+        }.let { list ->
+            when (sort) {
+                "Rating" -> list.sortedByDescending { it.rating }
+                "Newest" -> list.sortedByDescending { it.year }
+                "A–Z" -> list.sortedBy { it.title }
+                else -> list
+            }
         }
     }
-    val suggestions = if (query.isBlank()) catalog.sortedByDescending { it.rating }.take(5)
+    val suggestions = remember(catalog, query) {
+        if (query.isBlank()) catalog.sortedByDescending { it.rating }.take(5)
         else catalog.filter { SearchMatcher.matches(query, it.title, it.jpTitle) }.take(5)
+    }
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
