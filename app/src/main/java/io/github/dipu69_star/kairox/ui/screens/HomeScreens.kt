@@ -66,6 +66,31 @@ fun HomeScreen(state: AppState, nav: Navigator) {
     val open: (Anime) -> Unit = { nav.push(Route.Detail(it.id)) }
     val continueEntries = if (state.isSignedIn) state.continueWatching else state.guestContinueWatching
 
+    // Rail lists are remembered on the catalog: they used to be filtered
+    // and re-sorted inline inside each LazyColumn item, so EVERY
+    // recomposition of this screen (catalog emissions, watch-status or
+    // history changes, latest-episode updates) re-ran seven full sorts
+    // over the whole catalog on the main thread — a steady source of
+    // entry jank and scroll hitch on weak phones. Same lists, computed
+    // once per catalog change.
+    val popularRail = remember(catalog) {
+        catalog.filter { it.popular }.ifEmpty { catalog.sortedByDescending { it.popularity } }.take(20)
+    }
+    val recentRail = remember(catalog) { catalog.sortedByDescending { it.createdAtSec }.take(20) }
+    val updatedRail = remember(catalog) {
+        catalog.filter { it.status == "Ongoing" }.sortedByDescending { it.popularity }.take(20)
+    }
+    val topRatedRail = remember(catalog) {
+        catalog.filter { it.rating > 0 }.sortedByDescending { it.rating }.take(20)
+    }
+    val upcomingRail = remember(catalog) { catalog.filter { it.status == "Upcoming" }.take(12) }
+    val moviesRail = remember(catalog) {
+        catalog.filter { it.type.equals("Movie", ignoreCase = true) }.take(20)
+    }
+    val recommendedRail = remember(catalog) {
+        catalog.sortedByDescending { it.rating * 10 + it.popularity }.take(20)
+    }
+
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
         item {
             Row(
@@ -137,13 +162,13 @@ fun HomeScreen(state: AppState, nav: Navigator) {
                 }
             }
             item { TrendingRail(catalog, onOpen = open) }
-            item { AnimeRail("Most Popular", catalog.filter { it.popular }.ifEmpty { catalog.sortedByDescending { it.popularity } }.take(20), open) }
-            item { AnimeRail("Recently Added", catalog.sortedByDescending { it.createdAtSec }.take(20), open) }
-            item { AnimeRail("Recently Updated", catalog.filter { it.status == "Ongoing" }.sortedByDescending { it.popularity }.take(20), open) }
-            item { AnimeRail("Top Rated", catalog.filter { it.rating > 0 }.sortedByDescending { it.rating }.take(20), open) }
-            item { AnimeRail("Upcoming", catalog.filter { it.status == "Upcoming" }.take(12), open) }
-            item { AnimeRail("Movies", catalog.filter { it.type.equals("Movie", ignoreCase = true) }.take(20), open) }
-            item { AnimeRail("Recommended For You", catalog.sortedByDescending { it.rating * 10 + it.popularity }.take(20), open) }
+            item { AnimeRail("Most Popular", popularRail, open) }
+            item { AnimeRail("Recently Added", recentRail, open) }
+            item { AnimeRail("Recently Updated", updatedRail, open) }
+            item { AnimeRail("Top Rated", topRatedRail, open) }
+            item { AnimeRail("Upcoming", upcomingRail, open) }
+            item { AnimeRail("Movies", moviesRail, open) }
+            item { AnimeRail("Recommended For You", recommendedRail, open) }
             item { LatestEpisodesRail(state, nav) }
         }
     }
@@ -258,7 +283,9 @@ fun GenresScreen(state: AppState, nav: Navigator) {
             items(genres) { g -> GenreChip(g, selected == g) { selected = if (selected == g) null else g } }
         }
         Spacer(Modifier.height(12.dp))
-        val filtered = if (selected == null) state.catalog else state.catalog.filter { selected in it.genres }
+        val filtered = remember(selected, state.catalog) {
+            if (selected == null) state.catalog else state.catalog.filter { selected in it.genres }
+        }
         if (!state.catalogLoaded) {
             SkeletonRow()
         } else if (filtered.isEmpty()) {
