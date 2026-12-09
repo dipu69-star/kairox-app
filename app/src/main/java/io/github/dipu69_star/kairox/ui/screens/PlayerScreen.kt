@@ -8,6 +8,7 @@ import android.net.Uri
 import android.util.Rational
 import android.view.ViewGroup
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -83,10 +84,13 @@ import androidx.media3.common.Tracks
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
+import io.github.dipu69_star.kairox.data.model.COMMENT_BODY_MAX_CHARS
+import io.github.dipu69_star.kairox.data.model.EpisodeComment
 import io.github.dipu69_star.kairox.data.offline.DownloadUtil
 import io.github.dipu69_star.kairox.data.relTime
 import io.github.dipu69_star.kairox.ui.AppState
 import io.github.dipu69_star.kairox.ui.PlaybackData
+import io.github.dipu69_star.kairox.ui.components.AuthorAvatar
 import io.github.dipu69_star.kairox.ui.components.AvatarCircle
 import io.github.dipu69_star.kairox.ui.navigation.Navigator
 import io.github.dipu69_star.kairox.ui.navigation.Route
@@ -565,79 +569,200 @@ private fun EpisodeInfoAndComments(state: AppState, nav: Navigator, playback: Pl
     val episode = playback.episode
     val uiAnime = state.animeById(anime.id)
     var draft by remember(episode.id) { mutableStateOf("") }
-    LazyColumn(modifier.background(MaterialTheme.colorScheme.background), contentPadding = PaddingValues(bottom = 24.dp)) {
-        item {
-            Column(Modifier.padding(16.dp)) {
-                Text("${anime.title} — Episode ${episode.episodeNumber}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                if (episode.title.isNotBlank()) {
-                    Text(episode.title, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                val audioLine = episode.audioLanguages.joinToString(" · ") {
-                    when (it.lowercase()) {
-                        "en", "eng" -> "English"; "hi", "hin" -> "Hindi"; "ja", "jpn" -> "Japanese"
-                        else -> it.replaceFirstChar { c -> c.uppercase() }
-                    }
-                }
-                Text(
-                    listOfNotNull(
-                        if (audioLine.isNotBlank()) "Audio: $audioLine" else null,
-                        if (episode.subtitleType.isNotBlank()) "Subtitles: ${episode.subtitleType}" else null,
-                    ).joinToString("  ·  ").ifBlank { "Streaming from the KaiRox catalog." },
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp)
+    var replyTo by remember(episode.id) { mutableStateOf<EpisodeComment?>(null) }
+    var sort by remember(episode.id) { mutableStateOf("Newest") }
+    val all = state.episodeComments
+    // Same one-level threading as post comments: replies under their
+    // top-level parent (chronological), orphans of deleted parents and
+    // legacy reply-to-reply rows surface as top-level rows.
+    val flattened = remember(all, sort) {
+        val byId = all.associateBy { it.id }
+        val tops = all.filter { it.parentId.isBlank() || it.parentId !in byId }
+        val claimed = mutableSetOf<String>()
+        val threads = tops.map { top ->
+            val replies = all.filter { it.parentId == top.id }
+                .sortedWith(compareBy({ it.createdAt?.seconds ?: 0L }, { it.createdAt?.nanoseconds ?: 0 }))
+            claimed.addAll(replies.map { it.id })
+            top to replies
+        }
+        val topIds = tops.map { it.id }.toSet()
+        val strays = all.filter { it.id !in claimed && it.id !in topIds }
+        val orderedTops = (threads.map { it.first } + strays).let { list ->
+            when (sort) {
+                "Oldest" -> list.sortedWith(
+                    compareBy({ it.createdAt?.seconds ?: 0L }, { it.createdAt?.nanoseconds ?: 0 })
                 )
-                if (uiAnime != null) {
-                    val uiEp = state.uiEpisodes(anime.id).firstOrNull { it.id == episode.id }
-                    if (uiEp != null && uiEp.streamUrl.isNotBlank()) {
-                        Spacer(Modifier.height(10.dp))
-                        Button(onClick = { state.startDownload(uiAnime, uiEp) }) {
-                            Icon(Icons.Filled.Download, null, modifier = Modifier.size(18.dp))
-                            Text(" Download episode")
+                "Top" -> list.sortedWith(
+                    compareByDescending<EpisodeComment> { it.likeCount }
+                        .thenByDescending { it.createdAt?.seconds ?: 0L }
+                )
+                else -> list.sortedWith(
+                    compareByDescending<EpisodeComment> { it.createdAt?.seconds ?: 0L }
+                        .thenByDescending { it.createdAt?.nanoseconds ?: 0 }
+                )
+            }
+        }
+        val repliesByTop = threads.toMap()
+        orderedTops.flatMap { top ->
+            listOf(top to 0) + (repliesByTop[top].orEmpty()).map { it to 1 }
+        }
+    }
+    val replyCounts = remember(all) {
+        all.filter { it.parentId.isNotBlank() }.groupingBy { it.parentId }.eachCount()
+    }
+    Column(modifier.background(MaterialTheme.colorScheme.background)) {
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 24.dp)) {
+            item {
+                Column(Modifier.padding(16.dp)) {
+                    Text("${anime.title} — Episode ${episode.episodeNumber}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    if (episode.title.isNotBlank()) {
+                        Text(episode.title, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    val audioLine = episode.audioLanguages.joinToString(" · ") {
+                        when (it.lowercase()) {
+                            "en", "eng" -> "English"; "hi", "hin" -> "Hindi"; "ja", "jpn" -> "Japanese"
+                            else -> it.replaceFirstChar { c -> c.uppercase() }
+                        }
+                    }
+                    Text(
+                        listOfNotNull(
+                            if (audioLine.isNotBlank()) "Audio: $audioLine" else null,
+                            if (episode.subtitleType.isNotBlank()) "Subtitles: ${episode.subtitleType}" else null,
+                        ).joinToString("  ·  ").ifBlank { "Streaming from the KaiRox catalog." },
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                    if (uiAnime != null) {
+                        val uiEp = state.uiEpisodes(anime.id).firstOrNull { it.id == episode.id }
+                        if (uiEp != null && uiEp.streamUrl.isNotBlank()) {
+                            Spacer(Modifier.height(10.dp))
+                            Button(onClick = { state.startDownload(uiAnime, uiEp) }) {
+                                Icon(Icons.Filled.Download, null, modifier = Modifier.size(18.dp))
+                                Text(" Download episode")
+                            }
                         }
                     }
                 }
             }
-        }
-        item {
-            Text("Comments", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            if (!state.isSignedIn) {
-                Text("Sign in to comment on this episode.", style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp))
-            }
-        }
-        items(state.episodeComments, key = { it.id }) { comment ->
-            val liked = state.likedEpisodeCommentIds.contains(comment.id)
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-                AvatarCircle(comment.authorName.ifBlank { "Fan" }, 32)
-                Spacer(Modifier.width(10.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(comment.authorName.ifBlank { "Anime Fan" }, style = MaterialTheme.typography.labelLarge)
-                    Text(comment.body, style = MaterialTheme.typography.bodyLarge)
-                    Text(relTime(comment.createdAt), style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = { state.toggleEpisodeCommentLike(comment) }) {
-                    Icon(Icons.Filled.ThumbUp, "Like comment",
-                        tint = if (liked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp))
-                }
-                Text("${comment.likeCount}", style = MaterialTheme.typography.labelLarge)
-                if (state.isSignedIn && (comment.authorId == state.uid || state.isAdmin)) {
-                    IconButton(onClick = { state.deleteEpisodeComment(comment) }) {
-                        Icon(Icons.Filled.Delete, "Delete comment", modifier = Modifier.size(18.dp))
+            item {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Comments (${all.size})", style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    listOf("Newest", "Oldest", "Top").forEach { s ->
+                        Box(
+                            Modifier.padding(start = 6.dp).clip(RoundedCornerShape(16.dp))
+                                .background(if (sort == s) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                                .clickable { sort = s }.padding(horizontal = 11.dp, vertical = 5.dp)
+                        ) {
+                            Text(s, color = if (sort == s) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.labelMedium)
+                        }
                     }
                 }
+                if (!state.isSignedIn) {
+                    Text("Sign in to comment on this episode.", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp))
+                }
+            }
+            if (state.episodeCommentsLoading) {
+                item {
+                    Column(
+                        Modifier.fillMaxWidth().padding(vertical = 28.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        CircularProgressIndicator(Modifier.size(26.dp))
+                        Spacer(Modifier.height(10.dp))
+                        Text("Loading comments…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            } else if (flattened.isEmpty()) {
+                item {
+                    Text("No comments yet — be the first to share your take on this episode.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+                }
+            }
+            items(flattened, key = { it.first.id }) { (comment, depth) ->
+                EpisodeCommentRow(
+                    state, comment, depth = depth,
+                    replyCount = if (depth == 0) replyCounts[comment.id] ?: 0 else 0,
+                    onReply = { replyTo = comment }
+                )
             }
         }
         if (state.isSignedIn) {
-            item {
-                Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedTextField(draft, { draft = it }, placeholder = { Text("Comment on this episode…") },
-                        modifier = Modifier.weight(1f), singleLine = true)
-                    IconButton(onClick = {
-                        if (draft.isNotBlank()) { state.addEpisodeComment(draft); draft = "" }
-                    }) { Icon(Icons.AutoMirrored.Filled.Send, "Send comment") }
+            if (replyTo != null) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Replying to ${replyTo!!.authorName}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f), maxLines = 1)
+                    TextButton(onClick = { replyTo = null }) { Text("Cancel") }
+                }
+            }
+            Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(
+                    draft, { draft = it.take(COMMENT_BODY_MAX_CHARS) },
+                    placeholder = { Text(if (replyTo != null) "Write a reply…" else "Comment on this episode…") },
+                    modifier = Modifier.weight(1f), maxLines = 4,
+                    supportingText = if (draft.length >= COMMENT_BODY_MAX_CHARS - 100) {
+                        { Text("${draft.length}/$COMMENT_BODY_MAX_CHARS") }
+                    } else null
+                )
+                IconButton(
+                    onClick = {
+                        if (draft.isNotBlank()) {
+                            val target = replyTo
+                            state.addEpisodeComment(draft, target?.let { it.parentId.ifBlank { it.id } })
+                            draft = ""; replyTo = null
+                        }
+                    },
+                    enabled = draft.isNotBlank()
+                ) { Icon(Icons.AutoMirrored.Filled.Send, "Send comment") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EpisodeCommentRow(
+    state: AppState,
+    comment: EpisodeComment,
+    depth: Int,
+    replyCount: Int = 0,
+    onReply: () -> Unit,
+) {
+    val liked = state.likedEpisodeCommentIds.contains(comment.id)
+    Row(Modifier.fillMaxWidth().padding(start = (16 + depth * 28).dp, end = 16.dp, top = 6.dp, bottom = 6.dp)) {
+        AuthorAvatar(comment.authorName.ifBlank { "Fan" }, comment.authorPhotoUrl, 32)
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(comment.authorName.ifBlank { "Anime Fan" }, style = MaterialTheme.typography.labelLarge)
+                val time = relTime(comment.createdAt)
+                if (time.isNotBlank()) {
+                    Text("  ·  $time", style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Text(comment.body, style = MaterialTheme.typography.bodyLarge)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { state.toggleEpisodeCommentLike(comment) }, modifier = Modifier.size(28.dp)) {
+                    Icon(Icons.Filled.ThumbUp, "Like comment",
+                        tint = if (liked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(15.dp))
+                }
+                Text("${comment.likeCount}", style = MaterialTheme.typography.labelSmall)
+                TextButton(onClick = onReply) { Text("Reply") }
+                if (replyCount > 0) {
+                    Text("${replyCount} ${if (replyCount == 1) "reply" else "replies"}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (state.isSignedIn && (comment.authorId == state.uid || state.isAdmin)) {
+                    IconButton(onClick = { state.deleteEpisodeComment(comment) }, modifier = Modifier.size(28.dp)) {
+                        Icon(Icons.Filled.Delete, "Delete comment", modifier = Modifier.size(15.dp))
+                    }
                 }
             }
         }
