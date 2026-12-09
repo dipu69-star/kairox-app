@@ -45,15 +45,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import io.github.dipu69_star.kairox.data.remote.AiringEntry
 import io.github.dipu69_star.kairox.data.remote.AniListScheduleRepository
 import io.github.dipu69_star.kairox.ui.AppState
 import io.github.dipu69_star.kairox.ui.components.AvatarCircle
+import io.github.dipu69_star.kairox.ui.components.CappedAsyncImage
 import io.github.dipu69_star.kairox.ui.components.GalleryEncodeResult
 import io.github.dipu69_star.kairox.ui.components.PosterArt
 import io.github.dipu69_star.kairox.ui.components.SectionHeader
@@ -82,6 +81,13 @@ fun ScheduleScreen(state: AppState, nav: Navigator) {
     var liveEntries by remember { mutableStateOf<List<AiringEntry>>(emptyList()) }
     var liveLoading by remember { mutableStateOf(false) }
     var liveError by remember { mutableStateOf<String?>(null) }
+
+    // Lowercased catalog titles, computed once per catalog: the Live
+    // rows below match each AniList entry against the catalog, and the
+    // naive per-row scan re-lowercased all ~1,600 titles for every row.
+    val catalogTitles = remember(state.catalog) {
+        state.catalog.map { a -> a to a.title.lowercase(Locale.ROOT) }
+    }
 
     LaunchedEffect(dayOffset, tab) {
         if (tab != "Live") return@LaunchedEffect
@@ -146,10 +152,11 @@ fun ScheduleScreen(state: AppState, nav: Navigator) {
                     item { Text("Nothing airing in this window.", Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 items(liveEntries, key = { it.mediaId * 100000 + it.episode }) { entry ->
-                    val match = state.catalog.firstOrNull { a ->
+                    val entryLower = entry.title.lowercase(Locale.ROOT)
+                    val match = catalogTitles.firstOrNull { (a, aLower) ->
                         a.title.equals(entry.title, ignoreCase = true) ||
-                            entry.title.contains(a.title, ignoreCase = true) && a.title.length > 3
-                    }
+                            (entryLower.contains(aLower) && a.title.length > 3)
+                    }?.first
                     Row(
                         Modifier.fillMaxWidth()
                             .clickable(enabled = match != null) { match?.let { nav.push(Route.Detail(it.id)) } }
@@ -159,8 +166,8 @@ fun ScheduleScreen(state: AppState, nav: Navigator) {
                         Text(timeFmt.format(Date(entry.airingAt * 1000)), style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary, modifier = Modifier.width(52.dp))
                         if (entry.coverUrl != null) {
-                            AsyncImage(entry.coverUrl, entry.title, contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(8.dp)))
+                            CappedAsyncImage(entry.coverUrl!!, entry.title, 192, 192,
+                                Modifier.size(46.dp).clip(RoundedCornerShape(8.dp)))
                             Spacer(Modifier.width(10.dp))
                         }
                         Column(Modifier.weight(1f)) {
