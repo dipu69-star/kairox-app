@@ -168,6 +168,11 @@ fun AnimeCard(anime: Anime, onClick: () -> Unit, modifier: Modifier = Modifier, 
                 if (anime.dub) SmallBadge("DUB", accent = true)
             }
             Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) { SmallBadge(anime.type.uppercase()) }
+            // Entry-only titles (nothing uploaded yet): say so on the card
+            // itself, so users don't tap through to a dead end.
+            if (anime.episodes == 0) {
+                Box(Modifier.align(Alignment.BottomStart).padding(6.dp)) { SmallBadge("No episodes yet") }
+            }
         }
         Spacer(Modifier.height(6.dp))
         Text(anime.title, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
