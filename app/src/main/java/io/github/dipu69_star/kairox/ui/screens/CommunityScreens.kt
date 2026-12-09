@@ -65,7 +65,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import io.github.dipu69_star.kairox.data.Post
+import io.github.dipu69_star.kairox.data.model.COMMUNITY_BUILDER_TYPES
+import io.github.dipu69_star.kairox.data.model.COMMUNITY_POST_TYPES
 import io.github.dipu69_star.kairox.data.model.TierRow
+import io.github.dipu69_star.kairox.data.model.communityPostTypeLabel
 import io.github.dipu69_star.kairox.ui.AppState
 import io.github.dipu69_star.kairox.ui.components.AvatarCircle
 import io.github.dipu69_star.kairox.ui.components.PosterArt
@@ -75,7 +78,11 @@ import io.github.dipu69_star.kairox.data.model.Anime as FsAnime
 
 @Composable
 fun CommunityScreen(state: AppState, nav: Navigator) {
-    var sort by remember { mutableStateOf("Trending") }
+    // Default to Latest: the feed order (pinned, then newest). Under the
+    // old Trending default a brand-new post (0 likes) sank below every
+    // older post with a like, so posting looked like it "didn't come
+    // through" even though the post was live.
+    var sort by remember { mutableStateOf("Latest") }
     val posts = if (sort == "Trending") state.posts.sortedByDescending { it.likes } else state.posts
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 110.dp)) {
@@ -92,7 +99,7 @@ fun CommunityScreen(state: AppState, nav: Navigator) {
                     contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(listOf("Trending", "Latest")) { s ->
+                    items(listOf("Latest", "Trending")) { s ->
                         Box(
                             Modifier.clip(RoundedCornerShape(18.dp))
                                 .background(if (sort == s) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
@@ -145,7 +152,12 @@ private fun PostCard(state: AppState, nav: Navigator, post: Post) {
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(post.author, style = MaterialTheme.typography.labelLarge)
-                Text(post.time + if (post.pinned) " · 📌 Pinned" else "", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    post.time +
+                        (if (post.type != "general") " · " + communityPostTypeLabel(post.type) else "") +
+                        (if (post.pinned) " · 📌 Pinned" else ""),
+                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "More") }
@@ -420,6 +432,7 @@ private fun AnimePicker(
 @Composable
 fun CreatePostScreen(state: AppState, nav: Navigator) {
     var kind by remember { mutableStateOf("text") }
+    var textType by remember { mutableStateOf("general") }
     var title by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
     var attached by remember { mutableStateOf<FsAnime?>(null) }
@@ -463,6 +476,28 @@ fun CreatePostScreen(state: AppState, nav: Navigator) {
                 }
             }
             Spacer(Modifier.height(14.dp))
+            if (kind == "text" || kind == "image") {
+                // Category for text posts. The model and the rules have
+                // always supported these types (Suggestion, Question,
+                // Discussion, …) but the composer never offered them —
+                // every text post silently became "general".
+                Text("Category", style = MaterialTheme.typography.labelLarge)
+                Spacer(Modifier.height(6.dp))
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(COMMUNITY_POST_TYPES.filter { it.first !in COMMUNITY_BUILDER_TYPES }) { (value, label) ->
+                        Box(
+                            Modifier.clip(RoundedCornerShape(18.dp))
+                                .background(if (textType == value) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                                .clickable { textType = value }.padding(horizontal = 14.dp, vertical = 7.dp)
+                        ) {
+                            Text(label,
+                                color = if (textType == value) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(14.dp))
+            }
             OutlinedTextField(title, { title = it; error = null }, label = { Text("Title") },
                 singleLine = true, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(10.dp))
@@ -542,7 +577,7 @@ fun CreatePostScreen(state: AppState, nav: Navigator) {
             Button(
                 onClick = {
                     val type = when (kind) {
-                        "poll" -> "poll"; "matchup" -> "matchup"; "tier_list" -> "tier_list"; else -> "general"
+                        "poll" -> "poll"; "matchup" -> "matchup"; "tier_list" -> "tier_list"; else -> textType
                     }
                     error = when {
                         title.isBlank() -> "Give your post a title."
