@@ -96,7 +96,7 @@ fun KaiRoxRoot() {
     var phase by remember { mutableStateOf(Phase.SPLASH) }
     val nav = remember { Navigator() }
 
-    KaiRoxTheme(darkTheme = state.darkTheme, accent = AccentPresets[state.accentIndex].color) {
+    KaiRoxTheme(darkTheme = state.darkTheme, accent = AccentPresets.getOrElse(state.accentIndex) { AccentPresets.first() }.color) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             when (phase) {
                 // A persisted Firebase session goes Splash → Main directly;
