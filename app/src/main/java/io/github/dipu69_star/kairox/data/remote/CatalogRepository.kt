@@ -46,12 +46,17 @@ class CatalogRepository(
     // The current uid is still captured in the flow functions below purely so
     // error reporting only fires for the session that started the query.
 
-    fun observePublishedAnime(limitCount: Long = 60L): Flow<List<Anime>> = flow {
+    // limitCount == null loads the WHOLE published catalog. Search filters
+    // this list in memory, so any numeric cap silently hides every title
+    // whose document id sorts past it (Firestore returns unordered queries
+    // in document-id order) — with ~1,600 published docs, a 600 cap hid
+    // ~1,000 titles from Search, Home and Library alike.
+    fun observePublishedAnime(limitCount: Long? = 60L): Flow<List<Anime>> = flow {
         val uid = auth.currentUser?.uid
         emitAll(
             db.collection("anime")
                 .whereEqualTo("published", true)
-                .limit(limitCount)
+                .let { q -> if (limitCount != null) q.limit(limitCount) else q }
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
