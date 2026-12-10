@@ -46,9 +46,12 @@ jobs:
       - name: Bundle the VLC engine into the app
         shell: pwsh
         run: |
-          $url = "https://get.videolan.org/vlc/3.0.21/win64/vlc-3.0.21-win64.zip"
-          Invoke-WebRequest -Uri $url -OutFile vlc.zip
-          Expand-Archive -Path vlc.zip -DestinationPath vlc-extracted -Force
+          curl.exe -L --fail -o vlc.zip "https://get.videolan.org/vlc/3.0.21/win64/vlc-3.0.21-win64.zip"
+          if ($LASTEXITCODE -ne 0) { throw "VLC download failed" }
+          New-Item -ItemType Directory -Force -Path "vlc-extracted" | Out-Null
+          tar.exe -xf vlc.zip -C vlc-extracted
+          if ($LASTEXITCODE -ne 0) { throw "VLC extract failed" }
+          Get-ChildItem "vlc-extracted" | Select-Object Name
           New-Item -ItemType Directory -Force -Path "resources/vlc" | Out-Null
           Copy-Item "vlc-extracted/vlc-3.0.21/libvlc.dll" "resources/vlc/"
           Copy-Item "vlc-extracted/vlc-3.0.21/libvlccore.dll" "resources/vlc/"
