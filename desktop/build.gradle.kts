@@ -31,6 +31,10 @@ compose.desktop {
         mainClass = "io.github.dipu69_star.kairox.desktop.MainKt"
 
         nativeDistributions {
+            // resources/vlc holds the bundled VLC engine (staged by CI);
+            // it ships inside the installer so playback needs no
+            // separate VLC install.
+            appResourcesRootDir = project.file("resources")
             targetFormats(TargetFormat.Exe, TargetFormat.Msi)
             packageName = "KaiRox"
             packageVersion = "1.0.0"
