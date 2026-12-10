@@ -43,6 +43,19 @@ jobs:
       - name: Compile check
         run: gradle compileKotlin --no-daemon --stacktrace
 
+      - name: Bundle the VLC engine into the app
+        shell: pwsh
+        run: |
+          $url = "https://get.videolan.org/vlc/3.0.21/win64/vlc-3.0.21-win64.zip"
+          Invoke-WebRequest -Uri $url -OutFile vlc.zip
+          Expand-Archive -Path vlc.zip -DestinationPath vlc-extracted -Force
+          New-Item -ItemType Directory -Force -Path "resources/vlc" | Out-Null
+          Copy-Item "vlc-extracted/vlc-3.0.21/libvlc.dll" "resources/vlc/"
+          Copy-Item "vlc-extracted/vlc-3.0.21/libvlccore.dll" "resources/vlc/"
+          Copy-Item "vlc-extracted/vlc-3.0.21/plugins" "resources/vlc/plugins" -Recurse
+          Copy-Item "vlc-extracted/vlc-3.0.21/COPYING.txt" "resources/vlc/" -ErrorAction SilentlyContinue
+          Get-ChildItem -Recurse "resources/vlc" | Measure-Object -Property Length -Sum
+
       - name: Package Windows distributions (EXE + MSI)
         run: gradle packageDistributionForCurrentOS --no-daemon --stacktrace
 
