@@ -45,14 +45,15 @@ import io.github.dipu69_star.kairox.desktop.data.Anime
 import io.github.dipu69_star.kairox.desktop.data.Episode
 import kotlinx.coroutines.delay
 import uk.co.caprica.vlcj.player.base.State
+import com.sun.jna.NativeLibrary
 import uk.co.caprica.vlcj.player.component.EmbeddedMediaPlayerComponent
+import java.io.File
 import java.awt.event.HierarchyEvent
 import java.awt.event.HierarchyListener
 
 private const val VLC_MISSING_MESSAGE =
-    "KaiRox could not start the video engine. KaiRox plays videos with VLC, " +
-        "so VLC media player needs to be installed on this PC. Install VLC (free) " +
-        "from videolan.org, then reopen KaiRox."
+    "KaiRox could not start its video engine on this PC. Try reopening " +
+        "KaiRox; if it keeps happening, reinstall KaiRox."
 
 private const val PLAYBACK_ERROR_MESSAGE =
     "This video could not be played. The file may be temporarily unavailable — " +
@@ -65,6 +66,28 @@ private fun formatTime(ms: Long): String {
     val m = (totalSec % 3600) / 60
     val s = totalSec % 60
     return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
+}
+
+/**
+ * The VLC engine ships inside the KaiRox installer (resources/vlc), so
+ * playback works directly from the app with nothing else to install.
+ * Falls back to a system-installed VLC when no bundled engine is present
+ * (e.g. running from source during development).
+ */
+private fun createPlayerComponent(): EmbeddedMediaPlayerComponent {
+    val candidates = listOfNotNull(
+        System.getProperty("compose.application.resources.dir")?.let { File(it, "vlc") },
+        File("resources/vlc")
+    )
+    val bundled = candidates.firstOrNull { File(it, "libvlc.dll").isFile }
+    if (bundled != null) {
+        NativeLibrary.addSearchPath("libvlc", bundled.absolutePath)
+        return EmbeddedMediaPlayerComponent(
+            "--plugin-path=${File(bundled, "plugins").absolutePath}",
+            "--no-video-title-show"
+        )
+    }
+    return EmbeddedMediaPlayerComponent()
 }
 
 /**
@@ -86,7 +109,7 @@ fun PlayerScreen(
     var vlcMissing by remember { mutableStateOf(false) }
     val component = remember {
         try {
-            EmbeddedMediaPlayerComponent()
+            createPlayerComponent()
         } catch (t: Throwable) {
             vlcMissing = true
             null
