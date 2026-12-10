@@ -52,12 +52,12 @@ jobs:
           tar.exe -xf vlc.zip -C vlc-extracted
           if ($LASTEXITCODE -ne 0) { throw "VLC extract failed" }
           Get-ChildItem "vlc-extracted" | Select-Object Name
-          New-Item -ItemType Directory -Force -Path "resources/vlc" | Out-Null
-          Copy-Item "vlc-extracted/vlc-3.0.21/libvlc.dll" "resources/vlc/"
-          Copy-Item "vlc-extracted/vlc-3.0.21/libvlccore.dll" "resources/vlc/"
-          Copy-Item "vlc-extracted/vlc-3.0.21/plugins" "resources/vlc/plugins" -Recurse
-          Copy-Item "vlc-extracted/vlc-3.0.21/COPYING.txt" "resources/vlc/" -ErrorAction SilentlyContinue
-          Get-ChildItem -Recurse "resources/vlc" | Measure-Object -Property Length -Sum
+          New-Item -ItemType Directory -Force -Path "resources/windows/vlc" | Out-Null
+          Copy-Item "vlc-extracted/vlc-3.0.21/libvlc.dll" "resources/windows/vlc/"
+          Copy-Item "vlc-extracted/vlc-3.0.21/libvlccore.dll" "resources/windows/vlc/"
+          Copy-Item "vlc-extracted/vlc-3.0.21/plugins" "resources/windows/vlc/plugins" -Recurse
+          Copy-Item "vlc-extracted/vlc-3.0.21/COPYING.txt" "resources/windows/vlc/" -ErrorAction SilentlyContinue
+          Get-ChildItem -Recurse "resources/windows/vlc" | Measure-Object -Property Length -Sum
 
       - name: Package Windows distributions (EXE + MSI)
         run: gradle packageDistributionForCurrentOS --no-daemon --stacktrace
