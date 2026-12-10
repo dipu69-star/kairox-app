@@ -1,0 +1,64 @@
+name: Build KaiRox Windows installer
+
+# Builds the KaiRox Windows desktop app (this folder's project) into a
+# Windows installer on a real Windows runner — jpackage can only produce an
+# .exe/.msi for the OS it runs on, so this cannot be built from Linux/macOS.
+#
+# The desktop Gradle project lives in the desktop/ subfolder of this repo;
+# all run steps default to that directory and artifact paths are repo-root
+# relative.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/**"
+      - ".github/workflows/build-windows.yml"
+
+defaults:
+  run:
+    working-directory: desktop
+
+jobs:
+  build-windows:
+    name: Windows installer (EXE + MSI)
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Compile check
+        run: gradle compileKotlin --no-daemon --stacktrace
+
+      - name: Package Windows distributions (EXE + MSI)
+        run: gradle packageDistributionForCurrentOS --no-daemon --stacktrace
+
+      - name: Stage the installer as KaiRox-Setup.exe
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Recurse -Path "build/compose/binaries/main" -Filter "*.exe" | Select-Object -First 1
+          if (-not $exe) { throw "No .exe installer was produced" }
+          Copy-Item $exe.FullName "KaiRox-Setup.exe"
+          Get-ChildItem -Recurse -Path "build/compose/binaries/main" | Select-Object FullName, Length
+
+      - name: Upload the Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KaiRox-windows-installer
+          path: |
+            desktop/KaiRox-Setup.exe
+            desktop/build/compose/binaries/main/msi/*.msi
+          if-no-files-found: error
