@@ -1,4 +1,6 @@
 name: Build KaiRox Windows installer
+permissions:
+  contents: write
 
 # Builds the KaiRox Windows desktop app (this folder's project) into a
 # Windows installer on a real Windows runner — jpackage can only produce an
@@ -70,6 +72,10 @@ jobs:
           Copy-Item $exe.FullName "KaiRox-Setup.exe"
           Get-ChildItem -Recurse -Path "build/compose/binaries/main" | Select-Object FullName, Length
 
+      - name: Publish installer to the v2.0.6 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v2.0.6 KaiRox-Setup.exe --clobber --repo dipu69-star/kairox-app
       - name: Upload the Windows installer artifact
         uses: actions/upload-artifact@v4
         with:
