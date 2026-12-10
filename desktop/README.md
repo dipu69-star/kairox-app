@@ -24,15 +24,15 @@ stays exactly as it is; this is a separate project (see `PLAN.md`).
   everything without signing in
 - Loading / error / empty states everywhere; no dead buttons
 
-## Requirement: VLC must be installed
+## Video engine: bundled, nothing else to install
 
 Playback uses the **VLC engine** (via [vlcj](https://github.com/caprica/vlcj))
 because the catalog's files are mostly MKV/HEVC, which lighter players
-can't handle. vlcj drives the VLC native libraries, so **VLC media player
-(64-bit) must be installed on the PC** — free from
-[videolan.org](https://www.videolan.org/vlc/). If VLC is missing, KaiRox
-still opens and browses normally, and the player screen explains in plain
-words that VLC needs to be installed.
+can't handle. The VLC native libraries (libvlc + plugins, from the
+official VLC 3.0.21 win64 build) are **bundled inside the installer**, so
+KaiRox plays video directly — no separate VLC install is needed. VLC is
+free software; its licence text ships in the app's `resources/vlc` folder
+(`COPYING.txt`).
 
 ## How it is built
 
@@ -71,8 +71,8 @@ in the key.
 
 ## Phase-1 scope and known limits
 
-- **VLC must be installed separately** (above). Bundling the VLC natives
-  into the installer is a possible later step.
+- The installer is large (~170 MB) because it bundles the JVM runtime
+  and the VLC engine.
 - **No Google sign-in yet** — planned for Phase 2 (browser loopback OAuth).
   Email/password works with the same accounts.
 - **No community, chat, watch rooms, My List sync or downloads yet** —
