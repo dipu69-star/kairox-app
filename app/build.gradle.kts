@@ -16,8 +16,8 @@ android {
     applicationId = "io.github.dipu69_star.kairox"
     minSdk = 24
     targetSdk = 36
-    versionCode = 34
-    versionName = "2.0.6"
+    versionCode = 35
+    versionName = "2.0.7"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
