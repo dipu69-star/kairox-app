@@ -153,6 +153,8 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
     var authBusy by mutableStateOf(false)
     var authError by mutableStateOf<String?>(null)
     var authNotice by mutableStateOf<String?>(null)
+    // Holds Profile tab on glass login during success animation (2.1.0).
+    var authHold by mutableStateOf(false)
 
     val isSignedIn: Boolean get() = firebaseUser != null
     val uid: String get() = firebaseUser?.uid ?: ""

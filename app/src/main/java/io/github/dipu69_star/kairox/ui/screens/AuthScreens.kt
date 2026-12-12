@@ -67,6 +67,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
@@ -179,11 +180,29 @@ private fun BubbleBackground() {
         label = "bubbleFloat"
     )
     Canvas(Modifier.fillMaxSize()) {
-        // Two soft water blobs behind the card, like the reference splash.
-        drawCircle(SkyBlue.copy(alpha = 0.20f), size.width * 0.42f,
-            Offset(-size.width * 0.08f, size.height * (0.60f + 0.012f * sin(t * 6.28f))))
-        drawCircle(SkyBlue.copy(alpha = 0.16f), size.width * 0.36f,
-            Offset(size.width * 1.05f, size.height * (0.44f - 0.012f * sin(t * 6.28f + 1f))))
+        // Large glossy water blobs left/right of the card (reference video),
+        // slowly wobbling; small bubbles float above them.
+        val wob = sin(t * 6.283f)
+        val leftC = Offset(-size.width * 0.10f, size.height * (0.62f + 0.014f * wob))
+        val leftR = size.width * (0.46f + 0.012f * wob)
+        drawCircle(
+            Brush.radialGradient(
+                listOf(Color(0xFFBAE6FD).copy(alpha = 0.85f), SkyBlue.copy(alpha = 0.45f), SkyDeep.copy(alpha = 0.25f)),
+                center = Offset(leftC.x + leftR * 0.35f, leftC.y - leftR * 0.35f), radius = leftR
+            ), leftR, leftC
+        )
+        drawCircle(Color.White.copy(alpha = 0.55f), leftR * 0.16f,
+            Offset(leftC.x + leftR * 0.55f, leftC.y - leftR * 0.55f))
+        val rightC = Offset(size.width * 1.08f, size.height * (0.40f - 0.014f * sin(t * 6.283f + 1f)))
+        val rightR = size.width * (0.40f - 0.010f * wob)
+        drawCircle(
+            Brush.radialGradient(
+                listOf(Color(0xFFBAE6FD).copy(alpha = 0.80f), SkyBlue.copy(alpha = 0.40f), SkyDeep.copy(alpha = 0.22f)),
+                center = Offset(rightC.x - rightR * 0.35f, rightC.y - rightR * 0.35f), radius = rightR
+            ), rightR, rightC
+        )
+        drawCircle(Color.White.copy(alpha = 0.50f), rightR * 0.15f,
+            Offset(rightC.x - rightR * 0.55f, rightC.y - rightR * 0.55f))
         drawCircle(Color.White.copy(alpha = 0.35f), size.width * 0.30f,
             Offset(size.width * 0.85f, size.height * 0.08f))
         for (b in Bubbles) {
@@ -205,6 +224,8 @@ private fun GlassAuthScaffold(
     onToggle: (Boolean) -> Unit,
     onBack: () -> Unit,
     bottomPadding: Int = 16,
+    success: Boolean = false,
+    successName: String = "",
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var shown by remember { mutableStateOf(false) }
@@ -251,10 +272,15 @@ private fun GlassAuthScaffold(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Spacer(Modifier.height(22.dp))
-                    Text(title, color = GlassInk, fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(if (success) "Welcome back" else title, color = GlassInk, fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(6.dp))
-                    Text(subtitle, color = GlassInkSoft, fontSize = 13.sp, textAlign = TextAlign.Center)
+                    Text(if (success) "Signed in as $successName" else subtitle, color = GlassInkSoft, fontSize = 13.sp, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(20.dp))
+                    if (success) {
+                        Text("Taking you to your profile…", color = SkyDeep, fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(vertical = 18.dp))
+                    } else {
                     // Pill Sign In / Sign Up toggle
                     Row(
                         Modifier.fillMaxWidth().clip(CircleShape)
@@ -283,16 +309,19 @@ private fun GlassAuthScaffold(
                     }
                     Spacer(Modifier.height(20.dp))
                     content()
+                    }
                 }
                 // Glossy blue avatar bubble overlapping the card top.
+                val checkScale by animateFloatAsState(if (success) 1.15f else 1f, tween(450), label = "checkPop")
                 Box(
                     Modifier.align(Alignment.TopCenter).size(72.dp)
+                        .graphicsLayer { scaleX = checkScale; scaleY = checkScale }
                         .shadow(12.dp, CircleShape).clip(CircleShape)
                         .background(Brush.radialGradient(listOf(Color(0xFF7DD3FC), SkyBlue, SkyDeep)))
                         .border(2.dp, Color.White.copy(alpha = 0.85f), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Person, null, tint = Color.White, modifier = Modifier.size(36.dp))
+                    Icon(if (success) Icons.Filled.Check else Icons.Filled.Person, null, tint = Color.White, modifier = Modifier.size(if (success) 42.dp else 36.dp))
                     Box(
                         Modifier.align(Alignment.TopStart).offset(x = 14.dp, y = 9.dp)
                             .size(16.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.55f))
@@ -350,8 +379,11 @@ private fun GlassField(
 
 @Composable
 private fun GlassGradientButton(text: String, icon: ImageVector, busy: Boolean, onClick: () -> Unit) {
+    // Press -> button morphs narrower with spinner inside (reference video).
+    val widthFraction by animateFloatAsState(if (busy) 0.30f else 1f, tween(380), label = "btnMorph")
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
     Box(
-        Modifier.fillMaxWidth().height(56.dp)
+        Modifier.fillMaxWidth(widthFraction).height(56.dp)
             .shadow(10.dp, CircleShape).clip(CircleShape)
             .background(Brush.horizontalGradient(listOf(SkyBlue, SkyDeep)))
             .clickable(enabled = !busy, onClick = onClick),
@@ -367,6 +399,7 @@ private fun GlassGradientButton(text: String, icon: ImageVector, busy: Boolean, 
             }
         }
     }
+    }
 }
 
 @Composable
@@ -376,14 +409,24 @@ fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, 
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
+    var success by remember { mutableStateOf(false) }
     val error = localError ?: state.authError
+    LaunchedEffect(state.authError) { if (state.authError != null) state.authHold = false }
+    LaunchedEffect(success) {
+        if (success) { delay(1700); state.authHold = false; onSuccess() }
+    }
+    LaunchedEffect(state.authBusy) {
+        if (!state.authBusy && !success && !state.isSignedIn) state.authHold = false
+    }
     GlassAuthScaffold(
         title = "Login",
         subtitle = "Welcome back! Please login to continue.",
         signUp = false,
         onToggle = { onRegister() },
-        onBack = onBack,
+        onBack = { state.authHold = false; onBack() },
         bottomPadding = bottomPadding,
+        success = success,
+        successName = state.userName,
     ) {
         GlassField(email, { email = it; localError = null; state.authError = null }, "Email", Icons.Filled.Email, KeyboardType.Email)
         Spacer(Modifier.height(12.dp))
@@ -399,7 +442,7 @@ fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, 
                 password.length < 6 -> "Password must be at least 6 characters."
                 else -> null
             }
-            if (localError == null) state.signInEmail(email, password, onSuccess)
+            if (localError == null) { state.authHold = true; state.signInEmail(email, password) { success = true } }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             TextButton(onClick = { state.resetPassword(email) }) {
@@ -416,7 +459,7 @@ fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, 
             Modifier.fillMaxWidth().height(52.dp).clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.88f))
                 .border(1.dp, Color(0xFFB9D9EE), CircleShape)
-                .clickable(enabled = !state.authBusy) { state.signInGoogle(context, onSuccess) },
+                .clickable(enabled = !state.authBusy) { state.authHold = true; state.signInGoogle(context) { success = true } },
             contentAlignment = Alignment.Center
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -436,14 +479,21 @@ fun RegisterScreen(state: AppState, onSuccess: () -> Unit, onLogin: () -> Unit, 
     var confirm by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
+    var success by remember { mutableStateOf(false) }
     val error = localError ?: state.authError
+    LaunchedEffect(state.authError) { if (state.authError != null) state.authHold = false }
+    LaunchedEffect(success) {
+        if (success) { delay(1700); state.authHold = false; onSuccess() }
+    }
     GlassAuthScaffold(
         title = "Create Account",
         subtitle = "Join KaiRox. Your display name is how the community sees you — you can change it later.",
         signUp = true,
         onToggle = { onLogin() },
-        onBack = onBack,
+        onBack = { state.authHold = false; onBack() },
         bottomPadding = bottomPadding,
+        success = success,
+        successName = username.ifBlank { state.userName },
     ) {
         GlassField(username, { username = it; localError = null; state.authError = null }, "Display name", Icons.Filled.Person)
         Spacer(Modifier.height(12.dp))
@@ -466,7 +516,7 @@ fun RegisterScreen(state: AppState, onSuccess: () -> Unit, onLogin: () -> Unit, 
                 password != confirm -> "Passwords do not match."
                 else -> null
             }
-            if (localError == null) state.register(username, email, password, onSuccess)
+            if (localError == null) { state.authHold = true; state.register(username, email, password) { success = true } }
         }
         TextButton(onClick = onLogin) {
             Text("Already have an account? Log in", color = SkyDeep, fontSize = 13.sp)

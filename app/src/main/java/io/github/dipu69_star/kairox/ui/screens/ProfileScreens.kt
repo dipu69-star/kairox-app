@@ -113,7 +113,7 @@ fun ProfileScreen(state: AppState, nav: Navigator) {
     // 2.1.0 (owner's order): guests browse freely; the glass login page
     // lives here in the Profile tab. Signing in swaps this tab to the
     // profile below automatically via auth state.
-    if (!state.isSignedIn) {
+    if (!state.isSignedIn || state.authHold) {
         var signUp by remember { mutableStateOf(false) }
         if (signUp) {
             RegisterScreen(state, onSuccess = { signUp = false },
