@@ -68,12 +68,10 @@ import io.github.dipu69_star.kairox.ui.screens.DownloadsScreen
 import io.github.dipu69_star.kairox.ui.screens.EditProfileScreen
 import io.github.dipu69_star.kairox.ui.screens.GenresScreen
 import io.github.dipu69_star.kairox.ui.screens.HomeScreen
-import io.github.dipu69_star.kairox.ui.screens.LoginScreen
 import io.github.dipu69_star.kairox.ui.screens.MyListScreen
 import io.github.dipu69_star.kairox.ui.screens.NotificationsScreen
 import io.github.dipu69_star.kairox.ui.screens.PlayerScreen
 import io.github.dipu69_star.kairox.ui.screens.ProfileScreen
-import io.github.dipu69_star.kairox.ui.screens.RegisterScreen
 import io.github.dipu69_star.kairox.ui.screens.RoomDetailScreen
 import io.github.dipu69_star.kairox.ui.screens.RoomsScreen
 import io.github.dipu69_star.kairox.ui.screens.ScheduleScreen
@@ -81,7 +79,6 @@ import io.github.dipu69_star.kairox.ui.screens.SearchScreen
 import io.github.dipu69_star.kairox.ui.screens.SettingsScreen
 import io.github.dipu69_star.kairox.ui.screens.ShopScreen
 import io.github.dipu69_star.kairox.ui.screens.SplashScreen
-import io.github.dipu69_star.kairox.ui.screens.WelcomeScreen
 import io.github.dipu69_star.kairox.ui.theme.AccentPresets
 import io.github.dipu69_star.kairox.ui.theme.KaiRoxTheme
 
@@ -92,7 +89,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Phase { SPLASH, WELCOME, LOGIN, REGISTER, MAIN }
+private enum class Phase { SPLASH, MAIN }
 
 @Composable
 fun KaiRoxRoot() {
@@ -105,29 +102,16 @@ fun KaiRoxRoot() {
     KaiRoxTheme(darkTheme = state.darkTheme, accent = AccentPresets.getOrElse(state.accentIndex) { AccentPresets.first() }.color) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             when (phase) {
-                // A persisted Firebase session goes Splash → Main directly;
-                // everyone else lands on the Welcome gate (theme flow).
+                // App open never forces login: Splash -> guest Home.
+                // Login lives inside the Profile tab (2.1.0, owner's order).
                 Phase.SPLASH -> SplashScreen {
-                    phase = if (state.isSignedIn) Phase.MAIN else Phase.WELCOME
+                    state.guestMode = !state.isSignedIn
+                    phase = Phase.MAIN
                 }
-                Phase.WELCOME -> WelcomeScreen(
-                    onLogin = { phase = Phase.LOGIN },
-                    onRegister = { phase = Phase.REGISTER },
-                    onGuest = { state.guestMode = true; phase = Phase.MAIN }
-                )
-                Phase.LOGIN -> LoginScreen(
-                    state = state,
-                    onSuccess = { phase = Phase.MAIN },
-                    onRegister = { phase = Phase.REGISTER },
-                    onBack = { phase = Phase.WELCOME }
-                )
-                Phase.REGISTER -> RegisterScreen(
-                    state = state,
-                    onSuccess = { phase = Phase.MAIN },
-                    onLogin = { phase = Phase.LOGIN },
-                    onBack = { phase = Phase.WELCOME }
-                )
-                Phase.MAIN -> MainShell(state, nav, onLogout = { phase = Phase.WELCOME })
+                Phase.MAIN -> MainShell(state, nav, onLogout = {
+                    state.guestMode = true
+                    nav.switchTab(Route.Profile)
+                })
             }
         }
     }

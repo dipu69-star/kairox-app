@@ -204,6 +204,7 @@ private fun GlassAuthScaffold(
     signUp: Boolean,
     onToggle: (Boolean) -> Unit,
     onBack: () -> Unit,
+    bottomPadding: Int = 16,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var shown by remember { mutableStateOf(false) }
@@ -217,7 +218,7 @@ private fun GlassAuthScaffold(
         BubbleBackground()
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .statusBarsPadding().imePadding().padding(horizontal = 22.dp, vertical = 16.dp),
+                .statusBarsPadding().imePadding().padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = bottomPadding.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -369,7 +370,7 @@ private fun GlassGradientButton(text: String, icon: ImageVector, busy: Boolean, 
 }
 
 @Composable
-fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, onBack: () -> Unit) {
+fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, onBack: () -> Unit, bottomPadding: Int = 16) {
     val context = LocalContext.current
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -382,6 +383,7 @@ fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, 
         signUp = false,
         onToggle = { onRegister() },
         onBack = onBack,
+        bottomPadding = bottomPadding,
     ) {
         GlassField(email, { email = it; localError = null; state.authError = null }, "Email", Icons.Filled.Email, KeyboardType.Email)
         Spacer(Modifier.height(12.dp))
@@ -427,7 +429,7 @@ fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, 
 }
 
 @Composable
-fun RegisterScreen(state: AppState, onSuccess: () -> Unit, onLogin: () -> Unit, onBack: () -> Unit) {
+fun RegisterScreen(state: AppState, onSuccess: () -> Unit, onLogin: () -> Unit, onBack: () -> Unit, bottomPadding: Int = 16) {
     var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -441,6 +443,7 @@ fun RegisterScreen(state: AppState, onSuccess: () -> Unit, onLogin: () -> Unit, 
         signUp = true,
         onToggle = { onLogin() },
         onBack = onBack,
+        bottomPadding = bottomPadding,
     ) {
         GlassField(username, { username = it; localError = null; state.authError = null }, "Display name", Icons.Filled.Person)
         Spacer(Modifier.height(12.dp))

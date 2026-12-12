@@ -201,8 +201,16 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
         sendPasswordResetEmail(email, scope) { authNotice = it }
     }
 
+    fun resendVerification(onResult: (String) -> Unit) {
+        val user = firebaseUser
+        if (user == null) { onResult("Sign in first."); return }
+        user.sendEmailVerification()
+            .addOnSuccessListener { onResult("Verification email sent — check your inbox.") }
+            .addOnFailureListener { onResult("Could not send verification email. Try again later.") }
+    }
+
     fun signOut(onDone: () -> Unit) {
-        signOut(credentialManager, scope) { guestMode = false; onDone() }
+        signOut(credentialManager, scope) { guestMode = true; onDone() }
     }
 
     private fun startUserCollectors(userId: String) {
@@ -1023,6 +1031,7 @@ class AppState(context: Context, private val prefs: SharedPreferences) {
                     refreshChatMapping()
                     refreshVotesCollectors()
                 } else {
+                    guestMode = true
                     stopUserCollectors()
                     refreshChatMapping()
                 }
