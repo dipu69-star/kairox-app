@@ -49,6 +49,8 @@ import androidx.core.content.FileProvider
 import io.github.dipu69_star.kairox.data.update.UpdateDownloadManager
 import io.github.dipu69_star.kairox.data.update.UpdatePhase
 import io.github.dipu69_star.kairox.ui.AppState
+import io.github.dipu69_star.kairox.ui.components.DimpleNavBar
+import io.github.dipu69_star.kairox.ui.components.DimpleTab
 import io.github.dipu69_star.kairox.ui.navigation.Navigator
 import io.github.dipu69_star.kairox.ui.navigation.Route
 import io.github.dipu69_star.kairox.ui.screens.BlockedScreen
@@ -168,7 +170,17 @@ private fun MainShell(state: AppState, nav: Navigator, onLogout: () -> Unit) {
             Route.Shop -> ShopScreen(state, nav)
         }
         if (isTab) {
-            PillNavBar(current, Modifier.align(Alignment.BottomCenter)) { nav.switchTab(it) }
+            DimpleNavBar(
+                tabs = listOf(
+                    DimpleTab(Route.Home, "Home", Icons.Filled.Home),
+                    DimpleTab(Route.Genres, "Genres", Icons.Filled.GridView),
+                    DimpleTab(Route.Community, "Community", Icons.Filled.Forum),
+                    DimpleTab(Route.MyList, "My List", Icons.Filled.Favorite),
+                    DimpleTab(Route.Profile, "Profile", Icons.Filled.Person)
+                ),
+                current = current,
+                modifier = Modifier.align(Alignment.BottomCenter)
+            ) { nav.switchTab(it) }
         }
         UpdateGate(state)
     }
@@ -228,53 +240,4 @@ private fun UpdateGate(state: AppState) {
             }
         }
     )
-}
-
-@Composable
-private fun PillNavBar(current: Route, modifier: Modifier = Modifier, onTab: (Route) -> Unit) {
-    data class Tab(val route: Route, val label: String, val icon: ImageVector)
-    val tabs = listOf(
-        Tab(Route.Home, "Home", Icons.Filled.Home),
-        Tab(Route.Genres, "Genres", Icons.Filled.GridView),
-        Tab(Route.Community, "Community", Icons.Filled.Forum),
-        Tab(Route.MyList, "My List", Icons.Filled.Favorite),
-        Tab(Route.Profile, "Profile", Icons.Filled.Person),
-    )
-    Row(
-        modifier
-            .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 14.dp)
-            .height(62.dp)
-            .clip(RoundedCornerShape(31.dp))
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f))
-            .padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        tabs.forEach { tab ->
-            val selected = current == tab.route
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(if (selected) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent)
-                    .clickable { onTab(tab.route) }
-                    .padding(horizontal = if (selected) 14.dp else 11.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    tab.icon, contentDescription = tab.label,
-                    tint = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(22.dp)
-                )
-                if (selected) {
-                    Text(
-                        "  " + tab.label,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-        }
-    }
 }
