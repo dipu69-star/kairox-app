@@ -162,6 +162,8 @@ fun HomeScreen(state: AppState, nav: Navigator) {
                 }
             }
             item { TrendingRail(catalog, onOpen = open) }
+            item { AniListTrendingRail(nav) }
+            item { FreeToWatchRail(nav) }
             item { AnimeRail("Most Popular", popularRail, open) }
             item { AnimeRail("Recently Added", recentRail, open) }
             item { AnimeRail("Recently Updated", updatedRail, open) }

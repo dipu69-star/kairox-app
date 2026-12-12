@@ -59,7 +59,11 @@ import io.github.dipu69_star.kairox.ui.screens.ChatRoomScreen
 import io.github.dipu69_star.kairox.ui.screens.CommentsScreen
 import io.github.dipu69_star.kairox.ui.screens.CommunityScreen
 import io.github.dipu69_star.kairox.ui.screens.CreatePostScreen
+import io.github.dipu69_star.kairox.ui.screens.AniListDetailScreen
+import io.github.dipu69_star.kairox.ui.screens.ArchivePlayerScreen
 import io.github.dipu69_star.kairox.ui.screens.DetailScreen
+import io.github.dipu69_star.kairox.ui.screens.StreamPlayerScreen
+import io.github.dipu69_star.kairox.ui.screens.YouTubePlayerScreen
 import io.github.dipu69_star.kairox.ui.screens.DownloadsScreen
 import io.github.dipu69_star.kairox.ui.screens.EditProfileScreen
 import io.github.dipu69_star.kairox.ui.screens.GenresScreen
@@ -168,6 +172,10 @@ private fun MainShell(state: AppState, nav: Navigator, onLogout: () -> Unit) {
             Route.Rooms -> RoomsScreen(state, nav)
             is Route.RoomDetail -> RoomDetailScreen(state, nav, r.roomId)
             Route.Shop -> ShopScreen(state, nav)
+            is Route.AniListDetail -> AniListDetailScreen(nav, r.anilistId)
+            is Route.ArchivePlayer -> ArchivePlayerScreen(nav, r.identifier, r.title)
+            is Route.StreamPlayer -> StreamPlayerScreen(nav, r.streamUrl, r.title)
+            is Route.YouTubePlayer -> YouTubePlayerScreen(nav, r.videoId, r.title)
         }
         if (isTab) {
             DimpleNavBar(

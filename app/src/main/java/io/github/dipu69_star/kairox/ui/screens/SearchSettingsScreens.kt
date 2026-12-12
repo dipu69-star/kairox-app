@@ -142,6 +142,7 @@ fun SearchScreen(state: AppState, nav: Navigator) {
         FilterRow("Type", listOf("All", "TV", "Movie"), typeF ?: "All") { typeF = if (it == "All") null else it }
         FilterRow("Sort", listOf("Rating", "Newest", "A–Z"), sort) { sort = it }
         Spacer(Modifier.height(8.dp))
+        AniListSearchResults(query, nav)
         Text("${results.size} results", style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp))
         LazyVerticalGrid(

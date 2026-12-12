@@ -27,6 +27,10 @@ sealed class Route {
     data object Rooms : Route()
     data class RoomDetail(val roomId: String) : Route()
     data object Shop : Route()
+    data class AniListDetail(val anilistId: Int) : Route()
+    data class ArchivePlayer(val identifier: String, val title: String) : Route()
+    data class StreamPlayer(val streamUrl: String, val title: String) : Route()
+    data class YouTubePlayer(val videoId: String, val title: String) : Route()
 }
 
 val TabRoutes = listOf(Route.Home, Route.Genres, Route.Community, Route.MyList, Route.Profile)

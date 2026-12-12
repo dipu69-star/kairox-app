@@ -341,6 +341,7 @@ fun DetailScreen(state: AppState, nav: Navigator, animeId: String) {
         if (!episodesLoading && filtered.isEmpty()) {
             item { Text("No episodes available yet.", Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
+        item { AniListDetailSupplement(anime.title, nav) }
         item {
             Spacer(Modifier.height(16.dp))
             AnimeRail("Related Anime", relatedRail) {
