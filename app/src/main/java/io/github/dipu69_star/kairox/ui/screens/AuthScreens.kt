@@ -47,6 +47,46 @@ import io.github.dipu69_star.kairox.ui.AppState
 import io.github.dipu69_star.kairox.ui.theme.SkyBlue
 import kotlinx.coroutines.delay
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import io.github.dipu69_star.kairox.ui.theme.SkyDeep
+import kotlin.math.sin
+
 @Composable
 fun LogoMark(size: Int = 84) {
     Box(
@@ -108,50 +148,280 @@ fun WelcomeScreen(onLogin: () -> Unit, onRegister: () -> Unit, onGuest: () -> Un
     }
 }
 
+
+// ---------- Glass login / sign-up (2.0.9) ----------
+// Soft blue gradient, floating translucent bubbles and a frosted-glass card,
+// matching Md's reference video. Auth logic is unchanged; only these two
+// screens look different. One lightweight Canvas + one infinite transition,
+// which stops automatically when the screen leaves composition.
+
+private val GlassInk = Color(0xFF12314D)
+private val GlassInkSoft = Color(0xFF4A6B84)
+
+private data class Bubble(val x: Float, val y: Float, val r: Float, val phase: Float)
+
+private val Bubbles = listOf(
+    Bubble(0.10f, 0.18f, 16f, 0.0f), Bubble(0.86f, 0.14f, 11f, 1.3f),
+    Bubble(0.93f, 0.34f, 18f, 2.1f), Bubble(0.05f, 0.42f, 12f, 0.7f),
+    Bubble(0.16f, 0.66f, 20f, 2.8f), Bubble(0.90f, 0.62f, 14f, 1.9f),
+    Bubble(0.78f, 0.82f, 10f, 0.4f), Bubble(0.08f, 0.86f, 13f, 3.4f),
+    Bubble(0.30f, 0.08f, 8f, 1.1f), Bubble(0.66f, 0.06f, 9f, 2.5f),
+    Bubble(0.97f, 0.52f, 8f, 3.0f), Bubble(0.03f, 0.58f, 9f, 1.6f),
+    Bubble(0.24f, 0.94f, 11f, 0.9f), Bubble(0.58f, 0.92f, 8f, 2.2f),
+)
+
+@Composable
+private fun BubbleBackground() {
+    val transition = rememberInfiniteTransition(label = "bubbles")
+    val t by transition.animateFloat(
+        initialValue = 0f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(9000, easing = LinearEasing), RepeatMode.Reverse),
+        label = "bubbleFloat"
+    )
+    Canvas(Modifier.fillMaxSize()) {
+        // Two soft water blobs behind the card, like the reference splash.
+        drawCircle(SkyBlue.copy(alpha = 0.20f), size.width * 0.42f,
+            Offset(-size.width * 0.08f, size.height * (0.60f + 0.012f * sin(t * 6.28f))))
+        drawCircle(SkyBlue.copy(alpha = 0.16f), size.width * 0.36f,
+            Offset(size.width * 1.05f, size.height * (0.44f - 0.012f * sin(t * 6.28f + 1f))))
+        drawCircle(Color.White.copy(alpha = 0.35f), size.width * 0.30f,
+            Offset(size.width * 0.85f, size.height * 0.08f))
+        for (b in Bubbles) {
+            val dy = sin(t * 6.283f + b.phase) * 14f
+            val center = Offset(size.width * b.x, size.height * b.y + dy)
+            drawCircle(Color.White.copy(alpha = 0.14f), b.r, center)
+            drawCircle(Color.White.copy(alpha = 0.65f), b.r, center, style = Stroke(2f))
+            drawCircle(Color.White.copy(alpha = 0.75f), b.r * 0.28f,
+                Offset(center.x - b.r * 0.35f, center.y - b.r * 0.35f))
+        }
+    }
+}
+
+@Composable
+private fun GlassAuthScaffold(
+    title: String,
+    subtitle: String,
+    signUp: Boolean,
+    onToggle: (Boolean) -> Unit,
+    onBack: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { shown = true }
+    val enter by animateFloatAsState(if (shown) 1f else 0f, tween(550), label = "authEnter")
+    Box(
+        Modifier.fillMaxSize().background(
+            Brush.verticalGradient(listOf(Color(0xFFF2FAFF), Color(0xFFD6EEFC), Color(0xFFBFE6FB)))
+        )
+    ) {
+        BubbleBackground()
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                .statusBarsPadding().imePadding().padding(horizontal = 22.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.size(42.dp).clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.65f))
+                        .border(1.dp, Color.White.copy(alpha = 0.85f), CircleShape)
+                ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = GlassInk) }
+                Spacer(Modifier.weight(1f))
+                Text("KaiRox", color = SkyDeep, fontSize = 18.sp, fontWeight = FontWeight.Black)
+                Spacer(Modifier.weight(1f))
+                Spacer(Modifier.size(42.dp))
+            }
+            Spacer(Modifier.height(30.dp))
+            Box(
+                Modifier.fillMaxWidth().graphicsLayer {
+                    alpha = enter
+                    translationY = (1f - enter) * 56f
+                }
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().padding(top = 36.dp)
+                        .shadow(18.dp, RoundedCornerShape(28.dp))
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(Color.White.copy(alpha = 0.68f))
+                        .border(1.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(28.dp))
+                        .animateContentSize(tween(350))
+                        .padding(horizontal = 22.dp, vertical = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Spacer(Modifier.height(22.dp))
+                    Text(title, color = GlassInk, fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(6.dp))
+                    Text(subtitle, color = GlassInkSoft, fontSize = 13.sp, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(20.dp))
+                    // Pill Sign In / Sign Up toggle
+                    Row(
+                        Modifier.fillMaxWidth().clip(CircleShape)
+                            .background(Color(0xFFD9EEFB).copy(alpha = 0.85f)).padding(4.dp)
+                    ) {
+                        listOf(false to "Sign In", true to "Sign Up").forEach { (isSignUp, label) ->
+                            val selected = signUp == isSignUp
+                            Box(
+                                Modifier.weight(1f).clip(CircleShape)
+                                    .then(
+                                        if (selected) Modifier.background(
+                                            Brush.horizontalGradient(listOf(SkyBlue, SkyDeep)), CircleShape
+                                        ) else Modifier
+                                    )
+                                    .clickable { if (!selected) onToggle(isSignUp) }
+                                    .padding(vertical = 11.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    label,
+                                    color = if (selected) Color.White else GlassInkSoft,
+                                    fontWeight = FontWeight.Bold, fontSize = 14.sp
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(20.dp))
+                    content()
+                }
+                // Glossy blue avatar bubble overlapping the card top.
+                Box(
+                    Modifier.align(Alignment.TopCenter).size(72.dp)
+                        .shadow(12.dp, CircleShape).clip(CircleShape)
+                        .background(Brush.radialGradient(listOf(Color(0xFF7DD3FC), SkyBlue, SkyDeep)))
+                        .border(2.dp, Color.White.copy(alpha = 0.85f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Filled.Person, null, tint = Color.White, modifier = Modifier.size(36.dp))
+                    Box(
+                        Modifier.align(Alignment.TopStart).offset(x = 14.dp, y = 9.dp)
+                            .size(16.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.55f))
+                    )
+                }
+            }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun GlassField(
+    value: String,
+    onChange: (String) -> Unit,
+    label: String,
+    icon: ImageVector,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    isPassword: Boolean = false,
+    passwordVisible: Boolean = false,
+    onToggleVisible: (() -> Unit)? = null,
+) {
+    OutlinedTextField(
+        value = value, onValueChange = onChange, singleLine = true,
+        label = { Text(label) },
+        leadingIcon = { Icon(icon, null, tint = SkyDeep, modifier = Modifier.size(20.dp)) },
+        trailingIcon = if (isPassword && onToggleVisible != null) {
+            {
+                IconButton(onClick = onToggleVisible) {
+                    Icon(
+                        if (passwordVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                        if (passwordVisible) "Hide password" else "Show password",
+                        tint = GlassInkSoft, modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        } else null,
+        visualTransformation = if (isPassword && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Next),
+        shape = RoundedCornerShape(16.dp),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = SkyBlue,
+            unfocusedBorderColor = Color(0xFFB9D9EE),
+            focusedContainerColor = Color.White.copy(alpha = 0.78f),
+            unfocusedContainerColor = Color.White.copy(alpha = 0.55f),
+            focusedTextColor = GlassInk,
+            unfocusedTextColor = GlassInk,
+            cursorColor = SkyDeep,
+            focusedLabelColor = SkyDeep,
+            unfocusedLabelColor = GlassInkSoft,
+        ),
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+private fun GlassGradientButton(text: String, icon: ImageVector, busy: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.fillMaxWidth().height(56.dp)
+            .shadow(10.dp, CircleShape).clip(CircleShape)
+            .background(Brush.horizontalGradient(listOf(SkyBlue, SkyDeep)))
+            .clickable(enabled = !busy, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        if (busy) {
+            CircularProgressIndicator(Modifier.size(22.dp), color = Color.White, strokeWidth = 2.5.dp)
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, null, tint = Color.White, modifier = Modifier.size(19.dp))
+                Spacer(Modifier.size(8.dp))
+                Text(text, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
 @Composable
 fun LoginScreen(state: AppState, onSuccess: () -> Unit, onRegister: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
     val error = localError ?: state.authError
-    Column(Modifier.fillMaxSize().padding(24.dp)) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+    GlassAuthScaffold(
+        title = "Login",
+        subtitle = "Welcome back! Please login to continue.",
+        signUp = false,
+        onToggle = { onRegister() },
+        onBack = onBack,
+    ) {
+        GlassField(email, { email = it; localError = null; state.authError = null }, "Email", Icons.Filled.Email, KeyboardType.Email)
         Spacer(Modifier.height(12.dp))
-        Text("Log In", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Welcome back to KaiRox.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(24.dp))
-        OutlinedTextField(email, { email = it; localError = null; state.authError = null }, label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        Spacer(Modifier.height(12.dp))
-        OutlinedTextField(password, { password = it; localError = null; state.authError = null }, label = { Text("Password") }, singleLine = true,
-            visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
-        if (error != null) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
-        if (state.authNotice != null) Text(state.authNotice!!, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        GlassField(password, { password = it; localError = null; state.authError = null }, "Password", Icons.Filled.Lock,
+            KeyboardType.Password, isPassword = true, passwordVisible = passwordVisible,
+            onToggleVisible = { passwordVisible = !passwordVisible })
+        if (error != null) Text(error, color = Color(0xFFDC2626), fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
+        if (state.authNotice != null) Text(state.authNotice!!, color = SkyDeep, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
         Spacer(Modifier.height(20.dp))
-        Button(
-            onClick = {
-                localError = when {
-                    !email.contains("@") -> "Enter a valid email address."
-                    password.length < 6 -> "Password must be at least 6 characters."
-                    else -> null
-                }
-                if (localError == null) state.signInEmail(email, password, onSuccess)
-            },
-            enabled = !state.authBusy,
-            modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)
-        ) {
-            if (state.authBusy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            else Text("Log In", fontWeight = FontWeight.Bold)
+        GlassGradientButton("Login", Icons.AutoMirrored.Filled.Login, state.authBusy) {
+            localError = when {
+                !email.contains("@") -> "Enter a valid email address."
+                password.length < 6 -> "Password must be at least 6 characters."
+                else -> null
+            }
+            if (localError == null) state.signInEmail(email, password, onSuccess)
         }
-        Spacer(Modifier.height(12.dp))
-        OutlinedButton(
-            onClick = { state.signInGoogle(context, onSuccess) },
-            enabled = !state.authBusy,
-            modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)
-        ) { Text("Continue with Google", fontWeight = FontWeight.Bold) }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = { state.resetPassword(email) }) { Text("Forgot password?") }
-            TextButton(onClick = onRegister) { Text("Create account") }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            TextButton(onClick = { state.resetPassword(email) }) {
+                Text("Forgot password?", color = SkyDeep, fontSize = 13.sp)
+            }
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            HorizontalDivider(Modifier.weight(1f), color = Color(0xFFB9D9EE))
+            Text("  Or continue with  ", color = GlassInkSoft, fontSize = 12.sp)
+            HorizontalDivider(Modifier.weight(1f), color = Color(0xFFB9D9EE))
+        }
+        Spacer(Modifier.height(14.dp))
+        Box(
+            Modifier.fillMaxWidth().height(52.dp).clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.88f))
+                .border(1.dp, Color(0xFFB9D9EE), CircleShape)
+                .clickable(enabled = !state.authBusy) { state.signInGoogle(context, onSuccess) },
+            contentAlignment = Alignment.Center
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("G", color = Color(0xFF4285F4), fontSize = 19.sp, fontWeight = FontWeight.Black)
+                Spacer(Modifier.size(9.dp))
+                Text("Continue with Google", color = GlassInk, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
@@ -162,42 +432,41 @@ fun RegisterScreen(state: AppState, onSuccess: () -> Unit, onLogin: () -> Unit, 
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
     val error = localError ?: state.authError
-    Column(Modifier.fillMaxSize().padding(24.dp)) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+    GlassAuthScaffold(
+        title = "Create Account",
+        subtitle = "Join KaiRox. Your display name is how the community sees you — you can change it later.",
+        signUp = true,
+        onToggle = { onLogin() },
+        onBack = onBack,
+    ) {
+        GlassField(username, { username = it; localError = null; state.authError = null }, "Display name", Icons.Filled.Person)
         Spacer(Modifier.height(12.dp))
-        Text("Create Account", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Your display name is how the community sees you — you can change it later in Edit Profile.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(24.dp))
-        OutlinedTextField(username, { username = it; localError = null; state.authError = null }, label = { Text("Display name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        GlassField(email, { email = it; localError = null; state.authError = null }, "Email", Icons.Filled.Email, KeyboardType.Email)
         Spacer(Modifier.height(12.dp))
-        OutlinedTextField(email, { email = it; localError = null; state.authError = null }, label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        GlassField(password, { password = it; localError = null; state.authError = null }, "Password", Icons.Filled.Lock,
+            KeyboardType.Password, isPassword = true, passwordVisible = passwordVisible,
+            onToggleVisible = { passwordVisible = !passwordVisible })
         Spacer(Modifier.height(12.dp))
-        OutlinedTextField(password, { password = it; localError = null; state.authError = null }, label = { Text("Password") }, singleLine = true,
-            visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
-        Spacer(Modifier.height(12.dp))
-        OutlinedTextField(confirm, { confirm = it; localError = null; state.authError = null }, label = { Text("Confirm password") }, singleLine = true,
-            visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
-        if (error != null) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        GlassField(confirm, { confirm = it; localError = null; state.authError = null }, "Confirm password", Icons.Filled.Lock,
+            KeyboardType.Password, isPassword = true, passwordVisible = passwordVisible,
+            onToggleVisible = { passwordVisible = !passwordVisible })
+        if (error != null) Text(error, color = Color(0xFFDC2626), fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
         Spacer(Modifier.height(20.dp))
-        Button(
-            onClick = {
-                localError = when {
-                    username.trim().length < 3 -> "Display name must be at least 3 characters."
-                    !email.contains("@") -> "Enter a valid email address."
-                    password.length < 6 -> "Password must be at least 6 characters."
-                    password != confirm -> "Passwords do not match."
-                    else -> null
-                }
-                if (localError == null) state.register(username, email, password, onSuccess)
-            },
-            enabled = !state.authBusy,
-            modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)
-        ) {
-            if (state.authBusy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            else Text("Create Account", fontWeight = FontWeight.Bold)
+        GlassGradientButton("Create Account", Icons.Filled.PersonAdd, state.authBusy) {
+            localError = when {
+                username.trim().length < 3 -> "Display name must be at least 3 characters."
+                !email.contains("@") -> "Enter a valid email address."
+                password.length < 6 -> "Password must be at least 6 characters."
+                password != confirm -> "Passwords do not match."
+                else -> null
+            }
+            if (localError == null) state.register(username, email, password, onSuccess)
         }
-        TextButton(onClick = onLogin) { Text("Already have an account? Log in") }
+        TextButton(onClick = onLogin) {
+            Text("Already have an account? Log in", color = SkyDeep, fontSize = 13.sp)
+        }
     }
 }
